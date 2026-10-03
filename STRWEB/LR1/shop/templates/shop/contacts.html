@@ -1,0 +1,391 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}📞 Контакты | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contacts-header {
+        background: linear-gradient(135deg, #ffd89b 0%, #c7e9fb 100%);
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .contacts-header h1 {
+        font-size: 36px;
+        color: #2d1810;
+        margin-bottom: 10px;
+    }
+    
+    .contacts-header p {
+        color: #4a2a1a;
+        font-size: 16px;
+    }
+    
+    /* Основная информация */
+    .contact-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 50px;
+    }
+    
+    .contact-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px 25px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+    }
+    
+    .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    }
+    
+    .contact-card .icon {
+        font-size: 45px;
+        margin-bottom: 15px;
+    }
+    
+    .contact-card h3 {
+        color: #2d1810;
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+    
+    .contact-card p, .contact-card address {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.7;
+        font-style: normal;
+    }
+    
+    .contact-card a {
+        color: #ff9800;
+        text-decoration: none;
+    }
+    
+    .contact-card a:hover {
+        text-decoration: underline;
+    }
+    
+    /* Карта */
+    .map-section {
+        margin-bottom: 50px;
+    }
+    
+    .map-container {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        height: 400px;
+    }
+    
+    .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+    
+    /* Сотрудники */
+    .team-section {
+        margin-bottom: 50px;
+    }
+    
+    .team-section h2 {
+        color: #2d1810;
+        font-size: 28px;
+        margin-bottom: 30px;
+        border-left: 5px solid #ff9800;
+        padding-left: 15px;
+    }
+    
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+    
+    .team-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+    }
+    
+    .team-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .team-photo-wrapper {
+        background: linear-gradient(135deg, #fff5e8, #ffe8d6);
+        padding: 30px;
+        text-align: center;
+    }
+    
+    .team-photo {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid white;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+    
+    .no-photo {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 60px;
+        color: #ddd;
+        border: 5px solid white;
+        margin: 0 auto;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+    
+    .team-info {
+        padding: 25px;
+        text-align: center;
+    }
+    
+    .team-info h3 {
+        color: #2d1810;
+        font-size: 20px;
+        margin-bottom: 5px;
+    }
+    
+    .team-position {
+        display: inline-block;
+        background: #fff5e8;
+        color: #ff9800;
+        padding: 5px 15px;
+        border-radius: 15px;
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+    
+    .team-responsibilities {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 15px;
+        min-height: 40px;
+    }
+    
+    .team-contacts {
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+    }
+    
+    .team-contacts a {
+        color: #ff9800;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+    
+    .team-contacts a:hover {
+        text-decoration: underline;
+    }
+    
+    /* Реквизиты */
+    .requisites-section {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+    }
+    
+    .requisites-section h2 {
+        color: #2d1810;
+        font-size: 22px;
+        margin-bottom: 20px;
+        border-left: 5px solid #ff9800;
+        padding-left: 15px;
+    }
+    
+    .requisites-section address {
+        font-style: normal;
+        color: #555;
+        line-height: 2;
+        font-size: 15px;
+    }
+    
+    .requisites-section strong {
+        color: #2d1810;
+    }
+    
+    /* Соцсети */
+    .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
+    
+    .social-link {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #fff5e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 24px;
+        transition: all 0.3s;
+    }
+    
+    .social-link:hover {
+        transform: translateY(-3px) scale(1.1);
+        background: #ff9800;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Заголовок -->
+<header class="contacts-header">
+    <h1>📞 Наши контакты</h1>
+    <p>Свяжитесь с нами любым удобным способом — мы всегда рады помочь!</p>
+</header>
+
+<!-- Основные контакты -->
+<section class="contact-cards" aria-label="Контактная информация">
+    <div class="contact-card">
+        <div class="icon">📍</div>
+        <h3>Адрес</h3>
+        <address>
+            г. Минск,<br>
+            ул. Сладкая, 15
+        </address>
+    </div>
+    
+    <div class="contact-card">
+        <div class="icon">📞</div>
+        <h3>Телефон</h3>
+        <p>
+            <a href="tel:+375171234567">+375 (17) 123-45-67</a><br>
+            <a href="tel:+375291234567">+375 (29) 123-45-67</a>
+        </p>
+    </div>
+    
+    <div class="contact-card">
+        <div class="icon">📧</div>
+        <h3>Email</h3>
+        <p>
+            <a href="mailto:info@sweetlife.by">info@sweetlife.by</a><br>
+            <a href="mailto:order@sweetlife.by">order@sweetlife.by</a>
+        </p>
+    </div>
+    
+    <div class="contact-card">
+        <div class="icon">🕐</div>
+        <h3>Режим работы</h3>
+        <p>
+            Пн-Пт: 09:00 – 21:00<br>
+            Сб-Вс: 10:00 – 20:00
+        </p>
+    </div>
+</section>
+
+<!-- Карта -->
+<section class="map-section">
+    <h2 style="color: #2d1810; font-size: 28px; margin-bottom: 25px; border-left: 5px solid #ff9800; padding-left: 15px;">
+        🗺️ Как нас найти
+    </h2>
+    <div class="map-container">
+        <iframe 
+            src="https://www.openstreetmap.org/export/embed.html?bbox=27.5%2C53.85%2C27.7%2C53.95&amp;layer=mapnik" 
+            title="Карта расположения кондитерской «Сладкая жизнь»"
+            loading="lazy">
+        </iframe>
+    </div>
+</section>
+
+<!-- Наша команда -->
+<section class="team-section">
+    <h2>👥 Наша команда</h2>
+    
+    {% if contacts %}
+    <div class="team-grid">
+        {% for contact in contacts %}
+        <article class="team-card">
+            <div class="team-photo-wrapper">
+                {% if contact.employee.photo %}
+                    <img src="{{ contact.employee.photo.url }}" 
+                         alt="Фото {{ contact.employee.name }}" 
+                         class="team-photo">
+                {% else %}
+                    <div class="no-photo">👤</div>
+                {% endif %}
+            </div>
+            
+            <div class="team-info">
+                <h3>{{ contact.employee.name }}</h3>
+                <span class="team-position">
+                    {{ contact.employee.get_position_display }}
+                </span>
+                
+                <p class="team-responsibilities">
+                    {{ contact.responsibilities }}
+                </p>
+                
+                <div class="team-contacts">
+                    <a href="tel:{{ contact.work_phone }}">
+                        📞 {{ contact.work_phone }}
+                    </a>
+                    <a href="mailto:{{ contact.work_email }}">
+                        📧 {{ contact.work_email }}
+                    </a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p style="text-align: center; color: #666;">Информация о сотрудниках скоро появится</p>
+    {% endif %}
+</section>
+
+<!-- Реквизиты и соцсети -->
+<section class="requisites-section">
+    <h2>🏢 Реквизиты компании</h2>
+    
+    <address>
+        <strong>Полное наименование:</strong> Общество с ограниченной ответственностью «Сладкая жизнь»<br>
+        <strong>Сокращённое:</strong> ООО «Сладкая жизнь»<br>
+        <strong><abbr title="Учётный номер плательщика">УНП</abbr>:</strong> 123456789<br>
+        <strong>Юридический адрес:</strong> 220000, г. Минск, ул. Сладкая, 15<br>
+        <strong>Банк:</strong> ОАО «Приорбанк», <abbr title="Банковский идентификационный код">БИК</abbr> 123456789<br>
+        <strong>Расчётный счёт:</strong> BY12 PJCB 3012 0000 0000 0000 0000<br>
+    </address>
+    
+    <div class="social-links">
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" title="Instagram">📷</a>
+        <a href="https://vk.com" target="_blank" rel="noopener" class="social-link" title="ВКонтакте">🔵</a>
+        <a href="https://t.me" target="_blank" rel="noopener" class="social-link" title="Telegram">✈️</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link" title="YouTube">📺</a>
+    </div>
+</section>
+
+{% endblock %}

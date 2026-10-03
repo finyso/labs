@@ -1,0 +1,299 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}🔒 Политика конфиденциальности | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<style>
+    .policy-header {
+        background: linear-gradient(135deg, #ffd89b 0%, #c7e9fb 100%);
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .policy-header h1 {
+        font-size: 36px;
+        color: #2d1810;
+        margin-bottom: 10px;
+    }
+    
+    .policy-header p {
+        color: #4a2a1a;
+        font-size: 15px;
+    }
+    
+    .policy-container {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .policy-container h2 {
+        color: #2d1810;
+        font-size: 22px;
+        margin: 30px 0 15px;
+        border-left: 5px solid #ff9800;
+        padding-left: 15px;
+    }
+    
+    .policy-container h2:first-of-type {
+        margin-top: 0;
+    }
+    
+    .policy-container p {
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 15px;
+        font-size: 15px;
+    }
+    
+    .policy-container ul, .policy-container ol {
+        margin: 15px 0 15px 25px;
+        color: #555;
+        line-height: 1.8;
+    }
+    
+    .policy-container li {
+        margin-bottom: 8px;
+    }
+    
+    .policy-container strong {
+        color: #2d1810;
+    }
+    
+    .policy-container a {
+        color: #ff9800;
+        text-decoration: none;
+    }
+    
+    .policy-container a:hover {
+        text-decoration: underline;
+    }
+    
+    .highlight-box {
+        background: #fff5e8;
+        border-left: 4px solid #ff9800;
+        padding: 20px 25px;
+        border-radius: 10px;
+        margin: 20px 0;
+    }
+    
+    .highlight-box p {
+        margin: 0;
+        color: #4a2a1a;
+    }
+    
+    .last-updated {
+        display: inline-block;
+        padding: 8px 18px;
+        background: #ff9800;
+        color: white;
+        border-radius: 20px;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+    
+    /* Оглавление */
+    .toc {
+        background: #f9f9f9;
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 30px;
+    }
+    
+    .toc h3 {
+        color: #2d1810;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+    
+    .toc ol {
+        margin-left: 20px;
+        color: #555;
+        line-height: 1.9;
+    }
+    
+    .toc a {
+        color: #4a2a1a;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    
+    .toc a:hover {
+        color: #ff9800;
+    }
+    
+    @media (max-width: 768px) {
+        .policy-container {
+            padding: 25px 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Заголовок -->
+<header class="policy-header">
+    <h1>🔒 Политика конфиденциальности</h1>
+    <p>Как мы защищаем ваши персональные данные</p>
+</header>
+
+<!-- Основной контент -->
+<article class="policy-container">
+    
+    <div class="last-updated">
+        📅 Последнее обновление: <time datetime="2026-01-01">1 января 2026 г.</time>
+    </div>
+    
+    <!-- Оглавление -->
+    <nav class="toc" aria-label="Оглавление">
+        <h3>📋 Содержание</h3>
+        <ol>
+            <li><a href="#general">Общие положения</a></li>
+            <li><a href="#data">Какие данные мы собираем</a></li>
+            <li><a href="#purpose">Цели обработки данных</a></li>
+            <li><a href="#protection">Защита данных</a></li>
+            <li><a href="#rights">Ваши права</a></li>
+            <li><a href="#cookies">Использование cookies</a></li>
+            <li><a href="#contacts">Контактная информация</a></li>
+        </ol>
+    </nav>
+    
+    <!-- Раздел 1 -->
+    <section id="general">
+        <h2>1. Общие положения</h2>
+        <p>
+            Настоящая Политика конфиденциальности (далее — «Политика») действует в отношении всей информации, 
+            которую <strong><abbr title="Общество с ограниченной ответственностью">ООО</abbr> «Сладкая жизнь»</strong> 
+            (далее — «Компания», «мы», «нас») может получить о Пользователе во время использования сайта 
+            <a href="{% url 'home' %}">«Сладкая жизнь»</a>.
+        </p>
+        <p>
+            Используя Сайт, Пользователь выражает согласие с условиями настоящей Политики. 
+            В случае несогласия с условиями Пользователь должен воздержаться от использования Сайта.
+        </p>
+    </section>
+    
+    <!-- Раздел 2 -->
+    <section id="data">
+        <h2>2. Какие данные мы собираем</h2>
+        <p>В процессе использования Сайта мы можем собирать следующие категории данных:</p>
+        <ul>
+            <li><strong>Персональные данные:</strong> имя, фамилия, email, номер телефона, адрес доставки</li>
+            <li><strong>Данные о заказах:</strong> история покупок, суммы заказов, способы оплаты</li>
+            <li><strong>Технические данные:</strong> IP-адрес, тип браузера, операционная система, время посещения</li>
+            <li><strong>Данные о поведении:</strong> страницы, которые вы посещаете, товары, которые просматриваете</li>
+        </ul>
+        
+        <div class="highlight-box">
+            <p>
+                <strong>⚠️ Важно:</strong> Мы никогда не собираем данные банковских карт напрямую — 
+                оплата проходит через защищённые платёжные системы.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Раздел 3 -->
+    <section id="purpose">
+        <h2>3. Цели обработки данных</h2>
+        <p>Мы обрабатываем ваши данные для следующих целей:</p>
+        <ol>
+            <li>Оформления и доставки заказов</li>
+            <li>Информирования о статусе заказа</li>
+            <li>Улучшения качества обслуживания</li>
+            <li>Отправки информационных и рекламных сообщений (только с вашего согласия)</li>
+            <li>Анализа работы Сайта и статистики</li>
+            <li>Выполнения требований законодательства</li>
+        </ol>
+    </section>
+    
+    <!-- Раздел 4 -->
+    <section id="protection">
+        <h2>4. Защита данных</h2>
+        <p>Мы применяем следующие меры для защиты ваших данных:</p>
+        <ul>
+            <li>🔐 Шифрование данных при передаче через <abbr title="Secure Sockets Layer">SSL</abbr>-протокол</li>
+            <li>🔒 Хранение паролей в зашифрованном виде</li>
+            <li>👥 Ограниченный доступ сотрудников к персональным данным</li>
+            <li>🛡️ Регулярное обновление систем безопасности</li>
+            <li>📊 Мониторинг подозрительной активности</li>
+        </ul>
+        
+        <blockquote style="background: #f9f9f9; border-left: 4px solid #ff9800; padding: 15px 20px; margin: 20px 0; border-radius: 10px;">
+            <p style="margin: 0;">
+                <em>Безопасность ваших данных — наш главный приоритет. Мы делаем всё возможное, 
+                чтобы ваша личная информация оставалась конфиденциальной.</em>
+            </p>
+        </blockquote>
+    </section>
+    
+    <!-- Раздел 5 -->
+    <section id="rights">
+        <h2>5. Ваши права</h2>
+        <p>Вы имеете право:</p>
+        <ul>
+            <li>✅ Получить информацию о том, какие ваши данные мы храним</li>
+            <li>✅ Исправить неточные или неполные данные</li>
+            <li>✅ Удалить свои персональные данные</li>
+            <li>✅ Отозвать согласие на обработку данных</li>
+            <li>✅ Ограничить обработку своих данных</li>
+            <li>✅ Получить копию своих данных в машиночитаемом формате</li>
+        </ul>
+        
+        <p>
+            Для реализации любого из этих прав свяжитесь с нами по email: 
+            <a href="mailto:privacy@sweetlife.by">privacy@sweetlife.by</a>
+        </p>
+    </section>
+    
+    <!-- Раздел 6 -->
+    <section id="cookies">
+        <h2>6. Использование cookies</h2>
+        <p>
+            Сайт использует <dfn>cookies</dfn> — небольшие текстовые файлы, сохраняемые на вашем устройстве. 
+            Они помогают нам:
+        </p>
+        <ul>
+            <li>🍪 Сохранять содержимое корзины</li>
+            <li>🔐 Поддерживать сессию авторизации</li>
+            <li>🌍 Определять вашу временную зону</li>
+            <li>📊 Собирать анонимную статистику посещений</li>
+        </ul>
+        
+        <p>
+            Вы можете отключить cookies в настройках вашего браузера, но это может повлиять 
+            на работу некоторых функций Сайта.
+        </p>
+    </section>
+    
+    <!-- Раздел 7 -->
+    <section id="contacts">
+        <h2>7. Контактная информация</h2>
+        <p>
+            По всем вопросам, связанным с обработкой персональных данных, обращайтесь:
+        </p>
+        
+        <address style="font-style: normal; background: #f9f9f9; padding: 20px 25px; border-radius: 10px; line-height: 1.9;">
+            <strong>ООО «Сладкая жизнь»</strong><br>
+            📍 г. Минск, ул. Сладкая, 15<br>
+            📞 <a href="tel:+375171234567">+375 (17) 123-45-67</a><br>
+            📧 <a href="mailto:privacy@sweetlife.by">privacy@sweetlife.by</a><br>
+            🌐 <a href="{% url 'home' %}">www.sweetlife.by</a>
+        </address>
+    </section>
+    
+    <div class="highlight-box" style="margin-top: 40px; text-align: center;">
+        <p>
+            <strong>Дата вступления в силу:</strong> 1 января 2020 года<br>
+            <strong>Последнее обновление:</strong> 1 января 2026 года
+        </p>
+    </div>
+    
+</article>
+
+{% endblock %}

@@ -1,0 +1,351 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}📚 Словарь терминов | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<style>
+    .glossary-header {
+        background: linear-gradient(135deg, #ffd89b 0%, #c7e9fb 100%);
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .glossary-header h1 {
+        font-size: 36px;
+        color: #2d1810;
+        margin-bottom: 10px;
+    }
+    
+    .glossary-header p {
+        color: #4a2a1a;
+        font-size: 16px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    /* Поиск */
+    .search-box {
+        max-width: 500px;
+        margin: 25px auto 0;
+        position: relative;
+    }
+    
+    .search-box input {
+        width: 100%;
+        padding: 15px 50px 15px 20px;
+        border: 2px solid #fff;
+        border-radius: 30px;
+        font-size: 15px;
+        background: rgba(255,255,255,0.9);
+        transition: all 0.3s;
+    }
+    
+    .search-box input:focus {
+        outline: none;
+        background: white;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    
+    .search-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        pointer-events: none;
+    }
+    
+    /* FAQ список */
+    .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .faq-item {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        overflow: hidden;
+        transition: all 0.3s;
+    }
+    
+    .faq-item:hover {
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    .faq-item[open] {
+        box-shadow: 0 8px 30px rgba(255,152,0,0.15);
+    }
+    
+    .faq-item summary {
+        padding: 20px 25px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 16px;
+        color: #2d1810;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        transition: all 0.3s;
+        user-select: none;
+    }
+    
+    .faq-item summary::-webkit-details-marker {
+        display: none;
+    }
+    
+    .faq-item summary::after {
+        content: '＋';
+        font-size: 22px;
+        color: #ff9800;
+        font-weight: bold;
+        transition: transform 0.3s;
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #fff5e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .faq-item[open] summary::after {
+        content: '−';
+        transform: rotate(180deg);
+        background: #ff9800;
+        color: white;
+    }
+    
+    .faq-item[open] summary {
+        background: #fffaf5;
+        color: #ff9800;
+    }
+    
+    .faq-term-icon {
+        display: inline-block;
+        margin-right: 8px;
+        font-size: 18px;
+    }
+    
+    .faq-content {
+        padding: 0 25px 25px 25px;
+        color: #666;
+        line-height: 1.7;
+        font-size: 15px;
+        background: #fffaf5;
+        animation: slideDown 0.3s ease-out;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .faq-content p {
+        margin-bottom: 15px;
+    }
+    
+    .faq-content p:last-child {
+        margin-bottom: 0;
+    }
+    
+    .faq-date {
+        display: block;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #ffe8d6;
+        color: #999;
+        font-size: 12px;
+    }
+    
+    .faq-date::before {
+        content: '📅 ';
+    }
+    
+    /* Кнопка "развернуть все" */
+    .expand-controls {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+    }
+    
+    .expand-btn {
+        padding: 10px 20px;
+        background: white;
+        color: #4a2a1a;
+        border: 2px solid #ff9800;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+    
+    .expand-btn:hover {
+        background: #ff9800;
+        color: white;
+    }
+    
+    /* Категории */
+    .glossary-stats {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: 32px;
+        font-weight: bold;
+        color: #ff9800;
+        display: block;
+    }
+    
+    .stat-label {
+        color: #666;
+        font-size: 13px;
+    }
+    
+    .empty-glossary {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 20px;
+    }
+    
+    .empty-glossary .icon {
+        font-size: 80px;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Заголовок -->
+<header class="glossary-header">
+    <h1>📚 Словарь терминов и понятий</h1>
+    <p>
+        Часто задаваемые вопросы о кондитерском искусстве, ингредиентах и технологиях приготовления. 
+        Нажмите на вопрос, чтобы раскрыть ответ.
+    </p>
+    
+    <div class="search-box">
+        <input type="text" id="faq-search" placeholder="Поиск по терминам..." onkeyup="filterFAQ()">
+        <span class="search-icon">🔍</span>
+    </div>
+</header>
+
+<!-- Статистика -->
+<div class="glossary-stats">
+    <div class="stat-item">
+        <span class="stat-number">{{ terms|length }}</span>
+        <span class="stat-label">терминов в словаре</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">проверено кондитерами</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label">доступ онлайн</span>
+    </div>
+</div>
+
+<!-- Управление -->
+<div class="expand-controls">
+    <button class="expand-btn" onclick="expandAll()">📖 Развернуть все</button>
+    <button class="expand-btn" onclick="collapseAll()">📕 Свернуть все</button>
+</div>
+
+<!-- Список FAQ -->
+{% if terms %}
+<section class="faq-list" aria-label="Словарь терминов">
+    {% for term in terms %}
+    <details class="faq-item">
+        <summary>
+            <span>
+                <span class="faq-term-icon">📖</span>
+                {{ term.term }}
+            </span>
+        </summary>
+        <div class="faq-content">
+            <p>{{ term.definition|linebreaks }}</p>
+            <time class="faq-date" datetime="{{ term.added_date|date:'Y-m-d' }}">
+                Добавлено: {{ term.added_date|date:"d/m/Y" }}
+            </time>
+        </div>
+    </details>
+    {% endfor %}
+</section>
+
+{% else %}
+<div class="empty-glossary">
+    <div class="icon">📚</div>
+    <h2>Словарь пока пуст</h2>
+    <p style="color: #666; margin-bottom: 20px;">Скоро здесь появятся полезные термины</p>
+    <a href="{% url 'home' %}" class="btn">← На главную</a>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Развернуть все
+    function expandAll() {
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.open = true;
+        });
+    }
+    
+    // Свернуть все
+    function collapseAll() {
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.open = false;
+        });
+    }
+    
+    // Поиск по терминам
+    function filterFAQ() {
+        const query = document.getElementById('faq-search').value.toLowerCase().trim();
+        const items = document.querySelectorAll('.faq-item');
+        let visibleCount = 0;
+        
+        items.forEach(item => {
+            const term = item.querySelector('summary').textContent.toLowerCase();
+            const content = item.querySelector('.faq-content').textContent.toLowerCase();
+            
+            if (term.includes(query) || content.includes(query)) {
+                item.style.display = '';
+                visibleCount++;
+                // Автоматически раскрываем, если есть поисковый запрос
+                if (query.length > 2) {
+                    item.open = true;
+                }
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}

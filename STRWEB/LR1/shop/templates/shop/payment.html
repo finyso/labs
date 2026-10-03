@@ -1,0 +1,322 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}💳 Оплата заказа | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+        margin-top: 20px;
+    }
+    
+    @media (max-width: 900px) {
+        .payment-container {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .payment-form-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    }
+    
+    .order-summary-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+    }
+    
+    .form-section {
+        margin-bottom: 30px;
+    }
+    
+    .form-section h3 {
+        color: #2d1810;
+        font-size: 18px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #ff9800;
+    }
+    
+    .form-group {
+        margin-bottom: 18px;
+    }
+    
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #4a2a1a;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+    
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="tel"],
+    .form-group textarea,
+    .form-group select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #eee;
+        border-radius: 10px;
+        font-size: 15px;
+        font-family: inherit;
+        transition: border-color 0.3s;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #ff9800;
+    }
+    
+    .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+    
+    /* Способы оплаты */
+    .payment-methods {
+        display: grid;
+        gap: 12px;
+    }
+    
+    .payment-method {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 20px;
+        border: 2px solid #eee;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .payment-method:hover {
+        border-color: #ff9800;
+        background: #fff8f0;
+    }
+    
+    .payment-method input[type="radio"] {
+        display: none;
+    }
+    
+    .payment-method input[type="radio"]:checked + .method-content {
+        color: #ff9800;
+    }
+    
+    .payment-method:has(input:checked) {
+        border-color: #ff9800;
+        background: #fff8f0;
+        box-shadow: 0 0 0 3px rgba(255,152,0,0.1);
+    }
+    
+    .method-icon {
+        font-size: 28px;
+    }
+    
+    .method-content {
+        flex: 1;
+    }
+    
+    .method-content strong {
+        display: block;
+        color: #2d1810;
+        margin-bottom: 3px;
+    }
+    
+    .method-content small {
+        color: #999;
+        font-size: 12px;
+    }
+    
+    /* Сводка заказа */
+    .order-summary-card h3 {
+        color: #2d1810;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #ff9800;
+    }
+    
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px dashed #eee;
+        font-size: 14px;
+    }
+    
+    .summary-item:last-child {
+        border-bottom: none;
+    }
+    
+    .summary-name {
+        color: #666;
+        flex: 1;
+    }
+    
+    .summary-qty {
+        color: #999;
+        margin: 0 10px;
+    }
+    
+    .summary-price {
+        font-weight: 600;
+        color: #2d1810;
+    }
+    
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 2px solid #ff9800;
+        font-size: 22px;
+        font-weight: bold;
+        color: #2d1810;
+    }
+    
+    .summary-total span:last-child {
+        color: #ff9800;
+    }
+    
+    .btn-submit {
+        width: 100%;
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        padding: 18px;
+        border: none;
+        border-radius: 30px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: all 0.3s;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(40,167,69,0.4);
+    }
+    
+    .secure-info {
+        text-align: center;
+        font-size: 12px;
+        color: #999;
+        margin-top: 15px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">💳 Оформление и оплата заказа</h1>
+
+<form method="post" class="payment-container">
+    {% csrf_token %}
+    
+    <!-- Левая колонка: форма -->
+    <div class="payment-form-card">
+        
+        <!-- Данные получателя -->
+        <section class="form-section">
+            <h3>📦 Данные для доставки</h3>
+            
+            <div class="form-group">
+                <label for="delivery_address">Адрес доставки *</label>
+                <textarea name="delivery_address" id="delivery_address" required 
+                          placeholder="Город, улица, дом, квартира, подъезд, этаж"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="delivery_date">Дата доставки</label>
+                <input type="date" name="delivery_date" id="delivery_date" min="{% now 'Y-m-d' %}">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Контактный телефон *</label>
+                <input type="tel" name="phone" id="phone" required 
+                       pattern="\+375 \(\d{2}\) \d{3}-\d{2}-\d{2}" 
+                       placeholder="+375 (29) 123-45-67"
+                       title="Формат: +375 (29) 123-45-67">
+            </div>
+            
+            <div class="form-group">
+                <label for="comment">Комментарий к заказу</label>
+                <textarea name="comment" id="comment" 
+                          placeholder="Пожелания по заказу (необязательно)"></textarea>
+            </div>
+        </section>
+        
+        <!-- Способ оплаты -->
+        <section class="form-section">
+            <h3>💰 Способ оплаты</h3>
+            
+            <div class="payment-methods">
+                <label class="payment-method">
+                    <input type="radio" name="payment_method" value="card" checked>
+                    <span class="method-icon">💳</span>
+                    <div class="method-content">
+                        <strong>Банковская карта</strong>
+                        <small>Visa, MasterCard, БЕЛКАРТ</small>
+                    </div>
+                </label>
+                
+                <label class="payment-method">
+                    <input type="radio" name="payment_method" value="online">
+                    <span class="method-icon">🌐</span>
+                    <div class="method-content">
+                        <strong>Онлайн-оплата (ЕРИП)</strong>
+                        <small>Через систему ЕРИП</small>
+                    </div>
+                </label>
+                
+                <label class="payment-method">
+                    <input type="radio" name="payment_method" value="cash">
+                    <span class="method-icon">💵</span>
+                    <div class="method-content">
+                        <strong>Наличными при получении</strong>
+                        <small>Оплата курьеру</small>
+                    </div>
+                </label>
+            </div>
+        </section>
+        
+        <!-- Кнопка оплаты -->
+        <button type="submit" class="btn-submit">
+            ✅ Подтвердить и оплатить {{ cart_total }} руб.
+        </button>
+        
+        <p class="secure-info">🔒 Все платежи защищены SSL-шифрованием</p>
+    </div>
+    
+    <!-- Правая колонка: сводка заказа -->
+    <aside class="order-summary-card">
+        <h3>🧾 Ваш заказ</h3>
+        
+        {% for item in cart_items %}
+        <div class="summary-item">
+            <span class="summary-name">{{ item.product.name }}</span>
+            <span class="summary-qty">×{{ item.quantity }}</span>
+            <span class="summary-price">{{ item.subtotal }} руб.</span>
+        </div>
+        {% endfor %}
+        
+        <div class="summary-total">
+            <span>Итого:</span>
+            <span>{{ cart_total }} руб.</span>
+        </div>
+    </aside>
+</form>
+
+{% endblock %}

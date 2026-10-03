@@ -1,0 +1,334 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}🛒 Корзина | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-container {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    }
+    
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .cart-table th {
+        background: #4a2a1a;
+        color: white;
+        padding: 15px;
+        text-align: left;
+        font-size: 14px;
+    }
+    
+    .cart-table th:first-child {
+        border-radius: 10px 0 0 0;
+    }
+    
+    .cart-table th:last-child {
+        border-radius: 0 10px 0 0;
+    }
+    
+    .cart-table td {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        vertical-align: middle;
+    }
+    
+    .cart-product-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .cart-product-image {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    
+    .cart-no-image {
+        width: 70px;
+        height: 70px;
+        background: #f5f5f5;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        color: #ccc;
+    }
+    
+    .cart-product-name {
+        font-weight: 600;
+        color: #2d1810;
+        text-decoration: none;
+    }
+    
+    .cart-product-name:hover {
+        color: #ff9800;
+    }
+    
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .qty-btn {
+        background: #ff9800;
+        color: white;
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: bold;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .qty-btn:hover {
+        background: #e68900;
+        transform: scale(1.1);
+    }
+    
+    .qty-value {
+        width: 50px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 16px;
+        padding: 5px;
+        border: 2px solid #eee;
+        border-radius: 8px;
+    }
+    
+    .cart-price {
+        font-weight: bold;
+        color: #ff9800;
+        font-size: 16px;
+    }
+    
+    .btn-remove {
+        background: #dc3545;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        transition: all 0.3s;
+    }
+    
+    .btn-remove:hover {
+        background: #c82333;
+    }
+    
+    .cart-summary {
+        margin-top: 30px;
+        padding: 25px;
+        background: linear-gradient(135deg, #fff8f0, #fff5e8);
+        border-radius: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .cart-total {
+        font-size: 28px;
+        font-weight: bold;
+        color: #2d1810;
+    }
+    
+    .cart-total span {
+        color: #ff9800;
+    }
+    
+    .cart-actions {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .btn-pay {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        padding: 15px 35px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 16px;
+        transition: all 0.3s;
+    }
+    
+    .btn-pay:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(40,167,69,0.4);
+    }
+    
+    .btn-continue {
+        background: #6c757d;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 15px;
+    }
+    
+    .btn-continue:hover {
+        background: #5a6268;
+    }
+    
+    .empty-cart {
+        text-align: center;
+        padding: 60px 20px;
+    }
+    
+    .empty-cart-icon {
+        font-size: 100px;
+        margin-bottom: 20px;
+    }
+    
+    .empty-cart h2 {
+        color: #2d1810;
+        margin-bottom: 15px;
+    }
+    
+    @media (max-width: 768px) {
+        .cart-table thead {
+            display: none;
+        }
+        
+        .cart-table tr {
+            display: block;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .cart-table td {
+            display: block;
+            padding: 8px 0;
+            border: none;
+        }
+        
+        .cart-table td::before {
+            content: attr(data-label);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #4a2a1a;
+            font-size: 13px;
+        }
+        
+        .cart-summary {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .cart-actions {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">🛒 Моя корзина</h1>
+
+{% if cart_items %}
+    <div class="cart-container">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td data-label="Товар">
+                        <div class="cart-product-info">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="cart-product-image">
+                            {% else %}
+                                <div class="cart-no-image">🍰</div>
+                            {% endif %}
+                            <a href="{% url 'product_detail' item.product.id %}" class="cart-product-name">
+                                {{ item.product.name }}
+                            </a>
+                        </div>
+                    </td>
+                    
+                    <td data-label="Цена">
+                        <span class="cart-price">{{ item.product.price }} руб.</span>
+                    </td>
+                    
+                    <td data-label="Количество">
+                        <div class="quantity-control">
+                            <form method="post" action="{% url 'update_cart' item.product.id %}" style="display: flex; gap: 5px; align-items: center;">
+                                {% csrf_token %}
+                                <button type="submit" name="quantity" value="{{ item.quantity|add:'-1' }}" class="qty-btn" {% if item.quantity <= 1 %}disabled{% endif %}>−</button>
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="99" class="qty-value" readonly>
+                                <button type="submit" name="quantity" value="{{ item.quantity|add:'1' }}" class="qty-btn">+</button>
+                            </form>
+                        </div>
+                    </td>
+                    
+                    <td data-label="Сумма">
+                        <span class="cart-price">{{ item.subtotal }} руб.</span>
+                    </td>
+                    
+                    <td data-label="Действие">
+                        <a href="{% url 'remove_from_cart' item.product.id %}" class="btn-remove" onclick="return confirm('Удалить товар из корзины?')">
+                            🗑️ Удалить
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="cart-summary">
+            <div class="cart-total">
+                Итого: <span>{{ cart_total }} руб.</span>
+            </div>
+            
+            <div class="cart-actions">
+                <a href="{% url 'products' %}" class="btn-continue">
+                    ← Продолжить покупки
+                </a>
+                <a href="{% url 'payment' %}" class="btn-pay">
+                    💳 Оплатить
+                </a>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="cart-container">
+        <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <h2>Ваша корзина пуста</h2>
+            <p style="color: #666; margin-bottom: 25px;">Добавьте товары, чтобы сделать заказ</p>
+            <a href="{% url 'products' %}" class="btn">🍪 Перейти к товарам</a>
+        </div>
+    </div>
+{% endif %}
+
+{% endblock %}

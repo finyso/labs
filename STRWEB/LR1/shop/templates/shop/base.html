@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="description" content="Кондитерская «Сладкая жизнь» — торты, пирожные, печенье ручной работы. Доставка по Минску.">
+    <meta name="keywords" content="кондитерская, торты, пирожные, сладости, Минск">
+    <meta name="author" content="Сладкая жизнь">
+    
+    <meta property="og:title" content="Сладкая жизнь — кондитерская">
+    <meta property="og:description" content="Лучшие десерты и торты в Минске">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'images/logo.png' %}">
+    
+    <meta itemprop="name" content="Сладкая жизнь">
+    <meta itemprop="description" content="Кондитерская с 2020 года">
+    
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/logo.png' %}">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <title>{% block title %}🍰 Сладкая жизнь{% endblock %}</title>
+    
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f9f9f9; color: #333; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 15px; }
+        header { background: #4a2a1a; color: white; padding: 15px 0; }
+        header a { color: white; text-decoration: none; margin-right: 10px; }
+        nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+        main { background: white; padding: 20px; margin: 15px 0; border-radius: 8px; }
+        footer { background: #2d1810; color: white; padding: 20px 0; text-align: center; margin-top: 30px; }
+        footer a { color: #ffd89b; }
+        .alert { padding: 10px; margin: 10px 0; border-left: 4px solid #ff9800; background: #fff5e8; }
+        .btn { display: inline-block; padding: 8px 16px; background: #ff9800; color: white; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; }
+        img { max-width: 100%; height: auto; }
+        table { border-collapse: collapse; width: 100%; }
+        table, th, td { border: 1px solid #ddd; padding: 8px; }
+        @media (max-width: 600px) { nav ul { flex-direction: column; } }
+    </style>
+</head>
+<body itemscope itemtype="https://schema.org/Bakery">
+
+    <header>
+        <div class="container">
+            <a href="{% url 'home' %}">
+                <img src="{% static 'images/logo.png' %}" 
+                    alt="Логотип Сладкая жизнь" 
+                    width="40" height="40"
+                    style="border-radius: 50%; vertical-align: middle;">
+                <span itemprop="name"><strong>🍰 Сладкая жизнь</strong></span>
+            </a>
+            
+            <nav aria-label="Главное меню">
+                <ul>
+                    <li><a href="{% url 'home' %}">🏠 Главная</a></li>
+                    <li><a href="{% url 'products' %}">🍪 Товары</a></li>
+                    <li><a href="{% url 'cart_view' %}">🛒 Корзина</a></li>
+                    <li><a href="{% url 'reviews' %}">⭐ Отзывы</a></li>
+                    <li><a href="{% url 'promocodes' %}">🏷️ Промокоды</a></li>
+                    <li><a href="{% url 'about' %}">📖 О компании</a></li>
+                    <li><a href="{% url 'news_list' %}">📰 Новости</a></li>
+                    <li><a href="{% url 'glossary' %}">📚 Словарь</a></li>
+                    <li><a href="{% url 'vacancies' %}">💼 Вакансии</a></li>
+                    <li><a href="{% url 'contacts' %}">📞 Контакты</a></li>
+                    
+                    {% if user.is_authenticated %}
+                        <li>
+                            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit">🚪 Выйти ({{ user.username }})</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">🔑 Войти</a></li>
+                        <li><a href="{% url 'register' %}">📝 Регистрация</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="container">
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>
+                © 2020–{% now "Y" %} <span itemprop="legalName">ООО «Сладкая жизнь»</span>
+                <small>Все права защищены</small>
+            </p>
+            <p>
+                <a href="{% url 'home' %}">Главная</a> |
+                <a href="{% url 'about' %}">О компании</a> |
+                <a href="{% url 'privacy_policy' %}">Политика конфиденциальности</a>
+            </p>
+            <p itemprop="address">
+                <small>📍 г. Минск, ул. Сладкая, 15</small>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.cookie = `timezone=${Intl.DateTimeFormat().resolvedOptions().timeZone}; path=/`;
+    </script>
+</body>
+</html>

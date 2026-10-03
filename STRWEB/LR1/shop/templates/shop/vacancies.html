@@ -1,0 +1,309 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}💼 Вакансии | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<style>
+    .vacancies-header {
+        background: linear-gradient(135deg, #ffd89b 0%, #c7e9fb 100%);
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .vacancies-header h1 {
+        font-size: 36px;
+        color: #2d1810;
+        margin-bottom: 10px;
+    }
+    
+    .vacancies-header p {
+        color: #4a2a1a;
+        font-size: 16px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .vacancy-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .vacancy-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        border-left: 5px solid #ff9800;
+    }
+    
+    .vacancy-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .vacancy-card h2 {
+        color: #2d1810;
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+    
+    .vacancy-meta {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: #666;
+    }
+    
+    .vacancy-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .salary {
+        font-size: 18px;
+        font-weight: bold;
+        color: #28a745;
+    }
+    
+    .vacancy-body {
+        margin: 20px 0;
+    }
+    
+    .vacancy-body h3 {
+        color: #4a2a1a;
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+    
+    .vacancy-body p, .vacancy-body ul {
+        color: #666;
+        line-height: 1.7;
+        font-size: 15px;
+    }
+    
+    .vacancy-body ul {
+        margin-left: 25px;
+        margin-bottom: 15px;
+    }
+    
+    .vacancy-body li {
+        margin-bottom: 5px;
+    }
+    
+    .vacancy-actions {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    
+    .apply-btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #ff9800, #e68900);
+        color: white;
+        text-decoration: none;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 15px;
+        transition: all 0.3s;
+    }
+    
+    .apply-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(255,152,0,0.4);
+    }
+    
+    .contact-info {
+        color: #666;
+        font-size: 14px;
+    }
+    
+    .contact-info a {
+        color: #ff9800;
+        text-decoration: none;
+    }
+    
+    .contact-info a:hover {
+        text-decoration: underline;
+    }
+    
+    /* Преимущества работы */
+    .benefits {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-top: 40px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+    
+    .benefits h2 {
+        color: #2d1810;
+        margin-bottom: 25px;
+        font-size: 24px;
+        border-left: 5px solid #ff9800;
+        padding-left: 15px;
+    }
+    
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+    
+    .benefit-item {
+        text-align: center;
+        padding: 20px;
+        border-radius: 15px;
+        background: #fffaf5;
+        transition: all 0.3s;
+    }
+    
+    .benefit-item:hover {
+        background: #fff5e8;
+        transform: translateY(-3px);
+    }
+    
+    .benefit-icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+    
+    .benefit-item h4 {
+        color: #2d1810;
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+    
+    .benefit-item p {
+        color: #666;
+        font-size: 13px;
+    }
+    
+    .empty-vacancies {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 20px;
+    }
+    
+    .empty-vacancies .icon {
+        font-size: 80px;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Заголовок -->
+<header class="vacancies-header">
+    <h1>💼 Вакансии</h1>
+    <p>
+        Присоединяйтесь к дружной команде кондитерской «Сладкая жизнь». 
+        Мы всегда рады талантливым и увлечённым людям!
+    </p>
+</header>
+
+<!-- Список вакансий -->
+{% if vacancies %}
+<section class="vacancy-list" aria-label="Список вакансий">
+    {% for vacancy in vacancies %}
+    <article class="vacancy-card">
+        <h2>{{ vacancy.title }}</h2>
+        
+        <div class="vacancy-meta">
+            <span>📅 Опубликовано: <time datetime="{{ vacancy.created_at|date:'Y-m-d' }}">{{ vacancy.created_at|date:"d/m/Y" }}</time></span>
+            <span class="salary">💰 {{ vacancy.salary }}</span>
+            {% if vacancy.is_active %}
+            <span style="color: #28a745;">✅ Активна</span>
+            {% else %}
+            <span style="color: #dc3545;">❌ Закрыта</span>
+            {% endif %}
+        </div>
+        
+        <div class="vacancy-body">
+            <h3>📋 Описание:</h3>
+            <p>{{ vacancy.description }}</p>
+            
+            <h3 style="margin-top: 20px;">✅ Требования:</h3>
+            <p>{{ vacancy.requirements }}</p>
+        </div>
+        
+        <footer class="vacancy-actions">
+            <a href="mailto:hr@sweetlife.by?subject=Отклик на вакансию: {{ vacancy.title }}" class="apply-btn">
+                📧 Откликнуться на вакансию
+            </a>
+            <div class="contact-info">
+                Отдел кадров: <a href="tel:+375171234567">+375 (17) 123-45-67</a>, 
+                <a href="mailto:hr@sweetlife.by">hr@sweetlife.by</a>
+            </div>
+        </footer>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<div class="empty-vacancies">
+    <div class="icon">📭</div>
+    <h2>Вакансий пока нет</h2>
+    <p style="color: #666; margin-bottom: 20px;">
+        Сейчас нет открытых вакансий, но вы можете отправить резюме на <a href="mailto:hr@sweetlife.by">hr@sweetlife.by</a>
+    </p>
+    <a href="{% url 'home' %}" class="btn">← На главную</a>
+</div>
+{% endif %}
+
+<!-- Преимущества работы -->
+<section class="benefits">
+    <h2>✨ Почему работать у нас?</h2>
+    
+    <div class="benefits-grid">
+        <div class="benefit-item">
+            <div class="benefit-icon">💰</div>
+            <h4>Конкурентная зарплата</h4>
+            <p>Белая заработная плата + премии</p>
+        </div>
+        
+        <div class="benefit-item">
+            <div class="benefit-icon">🍰</div>
+            <h4>Скидки на продукцию</h4>
+            <p>30% скидка для сотрудников</p>
+        </div>
+        
+        <div class="benefit-item">
+            <div class="benefit-icon">📚</div>
+            <h4>Обучение</h4>
+            <p>Курсы повышения квалификации</p>
+        </div>
+        
+        <div class="benefit-item">
+            <div class="benefit-icon">🏖️</div>
+            <h4>Отпуск 28 дней</h4>
+            <p>+ дополнительные выходные</p>
+        </div>
+        
+        <div class="benefit-item">
+            <div class="benefit-icon">👥</div>
+            <h4>Дружный коллектив</h4>
+            <p>Корпоративы и совместные праздники</p>
+        </div>
+        
+        <div class="benefit-item">
+            <div class="benefit-icon">📈</div>
+            <h4>Карьерный рост</h4>
+            <p>Возможность роста до шеф-кондитера</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
