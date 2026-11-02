@@ -1,0 +1,113 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}💼 Вакансии | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/vacancies.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- Заголовок -->
+<header class="vacancies-header">
+    <h1>💼 Вакансии</h1>
+    <p>
+        Присоединяйтесь к дружной команде кондитерской «Сладкая жизнь». 
+        Мы всегда рады талантливым и увлечённым людям!
+    </p>
+</header>
+
+<!-- Список вакансий -->
+{% if vacancies %}
+<section class="vacancy-list" aria-label="Список вакансий">
+    {% for vacancy in vacancies %}
+    <article class="vacancy-card">
+        <h2>{{ vacancy.title }}</h2>
+        
+        <div class="vacancy-meta">
+            <span>📅 Опубликовано: <time datetime="{{ vacancy.created_at|date:'Y-m-d' }}">{{ vacancy.created_at|date:"d/m/Y" }}</time></span>
+            <span class="salary">💰 {{ vacancy.salary }}</span>
+            {% if vacancy.is_active %}
+            <span style="color: #28a745;">✅ Активна</span>
+            {% else %}
+            <span style="color: #dc3545;">❌ Закрыта</span>
+            {% endif %}
+        </div>
+        
+        <div class="vacancy-body">
+            <h3>📋 Описание:</h3>
+            <p>{{ vacancy.description }}</p>
+            
+            <h3 style="margin-top: 20px;">✅ Требования:</h3>
+            <p>{{ vacancy.requirements }}</p>
+        </div>
+        
+        <footer class="vacancy-actions">
+            <a href="mailto:hr@sweetlife.by?subject=Отклик на вакансию: {{ vacancy.title }}" class="apply-btn">
+                📧 Откликнуться на вакансию
+            </a>
+            <div class="contact-info">
+                Отдел кадров: <a href="tel:+375171234567">+375 (17) 123-45-67</a>, 
+                <a href="mailto:hr@sweetlife.by">hr@sweetlife.by</a>
+            </div>
+        </footer>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<div class="empty-vacancies">
+    <div class="icon">📭</div>
+    <h2>Вакансий пока нет</h2>
+    <p style="color: #666; margin-bottom: 20px;">
+        Сейчас нет открытых вакансий, но вы можете отправить резюме на <a href="mailto:hr@sweetlife.by">hr@sweetlife.by</a>
+    </p>
+    <a href="{% url 'home' %}" class="btn">← На главную</a>
+</div>
+{% endif %}
+
+<!-- Преимущества работы -->
+<section class="benefits">
+    <h2>✨ Почему работать у нас?</h2>
+    
+    <div class="benefits-grid">
+        <div class="benefit-item">
+            <div class="benefit-icon">💰</div>
+            <h4>Конкурентная зарплата</h4>
+            <p>Белая заработная плата + премии</p>
+        </div>
+        
+        <div class="benefit-item">
+            <div class="benefit-icon">🍰</div>
+            <h4>Скидки на продукцию</h4>
+            <p>30% скидка для сотрудников</p>
+        </div>
+        
+        <div class="benefit-item">
+            <div class="benefit-icon">📚</div>
+            <h4>Обучение</h4>
+            <p>Курсы повышения квалификации</p>
+        </div>
+        
+        <div class="benefit-item">
+            <div class="benefit-icon">🏖️</div>
+            <h4>Отпуск 28 дней</h4>
+            <p>+ дополнительные выходные</p>
+        </div>
+        
+        <div class="benefit-item">
+            <div class="benefit-icon">👥</div>
+            <h4>Дружный коллектив</h4>
+            <p>Корпоративы и совместные праздники</p>
+        </div>
+        
+        <div class="benefit-item">
+            <div class="benefit-icon">📈</div>
+            <h4>Карьерный рост</h4>
+            <p>Возможность роста до шеф-кондитера</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

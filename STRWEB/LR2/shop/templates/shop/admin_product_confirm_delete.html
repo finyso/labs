@@ -1,0 +1,30 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}🗑️ Удаление товара{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/admin_product_confirm_delete.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<div class="confirm-container">
+    <h1>🗑️ Удаление товара</h1>
+    <p>Вы уверены, что хотите удалить товар?</p>
+    
+    <div class="product-info">
+        <p><strong>{{ product.name }}</strong></p>
+        <p>Категория: {{ product.category.name }}</p>
+        <p>Цена: {{ product.price }} руб.</p>
+    </div>
+    
+    <p style="color: red;">Это действие невозможно отменить!</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">✅ Да, удалить</button>
+        <a href="{% url 'admin_products' %}" class="cancel-link">❌ Отмена</a>
+    </form>
+</div>
+{% endblock %}

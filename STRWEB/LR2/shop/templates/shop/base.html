@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="description" content="Кондитерская «Сладкая жизнь» — торты, пирожные, печенье ручной работы. Доставка по Минску.">
+    <meta name="keywords" content="кондитерская, торты, пирожные, сладости, Минск">
+    <meta name="author" content="Сладкая жизнь">
+    
+    <meta property="og:title" content="Сладкая жизнь — кондитерская">
+    <meta property="og:description" content="Лучшие десерты и торты в Минске">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'images/logo.png' %}">
+    
+    <meta itemprop="name" content="Сладкая жизнь">
+    <meta itemprop="description" content="Кондитерская с 2020 года">
+    
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/logo.png' %}">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <title>{% block title %}🍰 Сладкая жизнь{% endblock %}</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/lab2.css' %}">
+</head>
+<body itemscope itemtype="https://schema.org/Bakery">
+
+    <header>
+        <div class="container">
+            <a class="brand" href="{% url 'home' %}">
+                <img src="{% static 'images/logo.png' %}" 
+                    alt="Логотип Сладкая жизнь" 
+                    width="40" height="40"
+                    >
+                <span itemprop="name"><strong>🍰 Сладкая жизнь</strong></span>
+            </a>
+            
+            <nav aria-label="Главное меню">
+                <ul>
+                    <li><a href="{% url 'home' %}">🏠 Главная</a></li>
+                    <li><a href="{% url 'products' %}">🍪 Товары</a></li>
+                    <li><a href="{% url 'cart_view' %}">🛒 Корзина</a></li>
+                    <li><a href="{% url 'reviews' %}">⭐ Отзывы</a></li>
+                    <li><a href="{% url 'promocodes' %}">🏷️ Промокоды</a></li>
+                    <li><a href="{% url 'about' %}">📖 О компании</a></li>
+                    <li><a href="{% url 'news_list' %}">📰 Новости</a></li>
+                    <li><a href="{% url 'glossary' %}">📚 Словарь</a></li>
+                    <li><a href="{% url 'vacancies' %}">💼 Вакансии</a></li>
+                    <li><a href="{% url 'contacts' %}">📞 Контакты</a></li>
+                    
+                    {% if user.is_authenticated %}
+                        <li>
+                            <form action="{% url 'logout' %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit">🚪 Выйти ({{ user.username }})</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">🔑 Войти</a></li>
+                        <li><a href="{% url 'register' %}">📝 Регистрация</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="container">
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>
+                © 2020–{% now "Y" %} <span itemprop="legalName">ООО «Сладкая жизнь»</span>
+                <small>Все права защищены</small>
+            </p>
+            <p>
+                <a href="{% url 'home' %}">Главная</a> |
+                <a href="{% url 'about' %}">О компании</a> |
+                <a href="{% url 'privacy_policy' %}">Политика конфиденциальности</a>
+            </p>
+            <p itemprop="address">
+                <small>📍 г. Минск, ул. Сладкая, 15</small>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.cookie = `timezone=${Intl.DateTimeFormat().resolvedOptions().timeZone}; path=/`;
+    </script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

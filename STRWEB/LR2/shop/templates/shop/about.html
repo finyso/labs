@@ -1,0 +1,527 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}О компании | Сладкая жизнь{% endblock %}
+
+{% block content %}
+
+<article class="about-page" itemscope itemtype="https://schema.org/Organization" itemid="#organization">
+    
+    <header>
+        <h1 itemprop="name">Кондитерская «Сладкая жизнь»</h1>
+        <p>
+            <small>Основана в <time itemprop="foundingDate" datetime="2020-01-15">2020</time> году</small>
+        </p>
+        
+        <img src="{% static 'images/logo.png' %}" 
+             alt="Логотип Сладкая жизнь" 
+             width="100" height="100"
+             itemprop="logo">
+    </header>
+
+    <!-- НАВИГАЦИЯ ПО ЯКОРЯМ -->
+    <nav aria-label="Навигация по странице">
+        <h2>📌 Содержание страницы</h2>
+        <ul>
+            <li><a href="#info">Информация о компании</a></li>
+            <li><a href="#video">Видео</a></li>
+            <li><a href="#history">История</a></li>
+            <li><a href="#requisites">Реквизиты</a></li>
+            <li><a href="#addresses">Адреса</a></li>
+            <li><a href="#certificate">Сертификат</a></li>
+            <li><a href="#poem">Стихотворение</a></li>
+            <li><a href="#lists">Списки</a></li>
+            <li><a href="#quotes">Цитаты</a></li>
+            <li><a href="#audio">Аудио</a></li>
+            <li><a href="#downloads">Документы</a></li>
+            <li><a href="#feedback">Обратная связь</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============ 1. ИНФОРМАЦИЯ О КОМПАНИИ ============ -->
+    <section id="info">
+        <h2>ℹ️ Информация о компании</h2>
+        
+        <p itemprop="description">
+            <strong>Сладкая жизнь</strong> - это <dfn>семейная кондитерская</dfn>, 
+            где каждый рецепт передаётся из поколения в поколение. 
+            Мы используем только <mark>натуральные ингредиенты</mark> 
+            и готовим всё вручную.
+        </p>
+        
+        <p>
+            Наша компания - <abbr title="Общество с ограниченной ответственностью">ООО</abbr> «Сладкая жизнь». 
+            Мы работаем с <time datetime="2020">2020</time> года. 
+            Посетите наш сайт: <a href="https://example.com" target="_blank" rel="noopener">www.sweetlife.by</a>.
+        </p>
+        
+        <p>
+            <em>Важная информация:</em> продукция сертифицирована по 
+            <abbr title="Государственный стандарт">ГОСТ</abbr> 30389-2013.
+        </p>
+        
+        <p>
+            <b>Мы - лучшие!</b> <em>И это не просто слова - это результат 6 лет работы.</em>
+        </p>
+        
+        <p contenteditable="true" spellcheck="true" tabindex="0">
+            ✏️ Этот абзац можно редактировать прямо на странице.
+        </p>
+    </section>
+
+    <!-- ============ 2. ВИДЕО (4 способа) ============ -->
+    <section id="video">
+        <h2>🎬 Видео о нашей кондитерской</h2>
+        
+        <h3>Способ 1: тег &lt;video&gt;</h3>
+        <video controls 
+               poster="{% static 'images/video-poster.jpg' %}" 
+               width="600"
+               preload="metadata">
+            <source src="{% static 'video/about.mp4' %}" type="video/mp4">
+            <source src="{% static 'video/about.webm' %}" type="video/webm">
+            Ваш браузер не поддерживает видео. 
+            <a href="{% static 'video/about.mp4' %}" download>Скачать видео (MP4)</a>
+        </video>
+        
+        <h3>Способ 2: тег &lt;iframe&gt; (для YouTube)</h3>
+        <iframe width="560" height="315" 
+                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                title="Видео о кондитерской"
+                allowfullscreen>
+        </iframe>
+        
+        <h3>Способ 3: тег &lt;object&gt;</h3>
+        <object data="{% static 'video/about.mp4' %}" 
+                type="video/mp4" 
+                width="400" 
+                height="250">
+            <p>Ваш браузер не поддерживает &lt;object&gt;. 
+               <a href="{% static 'video/about.mp4' %}">Скачать видео</a>
+            </p>
+        </object>
+        
+        <h3>Способ 4: тег &lt;embed&gt;</h3>
+        <embed src="{% static 'video/about.mp4' %}" 
+               type="video/mp4" 
+               width="400" 
+               height="250">
+    </section>
+
+    <!-- ============ 3. ИСТОРИЯ ============ -->
+    <section id="history">
+        <h2>📅 История компании</h2>
+        
+        {% if history %}
+            <ol>
+                {% for event in history %}
+                <li>
+                    <time datetime="{{ event.year }}">
+                        <strong>{{ event.year }}</strong>
+                    </time> - 
+                    <b>{{ event.title }}</b>.
+                    {{ event.description }}
+                </li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <p>История пока не добавлена.</p>
+        {% endif %}
+    </section>
+
+    <!-- ============ 4. РЕКВИЗИТЫ (таблица с headers) ============ -->
+    <section id="requisites">
+        <h2>📋 Реквизиты компании</h2>
+        
+        <table>
+            <caption>Официальные реквизиты ООО «Сладкая жизнь»</caption>
+            <thead>
+                <tr>
+                    <th id="th-name" scope="col">Наименование</th>
+                    <th id="th-value" scope="col">Значение</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td headers="th-name">Полное название</td>
+                    <td headers="th-value">Общество с ограниченной ответственностью «Сладкая жизнь»</td>
+                </tr>
+                <tr>
+                    <td headers="th-name">УНП</td>
+                    <td headers="th-value">123456789</td>
+                </tr>
+                <tr>
+                    <td headers="th-name">Юридический адрес</td>
+                    <td headers="th-value">220000, г. Минск, ул. Сладкая, 15</td>
+                </tr>
+                <tr>
+                    <td headers="th-name">Директор</td>
+                    <td headers="th-value">Петров Иван Сергеевич</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ============ 5. АДРЕСА (colspan и rowspan) ============ -->
+    <section id="addresses">
+        <h2>🗺️ Наши филиалы</h2>
+        
+        <table>
+            <caption>Сеть кондитерских по областям</caption>
+            <thead>
+                <tr>
+                    <th id="th-region" rowspan="2">Область</th>
+                    <th id="th-city" colspan="2">Адрес</th>
+                    <th id="th-phone" rowspan="2">Телефон</th>
+                </tr>
+                <tr>
+                    <th id="th-cityname">Город</th>
+                    <th id="th-street">Улица</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="3" headers="th-region"><strong>Минская</strong></td>
+                    <td headers="th-city th-cityname">Минск</td>
+                    <td headers="th-city th-street">ул. Сладкая, 15</td>
+                    <td headers="th-phone">+375 (17) 123-45-67</td>
+                </tr>
+                <tr>
+                    <td headers="th-city th-cityname">Минск</td>
+                    <td headers="th-city th-street">пр. Независимости, 100</td>
+                    <td headers="th-phone">+375 (17) 123-45-68</td>
+                </tr>
+                <tr>
+                    <td headers="th-city th-cityname">Борисов</td>
+                    <td headers="th-city th-street">ул. Ленина, 42</td>
+                    <td headers="th-phone">+375 (177) 76-54-32</td>
+                </tr>
+                <tr>
+                    <td rowspan="2" headers="th-region"><strong>Гомельская</strong></td>
+                    <td headers="th-city th-cityname">Гомель</td>
+                    <td headers="th-city th-street">ул. Советская, 8</td>
+                    <td headers="th-phone">+375 (232) 33-22-11</td>
+                </tr>
+                <tr>
+                    <td headers="th-city th-cityname">Мозырь</td>
+                    <td headers="th-city th-street">ул. Интернациональная, 25</td>
+                    <td headers="th-phone">+375 (236) 44-55-66</td>
+                </tr>
+                <tr>
+                    <td headers="th-region"><strong>Брестская</strong></td>
+                    <td headers="th-city th-cityname">Брест</td>
+                    <td headers="th-city th-street">ул. Московская, 10 (скоро открытие)</td>
+                    <td headers="th-phone"></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ============ 6. СЕРТИФИКАТ ============ -->
+    <section id="certificate">
+        <h2>🏆 Сертификат качества</h2>
+        
+        <article>
+            <header>
+                <p><small>РЕСПУБЛИКА БЕЛАРУСЬ</small></p>
+                <h3>СЕРТИФИКАТ КАЧЕСТВА</h3>
+            </header>
+            
+            <p>
+                Настоящим удостоверяется, что<br>
+                <strong>Кондитерская «Сладкая жизнь»</strong><br>
+                соответствует всем санитарным нормам и требованиям 
+                <abbr title="Государственный стандарт">ГОСТ</abbr> 30389-2013 
+                и ГОСТ 30390-2013.
+            </p>
+            
+            <p>
+                Выдан: <time datetime="2020-01-15">15 января 2020 года</time><br>
+                Действителен до: <time datetime="2030-01-15">15 января 2030 года</time>
+            </p>
+            
+            <footer>
+                <p><small>Главный санитарный врач: _________________</small></p>
+                <p><small>Директор: _________________</small></p>
+            </footer>
+        </article>
+    </section>
+
+    <!-- ============ 7. СТИХОТВОРЕНИЕ ============ -->
+    <section id="poem">
+        <h2>📜 Стихотворение о сладостях</h2>
+        
+        <h3>Фиксированный перевод строки:</h3>
+        <p>
+            Есть на свете сладкий рай -<br>
+            Торт, печенье, мармелад,<br>
+            Пирожки и шоколад,<br>
+            Только кушать успевай!
+        </p>
+        
+        <h3>Потенциальный перевод строки:</h3>
+        <pre>
+Приходите в гости к нам,
+   Мы нальём Вам чаю,
+Угостим мы Вас тортом -
+   Только так, без счёту!
+        </pre>
+    </section>
+
+    <!-- ============ 8. ТРИ ВИДА СПИСКОВ ============ -->
+    <section id="lists">
+        <h2>📚 Три вида списков</h2>
+        
+        <h3>1. Маркированный список</h3>
+        <ul>
+            <li>Торты</li>
+            <li>Пирожные</li>
+            <li>Печенье</li>
+        </ul>
+        
+        <h3>2. Нумерованный список</h3>
+        <ol>
+            <li>Замесить тесто</li>
+            <li>Испечь коржи</li>
+            <li>Украсить торт</li>
+        </ol>
+        
+        <h3>3. Список определений</h3>
+        <dl>
+            <dt>Ганаш</dt>
+            <dd>Шоколадный крем из шоколада и сливок.</dd>
+            
+            <dt>Макарун</dt>
+            <dd>Французское миндальное печенье.</dd>
+            
+            <dt>Бисквит</dt>
+            <dd>Воздушное тесто для коржей.</dd>
+        </dl>
+    </section>
+
+    <!-- ============ 9. ЦИТАТЫ ============ -->
+    <section id="quotes">
+        <h2>💬 Цитаты</h2>
+        
+        <h3>Короткая цитата</h3>
+        <p lang="en"><q>A little sweetness makes a beautiful day.</q></p>
+        <p>
+            Как сказала наш шеф-кондитер: <q>Хороший десерт - это маленькое произведение искусства.</q>
+        </p>
+        
+        <h3>Длинная цитата</h3>
+        <blockquote>
+            <p>
+                Настоящее кондитерское искусство - это когда ты пробуешь десерт 
+                и понимаешь, что его создавали с любовью.
+            </p>
+            <footer>
+                - <cite>Анна Петрова, шеф-кондитер</cite>
+            </footer>
+        </blockquote>
+    </section>
+
+    <!-- ============ 10. АУДИО ============ -->
+    <section id="audio">
+        <h2>🎵 Корпоративный гимн</h2>
+        
+        <audio controls preload="metadata">
+            <source src="{% static 'audio/hymn.mp3' %}" type="audio/mpeg">
+            <source src="{% static 'audio/hymn.ogg' %}" type="audio/ogg">
+            Ваш браузер не поддерживает аудио.
+            <a href="{% static 'audio/hymn.mp3' %}" download>Скачать гимн (MP3)</a>
+        </audio>
+    </section>
+
+    <!-- ============ 11. ССЫЛКИ НА СКАЧИВАНИЕ ============ -->
+    <section id="downloads">
+        <h2>📄 Документы для скачивания</h2>
+        
+        <ul>
+            <li>
+                <a href="{% static 'documents/price-list.pdf' %}" download>
+                    📋 Скачать прайс-лист (PDF)
+                </a>
+            </li>
+            <li>
+                <a href="{% static 'documents/menu.pdf' %}" download>
+                    📖 Скачать меню (PDF)
+                </a>
+            </li>
+            <li>
+                <a href="{% static 'documents/certificate.pdf' %}" download>
+                    🏆 Скачать сертификат (PDF)
+                </a>
+            </li>
+            <li>
+                <a href="{% static 'documents/contract.docx' %}" download>
+                    📝 Скачать договор (DOCX)
+                </a>
+            </li>
+            <li>
+                <a href="https://example.com" target="_blank" rel="noopener noreferrer">
+                    🌐 Открыть сайт партнёра (в новой вкладке)
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ============ 12. ВЫПАДАЮЩИЕ СПИСКИ ============ -->
+    <section>
+        <h2>📝 Два вида выпадающих списков</h2>
+        
+        <h3>1. &lt;select&gt; с &lt;option&gt;</h3>
+        <label for="cake-type">Выберите тип торта:</label>
+        <select id="cake-type" name="cake_type">
+            <option value="">- Выберите -</option>
+            <option value="napoleon" selected>Наполеон</option>
+            <option value="medovik">Медовик</option>
+            <option value="prague">Прага</option>
+            <option value="cheesecake">Чизкейк</option>
+        </select>
+        
+        <h3>2. &lt;datalist&gt; (автодополнение)</h3>
+        <label for="cake-input">Начните вводить название торта:</label>
+        <input type="text" id="cake-input" name="cake" list="cakes-list" placeholder="Например, Наполеон">
+        <datalist id="cakes-list">
+            <option value="Наполеон">
+            <option value="Медовик">
+            <option value="Прага">
+            <option value="Чизкейк">
+            <option value="Красный бархат">
+        </datalist>
+    </section>
+
+    <!-- ============ 13. ФОРМА ============ -->
+    <section id="feedback">
+        <h2>📧 Форма обратной связи</h2>
+        
+        <form method="post" action="#feedback" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <fieldset>
+                <legend>👤 Личные данные</legend>
+                
+                <p>
+                    <label for="fb-name">Имя *</label><br>
+                    <input type="text" id="fb-name" name="name" required 
+                           placeholder="Иван Иванов" minlength="2" maxlength="50" size="30">
+                </p>
+                
+                <p>
+                    <label for="fb-email">Email *</label><br>
+                    <input type="email" id="fb-email" name="email" required 
+                           placeholder="ivan@example.com">
+                </p>
+                
+                <p>
+                    <label for="fb-phone">Телефон</label><br>
+                    <input type="tel" id="fb-phone" name="phone" 
+                           pattern="\+375 \(\d{2}\) \d{3}-\d{2}-\d{2}" 
+                           placeholder="+375 (29) 123-45-67"
+                           title="Формат: +375 (29) 123-45-67">
+                </p>
+                
+                <p>
+                    <label for="fb-date">Дата заказа</label><br>
+                    <input type="date" id="fb-date" name="date" 
+                           min="{% now 'Y-m-d' %}" value="{% now 'Y-m-d' %}">
+                </p>
+                
+                <p>
+                    <label for="fb-time">Время доставки</label><br>
+                    <input type="time" id="fb-time" name="time" value="12:00">
+                </p>
+                
+                <p>
+                    <label for="fb-number">Количество гостей (от 1 до 100)</label><br>
+                    <input type="number" id="fb-number" name="guests" min="1" max="100" value="10">
+                </p>
+                <p>
+                    <label for="fb-customer-code">Номер клиента (выдаётся после регистрации)</label><br>
+                    <input type="text" id="fb-customer-code" value="Не присвоен" disabled>
+                </p>
+                <p>
+                    <label for="fb-rating">Оценка сайта (1-10)</label><br>
+                    <input type="range" id="fb-rating" name="rating" 
+                           min="1" max="10" value="8">
+                </p>
+                
+                <p>
+                    <label for="fb-color">Любимый цвет упаковки</label><br>
+                    <input type="color" id="fb-color" name="color" value="#ff9800">
+                </p>
+            </fieldset>
+            
+            <fieldset>
+                <legend>📩 Тип обращения</legend>
+                
+                <p>
+                    <label>
+                        <input type="radio" name="contact_type" value="order" checked>
+                        🎂 Заказ торта
+                    </label>
+                    <br>
+                    <label>
+                        <input type="radio" name="contact_type" value="question">
+                        ❓ Вопрос
+                    </label>
+                    <br>
+                    <label>
+                        <input type="radio" name="contact_type" value="cooperation">
+                        🤝 Сотрудничество
+                    </label>
+                </p>
+                
+                <p>
+                    <label for="fb-select">Способ связи:</label>
+                    <select id="fb-select" name="contact_method">
+                        <option value="email">Email</option>
+                        <option value="phone" selected>Телефон</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="telegram">Telegram</option>
+                    </select>
+                </p>
+                
+                <p>
+                    <label>
+                        <input type="checkbox" name="agree" required>
+                        Я согласен с обработкой данных *
+                    </label>
+                    <br>
+                    <label>
+                        <input type="checkbox" name="newsletter" checked>
+                        Хочу получать новости
+                    </label>
+                </p>
+            </fieldset>
+            
+            <fieldset>
+                <legend>📝 Сообщение</legend>
+                
+                <p>
+                    <label for="fb-message">Текст сообщения *</label><br>
+                    <textarea id="fb-message" name="message" required 
+                              rows="5" cols="50" 
+                              minlength="10" maxlength="1000"
+                              placeholder="Опишите ваш запрос (минимум 10 символов, максимум 1000)"></textarea>
+                </p>
+                
+                <p>
+                    <label for="fb-file">Прикрепить файл</label><br>
+                    <input type="file" id="fb-file" name="file" 
+                           accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+                </p>
+            </fieldset>
+            
+            <p>
+                <input type="button" value="🔍 Предпросмотр" onclick="alert('Предпросмотр')">
+                <button type="submit">📧 Отправить</button>
+                <button type="reset">🔄 Сбросить</button>
+            </p>
+        </form>
+    </section>
+    
+</article>
+
+{% endblock %}

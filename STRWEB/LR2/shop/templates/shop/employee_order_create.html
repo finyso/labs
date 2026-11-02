@@ -1,0 +1,29 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Создание заказа (сотрудник){% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/employee_order_create.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<h1>➕ Создание заказа (сотрудник)</h1>
+<p><a href="{% url 'employee_dashboard' %}">← Назад в панель</a></p>
+
+<div class="form-card">
+    <form method="post">
+        {% csrf_token %}
+        <label>Клиент:</label>
+        <select name="client_id" required>
+            <option value="">Выберите клиента</option>
+            {% for client in clients %}
+                <option value="{{ client.id }}">{{ client.name }} ({{ client.phone }})</option>
+            {% endfor %}
+        </select>
+        {{ form.as_p }}
+        <button type="submit">✅ Создать заказ</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,210 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/product_detail.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- Хлебные крошки -->
+<nav class="breadcrumbs" aria-label="Навигационная цепочка">
+    <a href="{% url 'home' %}">Главная</a> /
+    <a href="{% url 'products' %}">Товары</a> /
+    <a href="{% url 'products' %}?search={{ product.category.name }}">{{ product.category.name }}</a> /
+    <span>{{ product.name }}</span>
+</nav>
+
+<!-- Карточка товара -->
+<article class="product-detail">
+    
+    <!-- Галерея -->
+<figure class="gallery">
+    {% if product.image %}
+        <img src="{{ product.image.url }}" 
+             alt="{{ product.name }}" 
+             id="mainImage"
+             style="width: 100%; max-width: 500px; height: auto; border-radius: 8px;">
+    {% else %}
+        <div style="width: 100%; max-width: 500px; height: 300px; background: #f0f0f0; 
+                    display: flex; align-items: center; justify-content: center; font-size: 60px;">
+            🍰
+        </div>
+    {% endif %}
+    
+    <figcaption>{{ product.name }}</figcaption>
+    
+    <!-- Миниатюры (показываются только если есть доп. картинки) -->
+    {% if product.image_2 or product.image_3 %}
+    <div style="display: flex; gap: 10px; margin-top: 10px;">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" 
+                 alt="{{ product.name }} фото 1"
+                 width="80" height="80"
+                 style="object-fit: cover; cursor: pointer; border: 2px solid #ff9800;"
+                 onclick="document.getElementById('mainImage').src = this.src;">
+        {% endif %}
+        {% if product.image_2 %}
+            <img src="{{ product.image_2.url }}" 
+                 alt="{{ product.name }} фото 2"
+                 width="80" height="80"
+                 style="object-fit: cover; cursor: pointer;"
+                 onclick="document.getElementById('mainImage').src = this.src;">
+        {% endif %}
+        {% if product.image_3 %}
+            <img src="{{ product.image_3.url }}" 
+                 alt="{{ product.name }} фото 3"
+                 width="80" height="80"
+                 style="object-fit: cover; cursor: pointer;"
+                 onclick="document.getElementById('mainImage').src = this.src;">
+        {% endif %}
+    </div>
+    {% endif %}
+</figure>
+    
+    <!-- Информация -->
+    <div class="product-info">
+        <span class="product-category-badge">
+            {{ product.category.name }}
+            {% if product.is_hit %} 🔥 ХИТ{% endif %}
+        </span>
+        
+        <h1>{{ product.name }}</h1>
+        
+        <div class="product-price-large">{{ product.price }} руб.</div>
+        
+        <div class="product-description">
+            {{ product.description }}
+        </div>
+        
+        <!-- Характеристики -->
+        {% if product.composition or product.weight or product.shelf_life %}
+        <section class="product-specs">
+            <h3>📋 Характеристики</h3>
+            
+            {% if product.composition %}
+            <div class="spec-row">
+                <span class="spec-label">Состав:</span>
+                <span class="spec-value">{{ product.composition }}</span>
+            </div>
+            {% endif %}
+            
+            {% if product.weight %}
+            <div class="spec-row">
+                <span class="spec-label">Вес / объём:</span>
+                <span class="spec-value">{{ product.weight }}</span>
+            </div>
+            {% endif %}
+            
+            {% if product.shelf_life %}
+            <div class="spec-row">
+                <span class="spec-label">Срок хранения:</span>
+                <span class="spec-value">{{ product.shelf_life }}</span>
+            </div>
+            {% endif %}
+            
+            <div class="spec-row">
+                <span class="spec-label">Единица измерения:</span>
+                <span class="spec-value">{{ product.get_unit_display }}</span>
+            </div>
+            
+            <div class="spec-row">
+                <span class="spec-label">В наличии:</span>
+                <span class="spec-value">
+                    {% if product.is_available %}✅ Да{% else %}❌ Нет{% endif %}
+                </span>
+            </div>
+        </section>
+        {% endif %}
+        
+        <!-- Кнопка "В корзину" -->
+        <div class="add-to-cart-section">
+            {% if user.is_authenticated %}
+                {% if product.is_available %}
+                    <a href="{% url 'add_to_cart' product.id %}" class="btn-add-cart">
+                        🛒 Добавить в корзину
+                    </a>
+                {% else %}
+                    <span class="btn-add-cart btn-not-available">❌ Нет в наличии</span>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-add-cart">
+                    🔑 Войдите, чтобы купить
+                </a>
+            {% endif %}
+        </div>
+        
+        <p style="font-size: 13px; color: #999; margin-top: 15px;">
+            🚚 Доставка по Минску от 50 руб. — бесплатно
+        </p>
+    </div>
+</article>
+
+<!-- Похожие товары -->
+{% if related_products %}
+<section class="related-products" aria-labelledby="related-title">
+    <h2 class="section-title" id="related-title" style="font-size: 22px; border-left: 5px solid #ff9800; padding-left: 15px; margin-bottom: 20px;">
+        🍰 Похожие товары
+    </h2>
+    
+    <div class="related-grid">
+        {% for rel in related_products %}
+        <a href="{% url 'product_detail' rel.id %}" class="related-card">
+            {% if rel.image %}
+                <img src="{{ rel.image.url }}" alt="{{ rel.name }}">
+            {% else %}
+                <div style="height: 150px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; font-size: 50px;">🍰</div>
+            {% endif %}
+            <div class="related-body">
+                <h4>{{ rel.name }}</h4>
+                <div class="related-price">{{ rel.price }} руб.</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Отзывы о товаре -->
+{% if reviews %}
+<section class="reviews-section" aria-labelledby="reviews-title">
+    <h2 class="section-title" id="reviews-title" style="font-size: 22px; border-left: 5px solid #ff9800; padding-left: 15px; margin-bottom: 20px;">
+        ⭐ Отзывы о товаре
+    </h2>
+    
+    {% for review in reviews %}
+    <article class="review-item">
+        <div class="review-header">
+            <strong>{{ review.client.name }}</strong>
+            <div class="review-rating">
+                {% for i in "12345"|make_list %}
+                    {% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}
+                {% endfor %}
+            </div>
+            <time class="review-date" datetime="{{ review.created_at|date:'Y-m-d' }}">
+                {{ review.created_at|date:"d/m/Y H:i" }}
+            </time>
+        </div>
+        <p>{{ review.text }}</p>
+    </article>
+    {% endfor %}
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function changeImage(thumbnail) {
+        const mainImage = document.getElementById('mainImage');
+        if (mainImage) {
+            mainImage.src = thumbnail.src;
+        }
+        document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+        thumbnail.classList.add('active');
+    }
+</script>
+{% endblock %}

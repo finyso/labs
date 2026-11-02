@@ -1,0 +1,14 @@
+.admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    .btn { padding: 8px 15px; border-radius: 5px; text-decoration: none; display: inline-block; border: none; cursor: pointer; }
+    .btn-primary { background: #28a745; color: white; }
+    .btn-warning { background: #ffc107; color: #000; }
+    .btn-danger { background: #dc3545; color: white; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; }
+    th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+    th { background: #4a2a1a; color: white; }
+    .stats-card { background: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .actions { display: flex; gap: 8px; }
+    .search-form { margin-bottom: 20px; display: flex; gap: 10px; }
+    .search-form input { padding: 8px; flex: 1; border: 1px solid #ddd; border-radius: 5px; }
+    .search-form button { background: #ff9800; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
