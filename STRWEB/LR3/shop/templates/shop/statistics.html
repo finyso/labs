@@ -1,0 +1,63 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}📊 Статистика | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/statistics.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<h1>📊 Статистика кондитерской "Сладкая жизнь"</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_sales.count|default:"0" }}</div>
+        <div>Всего заказов</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_sales.total|default:"0"|floatformat:0 }} ₽</div>
+        <div>Общая выручка</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_sales.avg|default:"0"|floatformat:2 }} ₽</div>
+        <div>Средний чек</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ avg_client_age|default:"0" }}</div>
+        <div>Средний возраст</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ median_client_age|default:"0" }}</div>
+        <div>Медианный возраст</div>
+    </div>
+</div>
+
+<div class="chart-container">
+    <h3>📊 Популярные товары</h3>
+    <img src="data:image/png;base64,{{ popular_chart }}" alt="Популярные товары">
+</div>
+
+<div class="chart-container">
+    <h3>💰 Выручка по категориям</h3>
+    <img src="data:image/png;base64,{{ category_chart }}" alt="Продажи по категориям">
+</div>
+
+<div class="chart-container">
+    <h3>📈 Динамика продаж (последние 30 дней)</h3>
+    <img src="data:image/png;base64,{{ trend_chart }}" alt="Динамика продаж">
+</div>
+
+<div class="chart-container">
+    <h3>🏆 Топ-5 популярных товаров</h3>
+    <table>
+        <thead><tr><th>Товар</th><th>Продано (шт)</th><th>Выручка</th></tr></thead>
+        <tbody>
+            {% for item in popular_products %}
+            <tr><td>{{ item.product__name }}</td><td>{{ item.total_quantity|default:0 }}</td><td>{{ item.total_revenue|default:0|floatformat:2 }} ₽</td></tr>
+            {% empty %}<tr><td colspan="3">Нет данных</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

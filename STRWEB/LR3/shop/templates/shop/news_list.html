@@ -1,0 +1,108 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}📰 Новости | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/news_list.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- Заголовок -->
+<header class="news-header">
+    <h1>📰 Новости и статьи</h1>
+    <p>Узнайте последние новости из жизни кондитерской «Сладкая жизнь»</p>
+</header>
+
+<!-- Хлебные крошки -->
+<nav class="breadcrumbs" aria-label="Навигация" style="margin-bottom: 20px; font-size: 14px; color: #666;">
+    <a href="{% url 'home' %}" style="color: #ff9800; text-decoration: none;">Главная</a> /
+    <span>Новости</span>
+</nav>
+
+<picture>
+    <!-- Показывается на экранах до 600px -->
+    <source media="(max-width: 600px)" 
+            srcset="{% static 'images/dessert-macarons.jpg' %}">
+    
+    <!-- Показывается на экранах 601-1200px -->
+    <source media="(max-width: 1200px)" 
+            srcset="{% static 'images/dessert-eclairs.jpg' %}">
+    
+    <!-- Показывается на экранах больше 1200px -->
+    <img class="news-cover" src="{% static 'images/dessert-cake.jpg' %}" 
+         alt="Свежие десерты кондитерской «Сладкая жизнь»">
+</picture>
+
+<!-- Список новостей -->
+{% if news_list %}
+    <section class="news-grid" aria-label="Список новостей">
+        {% for news in news_list %}
+        <article class="news-card">
+            <div class="news-image-wrapper">
+                {% if news.image %}
+                    <img src="{{ news.image.url }}" alt="{{ news.title }}" loading="lazy">
+                {% else %}
+                    <img src="{% static 'images/dessert-cake.jpg' %}" alt="Десерты кондитерской «Сладкая жизнь»" loading="lazy">
+                {% endif %}
+            </div>
+            
+            <div class="news-card-body">
+                <h2>
+                    <a href="{% url 'news_detail' news.id %}" style="text-decoration: none; color: inherit;">
+                        {{ news.title }}
+                    </a>
+                </h2>
+                
+                <div class="news-meta">
+                    <span>
+                        📅 <time datetime="{{ news.created_at|date:'Y-m-d' }}">
+                            {{ news.created_at|date:"d/m/Y" }}
+                        </time>
+                    </span>
+                    {% if news.is_published %}
+                    <span>✅ Опубликовано</span>
+                    {% endif %}
+                </div>
+                
+                <p class="news-summary">{{ news.summary }}</p>
+                
+                <a href="{% url 'news_detail' news.id %}" class="news-read-more">
+                    Читать далее <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+    
+    <!-- Пагинация -->
+    {% if is_paginated %}
+    <nav class="pagination" aria-label="Навигация по страницам">
+        {% if page_obj.has_previous %}
+            <a href="?page=1" aria-label="Первая страница">« Первая</a>
+            <a href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+        {% endif %}
+        
+        <span class="current" aria-current="page">
+            Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+        </span>
+        
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Вперёд →</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}" aria-label="Последняя страница">Последняя »</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+
+{% else %}
+    <div class="empty-news">
+        <div class="icon">📭</div>
+        <h2>Новостей пока нет</h2>
+        <p style="color: #666; margin-bottom: 20px;">Скоро здесь появятся свежие новости</p>
+        <a href="{% url 'home' %}" class="btn">← Вернуться на главную</a>
+    </div>
+{% endif %}
+
+{% endblock %}

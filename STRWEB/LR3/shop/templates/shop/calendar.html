@@ -1,0 +1,50 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}📅 Календарь | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/calendar.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<div class="calendar-container">
+    <h1>📅 Текстовый календарь</h1>
+    
+    <div class="calendar-nav">
+        <a href="?year={{ prev_year }}&month={{ prev_month }}">← {{ prev_month }}.{{ prev_year }}</a>
+        <h2>{{ month_name }} {{ year }}</h2>
+        <a href="?year={{ next_year }}&month={{ next_month }}">{{ next_month }}.{{ next_year }} →</a>
+    </div>
+    
+    <table>
+        <thead>
+            <tr><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr>
+        </thead>
+        <tbody>
+            {% for week in calendar %}
+            <tr>
+                {% for day in week %}
+                    {% if day == 0 %}
+                        <td class="empty"></td>
+                    {% else %}
+                        <td>{% if day == today %}<span class="today">{{ day }}</span>{% else %}{{ day }}{% endif %}</td>
+                    {% endif %}
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div class="time-info">
+        <p>🕐 Текущее время (ваша таймзона): {{ current_time|date:"d/m/Y H:i:s" }}</p>
+        <p>🌍 Ваш часовой пояс: {{ user_timezone }}</p>
+        <p>📅 UTC время: {{ utc_time|date:"d/m/Y H:i:s" }}</p>
+    </div>
+    
+    <div style="text-align: center;">
+        <a href="{% url 'home' %}" class="back-link">← Вернуться на главную</a>
+    </div>
+</div>
+{% endblock %}

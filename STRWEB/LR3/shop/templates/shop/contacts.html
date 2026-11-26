@@ -1,0 +1,138 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}📞 Контакты | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/contacts.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- Заголовок -->
+<header class="contacts-header">
+    <h1>📞 Наши контакты</h1>
+    <p>Свяжитесь с нами любым удобным способом — мы всегда рады помочь!</p>
+</header>
+
+<!-- Основные контакты -->
+<section class="contact-cards" aria-label="Контактная информация">
+    <div class="contact-card">
+        <div class="icon">📍</div>
+        <h3>Адрес</h3>
+        <address>
+            г. Минск,<br>
+            ул. Сладкая, 15
+        </address>
+    </div>
+    
+    <div class="contact-card">
+        <div class="icon">📞</div>
+        <h3>Телефон</h3>
+        <p>
+            <a href="tel:+375171234567">+375 (17) 123-45-67</a><br>
+            <a href="tel:+375291234567">+375 (29) 123-45-67</a>
+        </p>
+    </div>
+    
+    <div class="contact-card">
+        <div class="icon">📧</div>
+        <h3>Email</h3>
+        <p>
+            <a href="mailto:info@sweetlife.by">info@sweetlife.by</a><br>
+            <a href="mailto:order@sweetlife.by">order@sweetlife.by</a>
+        </p>
+    </div>
+    
+    <div class="contact-card">
+        <div class="icon">🕐</div>
+        <h3>Режим работы</h3>
+        <p>
+            Пн-Пт: 09:00 – 21:00<br>
+            Сб-Вс: 10:00 – 20:00
+        </p>
+    </div>
+</section>
+
+<!-- Карта -->
+<section class="map-section">
+    <h2 style="color: #2d1810; font-size: 28px; margin-bottom: 25px; border-left: 5px solid #ff9800; padding-left: 15px;">
+        🗺️ Как нас найти
+    </h2>
+    <div class="map-container">
+        <iframe 
+            src="https://www.openstreetmap.org/export/embed.html?bbox=27.5%2C53.85%2C27.7%2C53.95&amp;layer=mapnik" 
+            title="Карта расположения кондитерской «Сладкая жизнь»"
+            loading="lazy">
+        </iframe>
+    </div>
+</section>
+
+<!-- Наша команда -->
+<section class="team-section">
+    <h2>👥 Наша команда</h2>
+    
+    {% if contacts %}
+    <div class="team-grid">
+        {% for contact in contacts %}
+        <article class="team-card">
+            <div class="team-photo-wrapper">
+                {% if contact.employee.photo %}
+                    <img src="{{ contact.employee.photo.url }}" 
+                         alt="Фото {{ contact.employee.name }}" 
+                         class="team-photo">
+                {% else %}
+                    <div class="no-photo">👤</div>
+                {% endif %}
+            </div>
+            
+            <div class="team-info">
+                <h3>{{ contact.employee.name }}</h3>
+                <span class="team-position">
+                    {{ contact.employee.get_position_display }}
+                </span>
+                
+                <p class="team-responsibilities">
+                    {{ contact.responsibilities }}
+                </p>
+                
+                <div class="team-contacts">
+                    <a href="tel:{{ contact.work_phone }}">
+                        📞 {{ contact.work_phone }}
+                    </a>
+                    <a href="mailto:{{ contact.work_email }}">
+                        📧 {{ contact.work_email }}
+                    </a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p style="text-align: center; color: #666;">Информация о сотрудниках скоро появится</p>
+    {% endif %}
+</section>
+
+<!-- Реквизиты и соцсети -->
+<section class="requisites-section">
+    <h2>🏢 Реквизиты компании</h2>
+    
+    <address>
+        <strong>Полное наименование:</strong> Общество с ограниченной ответственностью «Сладкая жизнь»<br>
+        <strong>Сокращённое:</strong> ООО «Сладкая жизнь»<br>
+        <strong><abbr title="Учётный номер плательщика">УНП</abbr>:</strong> 123456789<br>
+        <strong>Юридический адрес:</strong> 220000, г. Минск, ул. Сладкая, 15<br>
+        <strong>Банк:</strong> ОАО «Приорбанк», <abbr title="Банковский идентификационный код">БИК</abbr> 123456789<br>
+        <strong>Расчётный счёт:</strong> BY12 PJCB 3012 0000 0000 0000 0000<br>
+    </address>
+    
+    <div class="social-links">
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" title="Instagram">📷</a>
+        <a href="https://vk.com" target="_blank" rel="noopener" class="social-link" title="ВКонтакте">🔵</a>
+        <a href="https://t.me" target="_blank" rel="noopener" class="social-link" title="Telegram">✈️</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" class="social-link" title="YouTube">📺</a>
+    </div>
+</section>
+
+{% endblock %}

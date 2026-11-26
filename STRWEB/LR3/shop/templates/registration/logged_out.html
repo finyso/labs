@@ -1,0 +1,22 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}👋 Выход | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/logged_out.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<div class="logout-container">
+    <div class="message">
+        <h2>✅ Вы успешно вышли из системы</h2>
+        <p>Спасибо за посещение нашей кондитерской!</p>
+        <div class="links">
+            <a href="/">🏠 На главную</a>
+            <a href="/login/">🔑 Войти снова</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

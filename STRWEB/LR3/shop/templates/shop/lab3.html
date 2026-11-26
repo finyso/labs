@@ -1,0 +1,68 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Лабораторная 3 · Вариант 24{% endblock %}
+{% block content %}
+<h1>Лабораторная работа 3 · JavaScript</h1>
+<p>Вариант 24. <a href="{% url 'home' %}">Слайдер</a> · <a href="{% url 'team' %}">Таблица сотрудников</a> · <a href="{% url 'products' %}">Каталог по 3 товара</a></p>
+<section class="lab-panel">
+    <h2>Дата рождения</h2>
+    <form id="birthday-form"><label>Ваша дата рождения <input id="birthday" type="date" required></label><button>Рассчитать возраст</button></form>
+    <p id="birthday-result" class="lab-status" role="status"></p>
+</section>
+<section class="lab-panel">
+    <h2>Конструктор текстовых областей</h2>
+    <p>Настройте атрибуты и введите текст. Поля и их содержимое сохраняются в этом браузере.</p>
+    <label><input id="add-textarea" type="checkbox"> Добавить новую текстовую область</label>
+    <div id="textarea-list"></div><p id="storage-status" role="status"></p>
+</section>
+<section class="lab-panel">
+    <h2>Абоненты сотовой связи</h2>
+    <p>Сначала выбираются абоненты с максимальным числом звонков внутри сети; среди них — все абоненты с минимальной средней длительностью. Длительность указывается в минутах.</p>
+    <label>Вариант наследования <select id="inheritance-mode"><option value="class">class / extends</option><option value="prototype">Функции и прототипы</option></select></label>
+    <form id="subscriber-form" class="lab-row">
+        <label>Оператор <input name="operator" maxlength="60" required></label>
+        <label>Телефон <input name="phone" type="tel" maxlength="20" required placeholder="+375 (29) 111-22-33"></label>
+        <label>Число звонков <input name="calls" type="number" min="0" max="1000000" step="1" required></label>
+        <label>Общая длительность <input name="duration" type="number" min="0" max="1000000000" step="any" required></label>
+        <button>Добавить абонента</button>
+    </form>
+    <p id="subscriber-status" role="status"></p>
+    <div class="table-scroll"><table><caption>Данные за последний месяц</caption><thead><tr><th>Оператор</th><th>Телефон</th><th>Звонки</th><th>Длительность, мин.</th><th>Средняя, мин.</th><th>Действие</th></tr></thead><tbody id="subscriber-rows"></tbody></table></div>
+    <button id="subscriber-solve" type="button">Найти абонентов</button>
+    <p id="subscriber-result" class="lab-status" role="status"></p>
+</section>
+<section class="lab-panel">
+    <h2>График ln(1 − x)</h2>
+    <p>F(x) = −Σ xᵏ/k, k = 1…n, |x| &lt; 1. Эталон: Math.log(1 − x).</p>
+    <form id="chart-form" class="lab-row">
+        <label>Начало x <input name="start" type="number" min="-0.99" max="0.98" step="any" value="-0.9" required></label>
+        <label>Конец x <input name="end" type="number" min="-0.98" max="0.99" step="any" value="0.9" required></label>
+        <label>Шаг <input name="step" type="number" min="0.001" max="1" step="any" value="0.1" required></label>
+        <label>Число членов n <input name="terms" type="number" min="1" max="1000" step="1" value="20" required></label>
+        <button>Построить график</button>
+        <button id="chart-save" type="button">Сохранить PNG</button>
+    </form>
+    <p id="chart-status" role="status"></p>
+    <div class="chart-box"><canvas id="series-chart" role="img" aria-label="Сравнение ряда и Math.log(1 − x). Значения доступны в таблице ниже."></canvas></div>
+    <div class="table-scroll"><table><caption>x, значение ряда F(x), число членов n и Math F(x)</caption><thead><tr><th>x</th><th>F(x)</th><th>n</th><th>Math F(x)</th><th>Абсолютная погрешность</th></tr></thead><tbody id="series-rows"></tbody></table></div>
+</section>
+<section class="lab-panel">
+    <h2>Браузерный API: синтез речи</h2>
+    <label>Текст для озвучивания <textarea id="speech-text" maxlength="500" rows="3">Добро пожаловать в кондитерскую Сладкая жизнь!</textarea></label>
+    <button id="speech-start" type="button">Озвучить</button><button id="speech-stop" type="button">Остановить</button>
+    <p id="speech-status" role="status"></p>
+</section>
+<section class="sweet-scroll" aria-label="Анимация сладостей при прокрутке">
+    <div class="sweet-stage"><h2>Сладости в полёте</h2><p>Прокручивайте вниз и вверх: сладости летят, вращаются и меняют размер.</p>
+        <img class="flying-sweet" src="{% static 'images/dessert-macarons.jpg' %}" alt="Макаруны" style="left:8%;top:260px">
+        <img class="flying-sweet" src="{% static 'images/dessert-eclairs.jpg' %}" alt="Эклеры" style="left:40%;top:280px">
+        <img class="flying-sweet" src="{% static 'images/dessert-cake.jpg' %}" alt="Пирожное" style="left:72%;top:240px">
+    </div>
+</section>
+<section class="lab-panel"><h2>Ещё одна анимация</h2><span class="pulse-sweet" role="img" aria-label="Пирожное">🧁</span> <button id="animate-sweet" type="button">Подбросить пирожное</button></section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'vendor/chart.umd.js' %}" defer></script>
+<script src="{% static 'js/subscribers.js' %}" defer></script>
+<script src="{% static 'js/lab3.js' %}" defer></script>
+{% endblock %}

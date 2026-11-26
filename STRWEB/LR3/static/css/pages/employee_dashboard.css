@@ -1,0 +1,17 @@
+.stats { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+    .stat-card { background: white; padding: 15px; border-radius: 5px; flex: 1; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .stat-number { font-size: 28px; font-weight: bold; color: #4CAF50; }
+    .section { background: white; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background: #f2f2f2; }
+    .status { padding: 3px 8px; border-radius: 3px; font-size: 12px; }
+    .status-pending { background: #ffc107; color: #000; }
+    .status-completed { background: #28a745; color: #fff; }
+    .status-cancelled { background: #dc3545; color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; background: #007bff; color: white; border-radius: 3px; text-decoration: none; }
+    .btn-sm:hover { background: #0056b3; }
+    .btn-danger { background: #dc3545; }
+    .btn-danger:hover { background: #a71d2a; }
+    .btn-success { background: #28a745; }
+    .btn-success:hover { background: #1e7e34; }

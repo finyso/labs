@@ -1,0 +1,98 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}🛒 Корзина | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/cart.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">🛒 Моя корзина</h1>
+
+{% if cart_items %}
+    <div class="cart-container">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                    <th>Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td data-label="Товар">
+                        <div class="cart-product-info">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="cart-product-image">
+                            {% else %}
+                                <div class="cart-no-image">🍰</div>
+                            {% endif %}
+                            <a href="{% url 'product_detail' item.product.id %}" class="cart-product-name">
+                                {{ item.product.name }}
+                            </a>
+                        </div>
+                    </td>
+                    
+                    <td data-label="Цена">
+                        <span class="cart-price">{{ item.product.price }} руб.</span>
+                    </td>
+                    
+                    <td data-label="Количество">
+                        <div class="quantity-control">
+                            <form method="post" action="{% url 'update_cart' item.product.id %}" style="display: flex; gap: 5px; align-items: center;">
+                                {% csrf_token %}
+                                <button type="submit" name="quantity" value="{{ item.quantity|add:'-1' }}" class="qty-btn" {% if item.quantity <= 1 %}disabled{% endif %}>−</button>
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="99" class="qty-value" readonly>
+                                <button type="submit" name="quantity" value="{{ item.quantity|add:'1' }}" class="qty-btn">+</button>
+                            </form>
+                        </div>
+                    </td>
+                    
+                    <td data-label="Сумма">
+                        <span class="cart-price">{{ item.subtotal }} руб.</span>
+                    </td>
+                    
+                    <td data-label="Действие">
+                        <a href="{% url 'remove_from_cart' item.product.id %}" class="btn-remove" onclick="return confirm('Удалить товар из корзины?')">
+                            🗑️ Удалить
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="cart-summary">
+            <div class="cart-total">
+                Итого: <span>{{ cart_total }} руб.</span>
+            </div>
+            
+            <div class="cart-actions">
+                <a href="{% url 'products' %}" class="btn-continue">
+                    ← Продолжить покупки
+                </a>
+                <a href="{% url 'payment' %}" class="btn-pay">
+                    💳 Оплатить
+                </a>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="cart-container">
+        <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <h2>Ваша корзина пуста</h2>
+            <p style="color: #666; margin-bottom: 25px;">Добавьте товары, чтобы сделать заказ</p>
+            <a href="{% url 'products' %}" class="btn">🍪 Перейти к товарам</a>
+        </div>
+    </div>
+{% endif %}
+
+{% endblock %}
