@@ -1,0 +1,120 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}📚 Словарь терминов | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/glossary.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- Заголовок -->
+<header class="glossary-header">
+    <h1>📚 Словарь терминов и понятий</h1>
+    <p>
+        Часто задаваемые вопросы о кондитерском искусстве, ингредиентах и технологиях приготовления. 
+        Нажмите на вопрос, чтобы раскрыть ответ.
+    </p>
+    
+    <div class="search-box">
+        <input type="text" id="faq-search" placeholder="Поиск по терминам..." onkeyup="filterFAQ()">
+        <span class="search-icon">🔍</span>
+    </div>
+</header>
+
+<!-- Статистика -->
+<div class="glossary-stats">
+    <div class="stat-item">
+        <span class="stat-number">{{ terms|length }}</span>
+        <span class="stat-label">терминов в словаре</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">проверено кондитерами</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label">доступ онлайн</span>
+    </div>
+</div>
+
+<!-- Управление -->
+<div class="expand-controls">
+    <button class="expand-btn" onclick="expandAll()">📖 Развернуть все</button>
+    <button class="expand-btn" onclick="collapseAll()">📕 Свернуть все</button>
+</div>
+
+<!-- Список FAQ -->
+{% if terms %}
+<section class="faq-list" aria-label="Словарь терминов">
+    {% for term in terms %}
+    <details class="faq-item">
+        <summary>
+            <span>
+                <span class="faq-term-icon">📖</span>
+                {{ term.term }}
+            </span>
+        </summary>
+        <div class="faq-content">
+            <p>{{ term.definition|linebreaks }}</p>
+            <time class="faq-date" datetime="{{ term.added_date|date:'Y-m-d' }}">
+                Добавлено: {{ term.added_date|date:"d/m/Y" }}
+            </time>
+        </div>
+    </details>
+    {% endfor %}
+</section>
+
+{% else %}
+<div class="empty-glossary">
+    <div class="icon">📚</div>
+    <h2>Словарь пока пуст</h2>
+    <p style="color: #666; margin-bottom: 20px;">Скоро здесь появятся полезные термины</p>
+    <a href="{% url 'home' %}" class="btn">← На главную</a>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Развернуть все
+    function expandAll() {
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.open = true;
+        });
+    }
+    
+    // Свернуть все
+    function collapseAll() {
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.open = false;
+        });
+    }
+    
+    // Поиск по терминам
+    function filterFAQ() {
+        const query = document.getElementById('faq-search').value.toLowerCase().trim();
+        const items = document.querySelectorAll('.faq-item');
+        let visibleCount = 0;
+        
+        items.forEach(item => {
+            const term = item.querySelector('summary').textContent.toLowerCase();
+            const content = item.querySelector('.faq-content').textContent.toLowerCase();
+            
+            if (term.includes(query) || content.includes(query)) {
+                item.style.display = '';
+                visibleCount++;
+                // Автоматически раскрываем, если есть поисковый запрос
+                if (query.length > 2) {
+                    item.open = true;
+                }
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}

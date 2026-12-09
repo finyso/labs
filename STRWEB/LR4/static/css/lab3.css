@@ -1,0 +1,47 @@
+:root { --lab-surface:#fffaf5; --lab-ink:#37251d; --lab-border:#dac5b3; }
+[hidden] { display:none !important; }
+.lab-panel { background:var(--lab-surface); color:var(--lab-ink); padding:24px; margin:24px 0; border:1px solid var(--lab-border); border-radius:18px; }
+.lab-panel h2 { margin:0 0 16px; }
+.lab-panel label { display:block; margin:10px 0; }
+.lab-panel input:not([type=checkbox]):not([type=radio]), .lab-panel select, .lab-panel textarea { max-width:100%; padding:9px; border:1px solid var(--lab-border); border-radius:7px; }
+.lab-panel button, .slider-tools button, #theme-toggle { padding:9px 14px; border:1px solid var(--lab-border); border-radius:8px; cursor:pointer; }
+button:disabled { opacity:.5; cursor:default; }
+.lab-row { display:flex; flex-wrap:wrap; gap:16px; align-items:end; }
+.lab-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:12px; }
+.table-scroll { overflow-x:auto; }
+.lab-panel table { width:100%; min-width:650px; table-layout:auto; border-collapse:collapse; }
+.lab-panel th, .lab-panel td { padding:12px; border:1px solid var(--lab-border); text-align:left; }
+.lab-panel th button { font:inherit; color:inherit; background:transparent; }
+.lab-panel tbody tr[data-id] { cursor:pointer; }
+.lab-panel tbody tr[data-id]:hover { background:#f3e1ce; }
+.staff-photo { width:64px; height:64px; object-fit:cover; border-radius:50%; }
+.lab-pagination { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.lab-pagination [aria-current=page] { background:#653a24; color:white; }
+.field-invalid, .lab-panel .field-invalid { border:2px solid #c52246 !important; background:#ffe3ec !important; color:#6f1024 !important; }
+.lab-status { min-height:1.6em; white-space:pre-line; }
+.textarea-editor { border:1px solid var(--lab-border); border-radius:12px; padding:16px; margin:18px 0; }
+.lab-panel .textarea-preview { display:block; margin:18px 0; width:auto; max-width:100%; }
+.banner-nav { position:absolute; top:45%; z-index:2; padding:12px; }
+.banner-prev { left:10px; } .banner-next { right:10px; }
+.banner-counter { position:absolute; top:12px; right:14px; background:#332016; color:white; padding:5px 12px; border-radius:20px; }
+.banner-dot { border:0; padding:0; min-width:16px; height:16px; }
+.slider-tools { display:flex; gap:18px; flex-wrap:wrap; margin:12px 0; }
+.slider-tools label { display:inline-flex; gap:6px; align-items:center; }
+.chart-box { position:relative; height:420px; background:#fff; padding:8px; border-radius:12px; }
+.sweet-scroll { height:1100px; position:relative; margin:40px 0; }
+.sweet-stage { position:sticky; top:20px; height:480px; overflow:hidden; border-radius:24px; background:radial-gradient(ellipse at center,#ffe9bd,#efd2b2); }
+.sweet-stage h2 { padding:24px; color:#51331e; }
+.sweet-stage p { position:relative; z-index:1; padding:0 24px; background:transparent; }
+.flying-sweet { position:absolute; width:120px; height:100px; object-fit:cover; border-radius:50%; will-change:transform; }
+.pulse-sweet { display:inline-block; font-size:40px; }
+.products-grid { perspective:1000px; }
+[data-theme=dark] { color-scheme:dark; --lab-surface:#2b2420; --lab-ink:#f6e7da; --lab-border:#75604c; }
+html[data-theme=dark] body { background:#191715; color:#f6e7da; }
+html[data-theme=dark] body :is(section,article,aside,header,footer,nav,.container,.product-card,.category-card,.feature-card,.fact-card,.joke-card,.team-card,.news-item,.requisites-section,.time-info,.filter-bar,.product-body,form,.alert,.contact-card,.map-section,.table-scroll) { background-color:#2b2420; color:#f6e7da; }
+html[data-theme=dark] body :is(h1,h2,h3,h4,p,span,strong,small,label,address,td,th,summary,li,time,div) { color:inherit; }
+html[data-theme=dark] body a { color:#ffc980; }
+html[data-theme=dark] body :is(input,textarea,select,button) { background-color:#39312b; color:#fff1e4; border-color:#8c735e; }
+html[data-theme=dark] .lab-panel tbody tr[data-id]:hover { background:#534032; }
+html[data-theme=dark] .sweet-stage { background:#523c2b; }
+@media(max-width:600px) { .lab-panel { padding:14px; } .banner-content h2 { font-size:25px; } .banner-content { padding:20px; } .chart-box { height:320px; } .flying-sweet { width:80px; height:70px; } }
+@media(prefers-reduced-motion:reduce) { .product-card { transition:none !important; } .flying-sweet { will-change:auto; } }

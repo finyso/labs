@@ -1,0 +1,230 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}🍰 Главная | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
+
+{% endblock %}
+
+{% block content %}
+{% include 'shop/includes/sweet_animation.html' %}
+
+{% if banners %}
+<section class="banner-slider" aria-label="Рекламные баннеры" data-delay="{{ slider_delay }}">
+    {% for banner in banners %}
+    <div class="banner-slide {% if forloop.first %}active{% endif %}"
+         style="background-image: url('{{ banner.image.url }}');">
+        <div class="banner-content">
+            <h2>{{ banner.title }}</h2>
+            {% if banner.subtitle %}
+            <p>{{ banner.subtitle }}</p>
+            {% endif %}
+            <a href="{{ banner.button_url }}" class="banner-btn">{{ banner.button_text }}</a>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <button type="button" class="banner-nav banner-prev" aria-label="Предыдущий слайд">←</button>
+    <button type="button" class="banner-nav banner-next" aria-label="Следующий слайд">→</button>
+    <output class="banner-counter" aria-live="polite"></output>
+    <div class="banner-dots">
+        {% for banner in banners %}
+        <button type="button" class="banner-dot {% if forloop.first %}active{% endif %}" aria-label="Слайд {{ forloop.counter }}"></button>
+        {% endfor %}
+    </div>
+</section>
+<div class="slider-tools" aria-label="Параметры слайдера">
+    <label><input type="checkbox" data-slider-option="loop" checked>По кругу</label>
+    <label><input type="checkbox" data-slider-option="navs" checked>Стрелки</label>
+    <label><input type="checkbox" data-slider-option="pags" checked>Пагинация</label>
+    <label><input type="checkbox" data-slider-option="auto" checked>Автопрокрутка</label>
+    <label><input type="checkbox" data-slider-option="stopMouseHover" checked>Пауза при наведении</label>
+</div>
+{% if user.is_staff %}
+<form id="slider-settings" class="lab-panel" action="{% url 'slider_settings' %}">
+    {% csrf_token %}
+    <label>Интервал показа, секунды <input name="delay" type="number" min="1" max="60" value="{{ slider_delay }}" required></label>
+    <button>Сохранить интервал</button><p id="slider-status" role="status"></p>
+</form>
+{% endif %}
+{% endif %}
+
+<section style="text-align: center; margin: 30px 0;">
+    <h1 style="font-size: 38px; color: #2d1810; margin-bottom: 15px;">
+        🍰 Добро пожаловать в «Сладкую жизнь»!
+    </h1>
+    <p style="font-size: 17px; color: #666; max-width: 700px; margin: 0 auto;">
+        Лучшие десерты, торты и пирожные только у нас. 
+        Ручная работа, натуральные ингредиенты и любовь в каждой сладости.
+    </p>
+</section>
+
+{% if categories %}
+<section aria-labelledby="categories-title">
+    <h2 class="section-title" id="categories-title">
+        📂 Каталог продукции
+        <a href="{% url 'products' %}">Все товары →</a>
+    </h2>
+    
+    <div class="categories-grid">
+        {% for category in categories %}
+        <a href="{% url 'products' %}?search={{ category.name }}" class="category-card">
+            <div class="icon">
+                {% if 'Торт' in category.name %}🎂
+                {% elif 'Пирож' in category.name %}🧁
+                {% elif 'Печен' in category.name %}🍪
+                {% elif 'Макарун' in category.name %}🍬
+                {% elif 'Эклер' in category.name %}🥐
+                {% elif 'Капкейк' in category.name %}🧁
+                {% elif 'Пряник' in category.name %}🍯
+                {% else %}🍰{% endif %}
+            </div>
+            <h3>{{ category.name }}</h3>
+            <p style="font-size: 12px; color: #999; margin-top: 5px;">
+                {{ category.products.count }} товаров
+            </p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if hit_products %}
+<section aria-labelledby="hits-title">
+    <h2 class="section-title" id="hits-title">
+        🔥 Хиты продаж
+        <a href="{% url 'products' %}">Смотреть все →</a>
+    </h2>
+    
+    <div class="products-grid">
+        {% for product in hit_products %}
+        <a href="{% url 'product_detail' product.id %}" class="product-card">
+            <div class="product-image-wrapper">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <div class="no-image-product">🍰</div>
+                {% endif %}
+                <span class="badge">🔥 ХИТ</span>
+            </div>
+            <div class="product-body">
+                <h3>{{ product.name }}</h3>
+                <p class="product-category">{{ product.category.name }}</p>
+                <div class="product-price">{{ product.price }} руб.</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section aria-labelledby="features-title">
+    <h2 class="section-title" id="features-title">✨ Почему мы?</h2>
+    
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="icon">🌿</div>
+            <h3>Натуральные ингредиенты</h3>
+            <p>Используем только свежие и качественные продукты. Никаких консервантов и усилителей вкуса.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🚚</div>
+            <h3>Бесплатная доставка</h3>
+            <p>При заказе от 50 рублей доставка по городу бесплатно. Быстро и аккуратно.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🎂</div>
+            <h3>Индивидуальный заказ</h3>
+            <p>Создадим торт по вашему желанию. Любой дизайн, любая начинка.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">⭐</div>
+            <h3>Проверенное качество</h3>
+            <p>Более 5 лет на рынке. Тысячи довольных клиентов.</p>
+        </div>
+    </div>
+</section>
+
+<section aria-labelledby="news-title">
+    <h2 class="section-title" id="news-title">
+        📰 Последние новости
+        <a href="{% url 'news_list' %}">Все новости →</a>
+    </h2>
+    
+    <div class="news-section">
+        {% if last_news %}
+        <article class="news-item">
+            {% if last_news.image %}
+            <img src="{{ last_news.image.url }}" alt="{{ last_news.title }}">
+            {% endif %}
+            <div class="news-item-content">
+                <h3>{{ last_news.title }}</h3>
+                <p class="news-date">
+                    <time datetime="{{ last_news.created_at|date:'Y-m-d' }}">
+                        📅 {{ last_news.created_at|date:"d/m/Y" }}
+                    </time>
+                </p>
+                <p>{{ last_news.summary }}</p>
+                <a href="{% url 'news_detail' last_news.id %}" class="read-more">
+                    Читать далее →
+                </a>
+            </div>
+        </article>
+        {% else %}
+        <p>Новостей пока нет. Добавьте первую новость в админ-панели!</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="facts" aria-label="Интересные факты">
+    <div class="fact-card">
+        <h4>🔮 Интересный факт</h4>
+        <p>{{ random_fact }}</p>
+    </div>
+    <div class="joke-card">
+        <h4>😊 Шутка дня</h4>
+        <p>{{ random_joke }}</p>
+    </div>
+</section>
+
+<section class="time-info" aria-label="Информация о времени">
+    <p>🕐 Ваше местное время: <time>{{ current_time|date:"d/m/Y H:i:s" }}</time></p>
+    <p>🌍 Ваш часовой пояс: <strong>{{ user_timezone }}</strong></p>
+    <p>📅 Время сервера (UTC): <time datetime="{{ utc_time|date:'c' }}">{{ utc_time|date:"d/m/Y H:i:s" }}</time></p>
+</section>
+
+{% if partners %}
+<section aria-labelledby="partners-title">
+    <h2 id="partners-title">🤝 Наши партнёры</h2>
+    
+    <ul class="partners-list">
+        {% for partner in partners %}
+        <li>
+            <a href="{{ partner.website }}" target="_blank" rel="noopener noreferrer">
+                {% if partner.logo %}
+                    <img src="{{ partner.logo.url }}" 
+                         alt="Логотип {{ partner.name }}" 
+                         >
+                {% endif %}
+                <strong>{{ partner.name }}</strong>
+            </a>
+            {% if partner.description %}
+                <p >
+                    {{ partner.description }}
+                </p>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% include 'shop/includes/preloader.html' %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/slider.js' %}" defer></script>
+{% endblock %}

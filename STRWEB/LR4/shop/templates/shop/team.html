@@ -1,0 +1,41 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Сотрудники | Сладкая жизнь{% endblock %}
+{% block content %}
+<h1>Наша команда</h1>
+<p>Найдите сотрудника, откройте строку для подробностей или отметьте коллег для премирования.</p>
+<section class="lab-panel" id="staff-app" data-url="{% url 'contacts_api' %}">
+    <div class="lab-row">
+        <form id="staff-filter"><label>Поиск по всем полям <input id="staff-query" type="search"></label><button>Найти</button></form>
+        {% if user.is_staff %}<button type="button" id="staff-add-toggle" aria-expanded="false">Добавить сотрудника</button>{% endif %}
+        <button type="button" id="staff-bonus">Премировать</button>
+    </div>
+    {% if user.is_staff %}
+    <form id="staff-add" hidden enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="lab-grid">
+            <label>ФИО <input name="name" required maxlength="100"></label>
+            <label>Фотография (до 5 МБ) <input name="photo" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+            <label>Описание работы <textarea name="responsibilities" required></textarea></label>
+            <label>Телефон <input name="phone" type="tel" maxlength="20" placeholder="+375 (29) 111-22-33" required aria-describedby="staff-validation"></label>
+            <label>Почта <input name="email" type="email" required></label>
+            <label>URL страницы сотрудника <input name="website" type="url" maxlength="200" placeholder="https://example.com/person.html" required aria-describedby="staff-validation"></label>
+        </div>
+        <p id="staff-validation" class="lab-status" aria-live="polite"></p>
+        <button id="staff-submit" disabled>Добавить в таблицу</button>
+    </form>
+    {% else %}<p>Добавление сотрудников доступно после входа администратором.</p>{% endif %}
+    <div id="staff-loader" hidden role="status" aria-label="Выполняется операция">{% include 'shop/includes/preloader.html' %}</div>
+    <p id="staff-status" class="lab-status" role="status"></p>
+    <div class="table-scroll">
+        <table id="staff-table"><caption>Контакты сотрудников из базы данных</caption>
+            <thead><tr><th scope="col">Премия</th><th scope="col" aria-sort="none"><button type="button" data-sort="name">ФИО ↕</button></th><th scope="col" aria-sort="none"><button type="button" data-sort="photo">Фото ↕</button></th><th scope="col" aria-sort="none"><button type="button" data-sort="responsibilities">Работа ↕</button></th><th scope="col" aria-sort="none"><button type="button" data-sort="phone">Телефон ↕</button></th><th scope="col" aria-sort="none"><button type="button" data-sort="email">Почта ↕</button></th><th scope="col" aria-sort="none"><button type="button" data-sort="website">Сайт ↕</button></th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <nav id="staff-pages" class="lab-pagination" aria-label="Страницы сотрудников"></nav>
+    <section id="staff-detail" aria-live="polite"><h2>Подробности</h2><p>Нажмите на строку сотрудника.</p></section>
+    <p id="staff-bonus-result" class="lab-status" aria-live="polite"></p>
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/team.js' %}" defer></script>{% endblock %}

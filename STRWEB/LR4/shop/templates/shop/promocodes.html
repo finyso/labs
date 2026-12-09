@@ -1,0 +1,40 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}🏷️ Промокоды | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/promocodes.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<h1>🏷️ Промокоды и купоны</h1>
+<a href="{% url 'home' %}">← На главную</a>
+
+<h2>✨ Действующие промокоды</h2>
+<ul class="promo-list">
+{% for promo in active_promocodes %}
+    <li class="promo">
+        <div class="code">{{ promo.code }}</div>
+        <p>Скидка: {{ promo.discount_percent }}%</p>
+        <p>Действует до: {{ promo.valid_to|date:"d/m/Y" }}</p>
+    </li>
+{% empty %}
+    <li>Нет действующих промокодов</li>
+{% endfor %}
+</ul>
+
+<h2>📦 Архивные промокоды</h2>
+<ul class="promo-list">
+{% for promo in expired_promocodes %}
+    <li class="promo expired">
+        <div class="code">{{ promo.code }}</div>
+        <p>Скидка: {{ promo.discount_percent }}%</p>
+        <p>Действовал до: {{ promo.valid_to|date:"d/m/Y" }}</p>
+    </li>
+{% empty %}
+    <li>Архив пока пуст</li>
+{% endfor %}
+</ul>
+{% endblock %}

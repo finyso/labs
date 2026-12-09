@@ -1,0 +1,23 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}🔑 Вход | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/login.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <h2>🔑 Вход в систему</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Войти</button>
+    </form>
+    <div class="register-link">
+        <a href="{% url 'register' %}">📝 Регистрация</a>
+    </div>
+</div>
+{% endblock %}

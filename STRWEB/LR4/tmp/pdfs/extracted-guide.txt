@@ -1,0 +1,2922 @@
+PAGE 1
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+1
+Лабораторная работа 3
+JavaScript: подготовка к защите
+Вариант 24 · Кондитерская «Сладкая жизнь»
+Ответ вслух. Я могу показать каждую функцию на сайте, найти её реализацию в файле и
+объяснить, как событие меняет данные и обновляет DOM. Карточки решаю по правилам
+языка, начиная с проверки синтаксиса.
+Это пособие относится именно к текущему проекту. Оно охватывает три этапа сдачи:
+демонстрацию сайта, вопросы по реализации и вычисление JavaScript-карточек. Здесь есть
+сценарии проверки, реальные фрагменты кода с номерами строк, короткие устные ответы,
+подробные объяснения и самостоятельная тренировка с решениями.
+Как учиться по пособию
+• Первый проход: запусти проект, открой каждый экран и повтори действия из практической
+части.
+• Второй проход: найди в редакторе каждую указанную функцию и перескажи её своими
+словами.
+• Третий проход: решай карточки на бумаге. Только затем сверяй результат и объяснение.
+• Последний проход: пройди пробную защиту и одностраничную памятку в конце.
+Не заучивай чужие комментарии как ответы. Несколько присланных результатов
+неверны или зависят от режима исполнения. Такие места здесь специально разобраны.
+Повторяющиеся карточки объединены, но все отличающиеся варианты сохранены.
+Номера строк сверены с файлами на 23.11.2026. Все пути в тексте отсчитываются от D:/453502/LR2. В печатных
+фрагментах длинные исходные строки перенесены; номер слева относится к исходной строке, а не к каждому
+визуальному переносу. Учебные примеры без пути являются пояснениями, а не обещанием, что ровно такой
+текст уже есть в проекте.
+
+
+PAGE 2
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+2
+Содержание
+2
+Содержание
+4
+01. Маршрут защиты и запуск
+5
+02. Карта проекта: что и где искать
+6
+03. Слайдер: класс, движение и таймер
+7
+04. Интервал слайдера и права администратора
+9
+05. Тема: DOM, localStorage и CSS
+10
+06. Контакты: загрузка и состояние выбора
+11
+07. Контакты: поиск, сортировка и пагинация
+13
+08. Контакты: добавление, проверки, обновление
+15
+09. Контакты: премия, подробности и прелоадер
+16
+10. Задание 4: создание textarea и атрибуты
+18
+11. Задание 4: удаление и сохранение
+19
+12. Каталог и 3D-эффект карточек
+20
+13. Возраст и проверка даты
+21
+14. Абоненты: задача и две модели наследования
+24
+15. Chart.js и разложение ln(1 - x)
+26
+16. API: браузерные возможности и внешние сервисы
+27
+17. Анимация при скролле и Web Animations
+29
+18. DOM: найти, создать, настроить, вставить
+30
+19. Атрибуты, события и замыкания
+31
+20. Типы и преобразования: основа карточек
+32
+21. Логика, приоритет и порядок вычисления
+33
+22. var, let, const и подъём объявлений
+34
+23. Объекты, примитивы и ToPrimitive
+35
+24. Массивы: длина, дыры и методы
+
+
+PAGE 3
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+3
+36
+25. Строки, числа, parseInt и Date
+37
+26. Асинхронность: fetch, Promise и кадры
+37
+27. Алгоритм решения незнакомой карточки
+39
+28. Карточки: булевы операции
+41
+29. Карточки: запятая, числа и инкремент
+42
+30. Карточки: строки и системы счисления
+44
+31. Карточки: новое свойство и строгий режим
+45
+32. Карточки: parseInt
+46
+33. Карточки: Array, length, slice и delete
+48
+34. Карточки: concat и странный splice
+49
+35. Карточки: приведение объектов и prompt
+50
+36. Карточки: подъём var и stringOf
+52
+37. Все 16 вопросов преподавателя: быстрый ответ
+53
+38. Равенство и ещё несколько полезных ловушек
+55
+39. Самостоятельная тренировка: 30 карточек
+58
+40. Решения самостоятельной тренировки
+59
+41. Пробная защита: действия и вопросы
+60
+42. Короткие ответы на английском
+61
+43. План подготовки и проверка готовности
+62
+44. Проверка покрытия и источники
+63
+45. Последняя памятка перед сдачей
+
+
+PAGE 4
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+4
+01. Маршрут защиты и запуск
+ Ответ вслух. Лабораторная продолжает Django-проект кондитерской. Сервер отдаёт
+страницы и данные, а JavaScript в браузере отвечает за события, DOM, таблицу, слайдер,
+хранение настроек, графики и анимации.
+cd D:\453502\LR2
+python manage.py migrate
+python manage.py seed_lab3
+python manage.py runserver
+Если учётной записи администратора ещё нет, выполни python manage.py createsuperuser и
+войди через «Войти». Интервал слайдера и добавление контакта требуют is_staff. Пароль в
+коде не зашит. Если зависимости не установлены: python -m pip install -r requirements.txt.
+Экран
+Адрес
+Что показывать
+Главная
+http://127.0.0.1:8000/
+Слайдер, переключатели, интервал
+администратора, факт и шутка
+Сотрудники
+http://127.0.0.1:8000/team/
+Таблица, сортировка, страницы, чекбоксы,
+премии, добавление
+Каталог
+http://127.0.0.1:8000/products/
+1-3 товара на странице, переходы и объём
+карточки
+Учебные
+задания
+http://127.0.0.1:8000/lab3/
+Возраст, textarea, абоненты, графики, API и
+анимации
+Три этапа, которые стоит отрепетировать
+• Сначала показывай действие: нажал - получил понятный результат. Для таблицы отдельно
+докажи сохранение выбора между страницами.
+• Потом открывай точную функцию: событие - изменение состояния - обновление
+интерфейса. Не ищи наугад среди всех файлов.
+• На карточке сначала проверяй, является ли код корректной программой. Затем называй
+результат, его тип и причину.
+Что в текущем проекте нельзя выдавать за другую функцию
+Дата рождения запрашивается формой на /lab3/, а не автоматически при первом открытии
+главной. Если требуют именно запрос при заходе, это отдельное требование к поведению. В
+пособии описано фактически существующее решение. На защите не говори, что показ окна
+при входе уже реализован.
+Чекбоксы контактов сохраняются при клиентской пагинации, сортировке и поиске, пока
+открыта эта страница. После полной перезагрузки они сбрасываются: это Set в памяти, не
+localStorage. Требование из присланного описания про переход 1-3 → 4-6 → обратно покрыто
+именно этим механизмом.
+«Премировать» формирует текст с фамилиями; это не начисление денег в базе. Для
+движения карточек использован 3D-наклон от указателя. Это эффект объёма; не называй
+его полноценной многослойной сценой параллакса.
+
+
+PAGE 5
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+5
+02. Карта проекта: что и где искать
+Файл / символ поиска
+За что отвечает
+static/js/slider.js · SweetSlider, start, configure
+Класс слайдера, таймер, паузы, применение настроек
+static/js/team.js · StaffTable, selected, render
+Контакты: состояние выбора, поиск, сортировка и
+страницы
+static/js/team.js · initForm, this.rows.push
+Проверки формы, POST, добавление ответа сервера и
+перерисовка
+static/js/lab3.js · renderTextarea, apply
+Создание textarea, атрибуты, удаление и localStorage
+static/js/lab3.js · birthday, animateScroll
+Возраст; scroll и requestAnimationFrame
+static/js/lab3.js · buildChart, speechSynthesis
+Chart.js, таблица ряда, синтез речи
+static/js/subscribers.js · winners
+Алгоритм отбора абонентов; два способа
+наследования
+static/js/site.js · themeToggle, pointermove
+Тема и 3D-наклон карточек
+static/js/theme.js
+Раннее восстановление темы
+static/css/lab3.css · [data-theme=dark]
+Стили темы, таблиц, форм, сцены и графика
+shop/lab3_views.py · contacts_api, slider_settings
+Серверные проверки, права, сохранение контакта и
+интервала
+shop/views.py · ProductListView
+Серверная пагинация каталога и per_page
+shop/api/services.py · requests.get
+Два внешних HTTP API: факт и шутка
+shop/templates/shop/base.html
+Общий шаблон: подключение темы, CSS, навигация,
+defer
+shop/templates/shop/home.html / team.html
+Форма настроек только для is_staff; форма контакта и
+прелоадер
+shop/templates/shop/products.html / lab3.html
+Выбор количества товаров; разметка учебных заданий
+В редакторе используй Ctrl+P для файла, Ctrl+F для имени функции и Ctrl+G для номера
+строки. В браузере DevTools: Elements показывает DOM, Console выполняет выражения,
+Network показывает запрос и статус, Application → Local Storage показывает сохранённые
+настройки.
+
+
+PAGE 6
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+6
+03. Слайдер: класс, движение и таймер
+Показ на сайте
+• Открой главную. Проверь стрелки, номер 1/3 и точки. Нажми точку третьего слайда и
+покажи его ссылку.
+• Выключи «Стрелки»: кнопки пропадают. Включи «По кругу»: после третьего будет первый.
+Без цикла крайние кнопки блокируются.
+• Включи автопрокрутку и паузу при наведении. Убери мышь со сцены и переведи фокус с её
+кнопок, подожди. Затем наведи мышь: смена должна прекратиться; убери - возобновиться.
+ Ответ вслух. У меня класс SweetSlider. В объекте хранятся корневой DOM-узел, массив
+слайдов, индекс и опции. go меняет индекс, render показывает нужный слайд, start
+управляет единственным таймером.
+Где открыть: static/js/slider.js, строки 2-13.
+  2  class SweetSlider {
+  3      constructor(root, options = {}) {
+  4          this.root = root;
+  5          this.options = {loop:true, navs:true, pags:true, auto:true, 
+       stopMouseHover:true, delay:5, ...options};
+  6          this.slides = [...root.querySelectorAll('.banner-slide')];
+  7          this.dots = [...root.querySelectorAll('.banner-dot')];
+  8          this.index = 0; this.hovered = false; this.focused = false;
+  9          root.querySelector('.banner-prev').addEventListener('click', () => 
+       this.go(this.index-1));
+ 10          root.querySelector('.banner-next').addEventListener('click', () => 
+       this.go(this.index+1));
+ 11          this.dots.forEach((dot, i) => dot.addEventListener('click', () => 
+       this.go(i)));
+ 12          root.addEventListener('mouseenter', () => { this.hovered = true; 
+       this.start(); });
+ 13          root.addEventListener('mouseleave', () => { this.hovered = false; 
+       this.start(); });
+querySelectorAll возвращает NodeList, spread [...list] создаёт массив. Параметры по умолчанию
+объединяются с options через ...options: переданные значения перекрывают стандартные.
+Индекс начинается с 0, а пользователю показывается index + 1.
+Где открыть: static/js/slider.js, строки 19-24.
+ 19      configure(options) { Object.assign(this.options, options); this.render(); 
+       this.start(); }
+ 20      go(index) {
+ 21          const count = this.slides.length;
+ 22          if (!count) return;
+ 23          this.index = this.options.loop ? (index+count)%count : 
+       Math.max(0,Math.min(index,count-1));
+ 24          this.render(); this.start();
+При loop=true остаток от деления возвращает индекс в диапазон массива. При loop=false
+Math.min/Math.max ограничивают индекс от 0 до count-1. Здесь go вызывается для соседних
+слайдов или корректного номера точки; формула не является общей нормализацией
+произвольного очень большого отрицательного индекса.
+Почему наведение останавливает прокрутку
+
+
+PAGE 7
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+7
+Где открыть: static/js/slider.js, строки 35-39.
+ 35      start() {
+ 36          clearTimeout(this.timer);
+ 37          if (!this.options.auto || this.slides.length<2 || document.hidden || 
+       this.focused || (this.hovered && this.options.stopMouseHover)) return;
+ 38          if (!this.options.loop && this.index===this.slides.length-1) return;
+ 39          this.timer = setTimeout(() => this.go(this.index+1), 
+       Math.max(1,Number(this.options.delay)||5)*1000);
+mouseenter ставит hovered=true и вызывает start. Сначала start вызывает
+clearTimeout(this.timer), поэтому прежнее переключение отменяется. Затем проверка hovered
+&& stopMouseHover завершает метод через return. На mouseleave hovered=false, start снова
+планирует переключение.
+setTimeout возвращает идентификатор, который хранится в this.timer. Здесь не setInterval:
+каждый таймер одноразовый. Он вызывает go, а go после render опять запускает start. Так
+получаются повторения без накопления таймеров. delay задан в секундах, умножение на
+1000 переводит в миллисекунды. Таймер не обещает идеальную точность до миллисекунды:
+выполнение зависит от очереди задач.
+Дополнительные паузы: focusin/focusout для клавиатуры, visibilitychange для скрытой
+вкладки. Если после нажатия на стрелку автопрокрутка не идёт, проверь фокус: это
+предусмотренная пауза, а не обязательно ошибка.
+04. Интервал слайдера и права
+администратора
+ Ответ вслух. Изменение интервала защищено дважды: форма видна только сотруднику
+в шаблоне, а сервер независимо проверяет request.user.is_staff. Скрытая кнопка сама по
+себе защитой не является. Интервал сохраняется в базе и применяется JavaScript-классу.
+Где открыть: shop/templates/shop/home.html, строки 45-53.
+ 45  {% if user.is_staff %}
+ 46  <form id="slider-settings" class="lab-panel" action="{% url 'slider_settings' %}">
+ 47      {% csrf_token %}
+ 48      <label>Интервал показа, секунды <input name="delay" type="number" min="1" 
+       max="60" value="{{ slider_delay }}" required></label>
+ 49      <button>Сохранить интервал</button><p id="slider-status" role="status"></p>
+ 50  </form>
+ 51  {% endif %}
+ 52  {% endif %}
+ 53  
+Где открыть: static/js/slider.js, строки 47-55.
+ 47      settings?.addEventListener('submit', async event => {
+ 48          event.preventDefault();
+ 49          const status = document.getElementById('slider-status');
+ 50          try {
+ 51              const response = await fetch(settings.action, {method:'POST',body:new 
+       FormData(settings)});
+ 52              const data = await response.json();
+ 53              if (!response.ok) throw new Error(data.error || 'Не удалось сохранить 
+       настройки.');
+ 54              sweetSlider.configure({delay:data.delay}); status.textContent = 'Интервал
+        сохранён для всех посетителей.';
+ 55          } catch (error) { status.textContent = error.message; }
+
+
+PAGE 8
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+8
+submit перехватывается, preventDefault отменяет обычную отправку с перезагрузкой.
+FormData собирает поля, включая скрытый CSRF-токен. fetch отправляет POST на action
+формы. await ждёт ответ и затем JSON. response.ok проверяется отдельно: fetch обычно не
+отклоняет Promise только из-за HTTP 403 или 400.
+Где открыть: shop/lab3_views.py, строки 84-95.
+ 84  @require_POST
+ 85  def slider_settings(request):
+ 86      if not request.user.is_staff:
+ 87          return JsonResponse({'error': 'Только для администратора.'}, status=403)
+ 88      try:
+ 89          delay = int(request.POST.get('delay', ''))
+ 90          if not 1 <= delay <= 60:
+ 91              raise ValueError()
+ 92      except ValueError:
+ 93          return JsonResponse({'error': 'Интервал должен быть целым числом от 1 до 60 
+       секунд.'}, status=400)
+ 94      CompanyInfo.objects.update_or_create(key='slider_delay', defaults={'value': 
+       str(delay)})
+ 95      return JsonResponse({'delay': delay})
+403 означает запрет по правам, 400 - неверные данные, 200 - успешное сохранение.
+@require_POST запрещает другие HTTP-методы. Сервер принимает целое число 1-60.
+update_or_create хранит настройку в CompanyInfo по ключу slider_delay. На главной
+shop/views.py:56 читает её; home.html:15 передаёт через data-delay; slider.js:44 создаёт класс
+с этим значением.
+Как доказать на защите
+• Под администратором поставь 2 секунды и сохрани. После применения убери мышь и
+фокус со слайдера; дождись двух смен.
+• Перезагрузи страницу: значение 2 должно остаться. Верни 5 секунд, если нужен исходный
+режим.
+• Открой сайт в приватном окне без входа: формы нет. Покажи серверный if not
+request.user.is_staff, чтобы было ясно, что подделка DOM не обойдёт права.
+• При демонстрации прямого запроса не путай причины отказа: без корректного CSRF
+возможен 403 ещё до выполнения функции. Доказательство именно прав - проверка is_staff в
+обработчике и тест с валидным CSRF под обычным пользователем.
+В консоли можно временно вызвать sweetSlider.configure({delay:2}) или
+sweetSlider.configure({navs:false,loop:true}). Это изменит локальный объект открытой
+вкладки. Любой посетитель может менять свой браузер через DevTools; только серверное
+сохранение общего интервала требует прав администратора.
+
+
+PAGE 9
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+9
+05. Тема: DOM, localStorage и CSS
+ Ответ вслух. Тема хранится в localStorage под ключом sweet-theme. При выборе я ставлю
+data-theme у html, а CSS выбирает тёмные стили по этому атрибуту. При загрузке ранний
+theme.js восстанавливает значение до отрисовки.
+Где открыть: static/js/theme.js, строки 1-3.
+  1  // Применяем тему до отрисовки страницы, чтобы избежать светлой вспышки.
+  2  try { document.documentElement.dataset.theme = localStorage.getItem('sweet-theme') 
+       === 'dark' ? 'dark' : 'light'; }
+  3  catch { document.documentElement.dataset.theme = 'light'; }
+Где открыть: static/js/site.js, строки 2-13.
+  2  const themeToggle = document.getElementById('theme-toggle');
+  3  function updateThemeButton() {
+  4      const dark = document.documentElement.dataset.theme === 'dark';
+  5      themeToggle.setAttribute('aria-pressed', String(dark));
+  6      themeToggle.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+  7  }
+  8  themeToggle.addEventListener('click', () => {
+  9      document.documentElement.dataset.theme = document.documentElement.dataset.theme 
+       === 'dark' ? 'light' : 'dark';
+ 10      try { localStorage.setItem('sweet-theme', 
+       document.documentElement.dataset.theme); } catch { /* Тема работает и без 
+       хранилища. */ }
+ 11      updateThemeButton();
+ 12  });
+ 13  updateThemeButton();
+document.documentElement - элемент html. dataset.theme соответствует HTML-атрибуту
+data-theme. localStorage хранит строки и привязан к origin: схема, хост и порт. localhost и
+127.0.0.1 имеют разные хранилища. Значение переживает обычную перезагрузку; очистка
+данных сайта может его удалить. В приватном режиме срок хранения ограничен сессией
+браузера.
+Тема применяется на всех страницах, наследующих base.html. Подключения: base.html:27 -
+theme.js, :33 - lab3.css, :113 - site.js с defer. Без defer в самом начале документа DOM кнопки
+мог бы ещё не существовать; ранний theme.js работает только с html и хранилищем, поэтому
+его можно выполнять сразу.
+Где открыть: static/css/lab3.css, строки 1-3.
+  1  :root { --lab-surface:#fffaf5; --lab-ink:#37251d; --lab-border:#dac5b3; }
+  2  [hidden] { display:none !important; }
+  3  .lab-panel { background:var(--lab-surface); color:var(--lab-ink); padding:24px; 
+       margin:24px 0; border:1px solid var(--lab-border); border-radius:18px; }
+Остальные селекторы тёмной темы ищи в static/css/lab3.css по data-theme=dark. Переменные
+--lab-surface, --lab-ink и --lab-border задают общие цвета. Квадратные скобки в CSS - селектор
+по атрибуту. CSS отвечает за внешний вид, JavaScript - за выбор режима.
+Показ и уточняющие вопросы
+• Переключи тему, перезагрузи и перейди в каталог. Она сохраняется. В DevTools →
+Application → Local Storage найди sweet-theme.
+
+
+PAGE 10
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+10
+• localStorage отличается от sessionStorage сроком жизни; оба хранят строки. Cookie
+дополнительно отправляется серверу в HTTP-запросах при подходящих условиях.
+• Массив конфигураций textarea перед сохранением превращается в строку JSON.stringify,
+при восстановлении - JSON.parse. Для темы достаточно простой строки.
+• try/catch нужен, потому что политика браузера или переполненное хранилище может
+запретить запись. В этом случае переключение текущей вкладки продолжает работать.
+06. Контакты: загрузка и состояние
+выбора
+ Ответ вслух. Данные приходят с моего сервера через GET /api/contacts/. Все контакты
+хранятся в rows, а выбранные id - в отдельном Set selected. При смене страницы DOM
+пересоздаётся, но Set не теряется. Новый чекбокс получает checked через
+selected.has(row.id).
+Где открыть: static/js/team.js, строки 9-12.
+  9  class StaffTable {
+ 10      constructor(root) {
+ 11          this.root=root; this.rows=[]; this.selected=new Set(); this.page=1; 
+       this.query=''; this.sort='name'; this.direction=1;
+ 12          this.body=root.querySelector('tbody'); 
+       this.pages=document.getElementById('staff-pages');
+Где открыть: static/js/team.js, строки 30-35.
+ 30      async load() {
+ 31          await this.operation(async () => {
+ 32              const response=await fetch(this.root.dataset.url);
+ 33              if (!response.ok) throw new Error('Не удалось загрузить сотрудников. 
+       Обновите страницу.');
+ 34              this.rows=(await response.json()).contacts; this.render();
+ 35          });
+Где открыть: shop/lab3_views.py, строки 41-46.
+ 41  @require_http_methods(['GET', 'POST'])
+ 42  def contacts_api(request):
+ 43      if request.method == 'GET':
+ 44          return JsonResponse({'contacts': [contact_data(c) for c in 
+       Contact.objects.select_related('employee').order_by('pk')]})
+ 45      if not request.user.is_staff:
+ 46          return JsonResponse({'error': 'Добавлять сотрудников может администратор.'}, 
+       status=403)
+Contact связан с Employee. select_related подгружает сотрудника вместе с контактом и
+уменьшает количество запросов к базе. contact_data формирует JSON с id, name, photo,
+responsibilities, phone, email и website. Изображение приходит как URL, а не как
+HTML-разметка.
+
+
+PAGE 11
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+11
+Где открыть: static/js/team.js, строки 42-45.
+ 42          for (const row of filtered.slice((this.page-1)*3,this.page*3)) {
+ 43              const tr=document.createElement('tr'); tr.dataset.id=row.id; 
+       tr.tabIndex=0; tr.setAttribute('aria-label',`Подробнее: ${row.name}`);
+ 44              const td=document.createElement('td'), 
+       checkbox=document.createElement('input'); checkbox.type='checkbox'; 
+       checkbox.checked=this.selected.has(row.id); 
+       checkbox.setAttribute('aria-label',`Премировать: ${row.name}`);
+ 45              checkbox.addEventListener('click',e => e.stopPropagation()); 
+       checkbox.addEventListener('change',() => checkbox.checked ? 
+       this.selected.add(row.id) : this.selected.delete(row.id)); td.append(checkbox); 
+       tr.append(td);
+Set - множество уникальных значений: add добавляет id, delete удаляет, has проверяет
+наличие, size даёт количество. Состояние не привязано к порядковому номеру строки: после
+сортировки сотрудник может оказаться на другом месте, но id остаётся тем же. Это
+ключевой ответ про сохранение чекбоксов.
+stopPropagation у клика по чекбоксу не даёт событию дойти до строки: иначе вместе с
+отметкой открывались бы подробности. Это не то же самое, что preventDefault: тот отменяет
+действие браузера по умолчанию.
+Самая важная проверка: 1 → 6 → 1
+• Убери фильтр и выбери первого сотрудника на странице 1.
+• Перейди на страницу 2, выбери третьего на ней: это шестой в текущем порядке.
+• Вернись на страницу 1: отметка первого сохранилась. Перейди обратно: отметка шестого
+тоже есть.
+• Нажми «Премировать»: текст должен содержать обоих сотрудников, даже если видна
+только одна страница.
+Граница сохранения: это клиентская пагинация внутри страницы. При F5 создаётся новый
+StaffTable и новый Set. Чтобы переживать F5, понадобилось бы отдельно записывать
+выбранные id в localStorage или на сервер; такого обещания текущий код не делает.
+07. Контакты: поиск, сортировка и
+пагинация
+Где открыть: static/js/team.js, строки 13-16.
+ 13          document.getElementById('staff-filter').addEventListener('submit', e => { 
+       e.preventDefault(); this.query=document.getElementById('staff-query').value.trim().
+       toLocaleLowerCase('ru'); this.page=1; this.operation(() => this.render()); });
+ 14          root.querySelectorAll('[data-sort]').forEach(button => 
+       button.addEventListener('click', () => {
+ 15              this.direction=this.sort===button.dataset.sort ? -this.direction : 1; 
+       this.sort=button.dataset.sort; this.page=1; this.operation(() => this.render());
+ 16          }));
+
+
+PAGE 12
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+12
+Где открыть: static/js/team.js, строки 37-42.
+ 37      render() {
+ 38          const filtered=this.rows.filter(row => Object.values(row).join(' 
+       ').toLocaleLowerCase('ru').includes(this.query));
+ 39          filtered.sort((a,b) => String(a[this.sort]).localeCompare(String(b[this.sort]
+       ),'ru',{numeric:true})*this.direction);
+ 40          const count=Math.max(1,Math.ceil(filtered.length/3)); 
+       this.page=Math.min(this.page,count);
+ 41          this.body.replaceChildren();
+ 42          for (const row of filtered.slice((this.page-1)*3,this.page*3)) {
+Ответ вслух. Сначала я фильтрую полный массив, затем сортирую, потом беру срез
+текущей страницы. Размер страницы равен трём. Изменение запроса или сортировки
+возвращает на первую страницу. При повторном нажатии на тот же столбец знак direction
+меняется.
+Object.values(row).join(" ") объединяет поля строки для поиска. trim убирает пробелы по
+краям запроса, toLocaleLowerCase приводит к нижнему регистру, includes проверяет
+подстроку. Перефильтрация привязана к submit кнопки «Найти», а не к каждому введённому
+символу.
+localeCompare сравнивает строки с учётом русской локали. Опция numeric:true делает
+естественное сравнение цифровых фрагментов: «2» раньше «10». Это не полноценное
+преобразование всех полей в числа: для реальной числовой колонки корректнее
+Number(a.price)-Number(b.price). Для телефонных номеров важны строки, чтобы не терять + и
+начальные нули.
+// Учебные варианты компаратора:
+rows.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+rows.sort((a, b) => Number(a.price) - Number(b.price));
+rows.sort((a, b) => Number(b.price) - Number(a.price));
+// Без компаратора:
+[2, 10, 3].sort();            // [10, 2, 3]
+[2, 10, 3].sort((a,b)=>a-b);  // [2, 3, 10]
+Компаратор возвращает отрицательное число, ноль или положительное число. Не обещай,
+что localeCompare возвращает строго -1 или 1. sort меняет массив на месте; в нашем случае
+сортируется filtered - новый массив после filter, поэтому исходный rows не переставляется.
+Формулы пагинации
+Количество страниц: Math.max(1, Math.ceil(filtered.length / 3)). Начало среза: (page-1)*3.
+Конец: page*3, не включая этот индекс. При page=2 берутся индексы 3,4,5. slice не меняет
+исходный массив. Math.min не позволяет остаться на странице, которой больше нет после
+фильтра.
+
+
+PAGE 13
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+13
+Где открыть: static/js/team.js, строки 61-64.
+ 61          this.pages.replaceChildren();
+ 62          for(let i=1;i<=count;i++) { const button=document.createElement('button'); 
+       button.type='button'; button.textContent=i; 
+       button.setAttribute('aria-label',`Страница ${i}`); 
+       if(i===this.page)button.setAttribute('aria-current','page'); 
+       button.addEventListener('click',() => this.operation(() => { this.page=i; 
+       this.render(); })); this.pages.append(button); }
+ 63          this.root.querySelectorAll('[data-sort]').forEach(button => { const 
+       active=button.dataset.sort===this.sort; 
+       button.parentElement.setAttribute('aria-sort',active ? 
+       (this.direction===1?'ascending':'descending'):'none'); 
+       button.textContent=button.textContent.replace(/ [↕↑↓]$/,'')+' 
+       '+(active?(this.direction===1?'↑':'↓'):'↕'); });
+ 64          document.getElementById('staff-status').textContent=`Найдено: 
+       ${filtered.length}. Страница ${this.page} из ${count}. Выбрано для премии: 
+       ${this.selected.size}.`;
+Каждая кнопка меняет this.page и вызывает render. Network не показывает новый GET
+контактов при каждом переходе: все записи уже загружены. aria-sort и стрелки ↑/↓
+отражают направление сортировки; aria-current помечает текущую страницу.
+08. Контакты: добавление, проверки,
+обновление
+Показ формы
+Войди администратором, нажми «Добавить сотрудника». Заполни ФИО, описание, почту,
+фото и URL. Сначала введи неправильный телефон и http://site.com: поля получают красную
+рамку с розовым фоном, кнопка недоступна. Затем исправь на +375 (29) 111-22-33 и
+https://example.com/person.html.
+Где открыть: static/js/team.js, строки 2-8.
+  2  function validateStaffURL(value) {
+  3      try { const url = new URL(value); return 
+       ['http:','https:'].includes(url.protocol) && /\.(php|html)$/.test(value); }
+  4      catch { return false; }
+  5  }
+  6  function validateStaffPhone(value) {
+  7      return /^(?:\+375\s*(?:\(\d{2}\)|\d{2})|8\s*(?:\(0\d{2}\)|0\d{2}))(?:[ 
+       -]*\d){7}$/.test(value.trim());
+  8  }
+URL разбирается через new URL; разрешены http: и https:, окончание проверяется
+регулярным выражением. Телефон принимает +375 с двухзначным кодом или 8 с кодом вида
+029, затем семь цифр с пробелами/дефисами. ^ и $ ограничивают всю строку; \d - цифра, \s -
+пробельный символ, {7} - семь повторений. Конкретный учебный URL намеренно должен
+оканчиваться .php/.html; адрес с ?query после расширения этим правилом не принимается.
+
+
+PAGE 14
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+14
+Где открыть: static/js/team.js, строки 69-78.
+ 69          const check=() => {
+ 70              const phone=form.elements.phone, url=form.elements.website;
+ 71              const phoneOK=validateStaffPhone(phone.value), 
+       urlOK=validateStaffURL(url.value);
+ 72              for(const [input,valid] of [[phone,phoneOK],[url,urlOK]]) { 
+       input.classList.toggle('field-invalid',Boolean(input.value)&&!valid); 
+       input.setAttribute('aria-invalid',String(Boolean(input.value)&&!valid)); }
+ 73              const file=form.elements.photo.files[0];
+ 74              const fileOK=file && file.size<=5*1024*1024 && 
+       ['image/jpeg','image/png','image/webp'].includes(file.type);
+ 75              document.getElementById('staff-validation').textContent=`Телефон: 
+       ${phoneOK?'верный':'нужен формат +375 (29) 111-22-33 или 8 (029) 1112233'}. URL: 
+       ${urlOK?'верный':'нужен http(s):// и окончание .php или .html'}.${file&&!fileOK?' 
+       Фото: нужен JPEG, PNG или WebP до 5 МБ.':''}`;
+ 76              document.getElementById('staff-submit').disabled=!(phoneOK&&urlOK&&fileOK
+       &&form.checkValidity()&&form.elements.name.value.trim()&&form.elements.responsibili
+       ties.value.trim());
+ 77          };
+ 78          form.addEventListener('input',check); form.addEventListener('change',check);
+form.checkValidity проверяет встроенные ограничения HTML. required требует непустое
+значение, type=email проверяет формат, accept подсказывает тип файла. Пользовательская
+проверка URL/телефона и ограничения фото дополняют встроенную проверку. classList.toggle
+добавляет или удаляет field-invalid, а CSS задаёт цвет ошибки.
+Самые важные строки после POST
+Где открыть: static/js/team.js, строки 79-90.
+ 79          form.addEventListener('submit',e => { e.preventDefault(); check(); 
+       if(document.getElementById('staff-submit').disabled)return;
+ 80              document.getElementById('staff-submit').disabled=true;
+ 81              this.operation(async () => {
+ 82                  try {
+ 83                      const response=await 
+       fetch(this.root.dataset.url,{method:'POST',body:new FormData(form)}); const 
+       data=await response.json();
+ 84                      if(!response.ok)throw new 
+       Error(data.error||Object.values(data.errors||{}).join(' '));
+ 85                      this.rows.push(data.contact); this.query=''; 
+       document.getElementById('staff-query').value=''; this.sort='name'; 
+       this.direction=1;
+ 86                      const 
+       sorted=[...this.rows].sort((a,b)=>a.name.localeCompare(b.name,'ru',{numeric:true}))
+       ; this.page=Math.floor(sorted.findIndex(row=>row.id===data.contact.id)/3)+1;
+ 87                      this.render(); form.reset(); form.hidden=true;
+ 88                      
+       document.getElementById('staff-add-toggle').setAttribute('aria-expanded','false');
+ 89                      document.getElementById('staff-status').textContent+=' Сотрудник 
+       сохранён в базе данных.';
+ 90                  } finally { check(); }
+Ответ вслух. После успешного ответа сервера я добавляю data.contact в this.rows через
+push. Затем вычисляю страницу, на которой находится новый сотрудник, и вызываю
+this.render(). Именно render обновляет HTML-таблицу. Сохранение в массиве и
+отображение на странице - два разных действия.
+POST с FormData отправляет файл как multipart/form-data; Content-Type вручную не ставится,
+чтобы браузер добавил корректную boundary. Сервер повторно проверяет все данные,
+проверяет реальный формат изображения, создаёт Employee и Contact в transaction.atomic и
+возвращает 201 с новым id. После F5 запись остаётся, потому что сохранена в базе.
+
+
+PAGE 15
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+15
+На сервере открой shop/lab3_views.py:45-81. Проверка is_staff не зависит от видимости
+кнопки. Ошибки данных возвращаются с 400. Клиентские проверки улучшают удобство,
+серверные нужны независимо от них: запрос можно отправить в обход формы.
+Ограничение текущей демонстрационной формы: дата рождения и должность сотрудника не
+запрашиваются; сервер подставляет 01.01.1990 и confectioner. Это видно в
+lab3_views.py:77-78. Не говори, что форма уже вводит эти дополнительные данные.
+09. Контакты: премия, подробности и
+прелоадер
+Где открыть: static/js/team.js, строки 17-20.
+ 17          document.getElementById('staff-bonus').addEventListener('click', () => 
+       this.operation(() => {
+ 18              const names=this.rows.filter(row => this.selected.has(row.id)).map(row =>
+        row.name.split(/\s+/)[0]);
+ 19              document.getElementById('staff-bonus-result').textContent=names.length ? 
+       `Премировать сотрудников за добросовестную работу: ${names.join(', ')}.` : 'Сначала
+        выберите сотрудников.';
+ 20          }));
+Ответ вслух. Премирование проходит по всему rows, а не по трём видимым строкам. filter
+оставляет выбранные id из Set, map берёт фамилию, join собирает текст. Поэтому можно
+выбрать сотрудников на разных страницах и получить общий результат.
+Фамилия берётся как первая часть ФИО: name.split(/\s+/)[0]. Это соответствует
+демонстрационным ФИО в порядке «Фамилия Имя Отчество». Если в реальных данных
+фамилия многословная или порядок другой, нужен отдельный структурированный атрибут
+surname. split не знает смысл слов.
+Где открыть: static/js/team.js, строки 52-58.
+ 52              const detail=() => {
+ 53                  const block=document.getElementById('staff-detail'); 
+       block.replaceChildren();
+ 54                  const title=document.createElement('h2'); title.textContent=row.name;
+        block.append(title);
+ 55                  const img=document.createElement('img'); img.src=row.photo; 
+       img.alt=row.name; img.className='staff-photo'; block.append(img);
+ 56                  for (const key of ['responsibilities','phone','email','website']) { 
+       const p=document.createElement('p'); p.textContent=row[key]; block.append(p); }
+ 57              };
+ 58              tr.addEventListener('click',detail); tr.addEventListener('keydown',e => {
+        if(e.target===tr && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); 
+       detail(); } }); this.body.append(tr);
+У строки есть обработчик click. Он создаёт блок подробностей безопасными DOM-методами и
+textContent. Для клавиатуры добавлен tabIndex=0 и keydown с Enter/пробелом. e.target===tr
+не даёт обработчику строки перехватывать нажатие на её вложенном контроле.
+
+
+PAGE 16
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+16
+Где открыть: static/js/team.js, строки 23-28.
+ 23      async operation(callback) {
+ 24          this.pending=(this.pending||0)+1;
+ 25          const loader=document.getElementById('staff-loader'); loader.hidden=false; 
+       this.root.setAttribute('aria-busy','true');
+ 26          try { await new Promise(resolve => requestAnimationFrame(() => 
+       requestAnimationFrame(resolve))); await callback(); }
+ 27          catch(error) { 
+       document.getElementById('staff-status').textContent=error.message; }
+ 28          finally { this.pending--; loader.hidden=this.pending===0; 
+       this.root.setAttribute('aria-busy',String(this.pending>0)); }
+operation - общая асинхронная обёртка: показывает прелоадер, выполняет callback, ловит
+ошибку, в finally скрывает индикатор. Двойной requestAnimationFrame даёт браузеру
+возможность отрисовать индикатор перед синхронной работой. Счётчик pending учитывает
+перекрывающиеся операции: первый завершившийся вызов не должен скрыть индикатор,
+пока второй ещё идёт.
+Это прелоадер бесконечности из ЛР2: включение в team.html:28, SVG в
+shop/templates/shop/includes/preloader.html. Анимация самой линии написана на CSS, а JS
+управляет её видимостью. На быстрой локальной операции индикатор может быть заметен
+очень коротко; для загрузки покажи Network с ограничением скорости или просто укажи
+hidden=false и finally в коде.
+10. Задание 4: создание textarea и
+атрибуты
+ Ответ вслух. Флажок вызывает renderTextarea для нового объекта конфигурации.
+Функция создаёт textarea и элементы её настройки. apply переносит настройки в
+DOM-свойства. После создания узел нужно вставить в документ через append или
+appendChild; одного createElement недостаточно.
+Где открыть: static/js/lab3.js, строки 10-18.
+ 10  function renderTextarea(config) {
+ 11      const section=document.createElement('section'); 
+       section.className='textarea-editor';
+ 12      const title=document.createElement('h3'); title.textContent='Текстовая область'; 
+       section.append(title);
+ 13      const controls=document.createElement('div'); controls.className='lab-grid';
+ 14      const preview=document.createElement('textarea'); 
+       preview.className='textarea-preview'; 
+       preview.setAttribute('aria-label','Сгенерированная текстовая область');
+ 15      const fields=[['name','Имя','text'],['rows','Строки','number'],['cols','Столбцы',
+       'number'],['placeholder','Подсказка','text'],['maxlength','Максимальная 
+       длина','number'],['wrap','Перенос','select'],['readonly','Только 
+       чтение','checkbox']];
+ 16      for(const [key,label,type] of fields) {
+ 17          const wrapper=document.createElement('label'); wrapper.textContent=label+' ';
+ 18          const input=document.createElement(type==='select'?'select':'input'); 
+       input.dataset.attribute=key;
+
+
+PAGE 17
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+17
+Где открыть: static/js/lab3.js, строки 23-36.
+ 23          input.addEventListener('input',() => {
+ 24              if(!input.checkValidity())return;
+ 25              config[key]=type==='checkbox'?input.checked:input.value; apply(); 
+       saveTextareas();
+ 26          });
+ 27          wrapper.append(input);controls.append(wrapper);
+ 28      }
+ 29      function apply() {
+ 30          preview.name=String(config.name||''); 
+       preview.rows=Math.max(1,Math.min(200,Number(config.rows)||3)); 
+       preview.cols=Math.max(1,Math.min(200,Number(config.cols)||40));
+ 31          preview.placeholder=String(config.placeholder||''); 
+       preview.maxLength=Math.max(0,Math.min(100000,Number(config.maxlength)||0));
+ 32          preview.wrap=['soft','hard','off'].includes(config.wrap)?config.wrap:'soft'; 
+       preview.readOnly=Boolean(config.readonly); preview.value=String(config.value||'');
+ 33      }
+ 34      preview.addEventListener('input',() => 
+       {config.value=preview.value;saveTextareas();});
+ 35      const remove=document.createElement('button'); remove.type='button'; 
+       remove.textContent='Удалить эту область'; remove.addEventListener('click',() => 
+       {configs=configs.filter(c=>c!==config);section.remove();saveTextareas();});
+ 36      section.append(controls,preview,remove); apply(); textareas.append(section);
+document.createElement создаёт DOM-узел, который ещё не является частью страницы.
+section.append собирает внутреннюю структуру, а textareas.append(section) вставляет её в
+уже существующий контейнер документа. Поэтому виден весь блок вместе с настройками и
+кнопкой удаления.
+HTML-атрибут
+DOM-свойство
+Смысл и показ
+name
+preview.name
+Имя поля при отправке формы; это не id и не
+видимая подпись
+rows / cols
+preview.rows / preview.cols
+Размер в строках / приблизительных символьных
+столбцах; CSS может ограничить итоговую ширину
+placeholder
+preview.placeholder
+Подсказка для пустого поля; не значение и не
+полноценная подпись
+maxlength
+preview.maxLength
+Ограничивает пользовательский ввод по длине
+UTF-16; в учебном примере поставь 5
+wrap
+preview.wrap
+soft - перенос для отображения; hard - добавление
+переносов при отправке; off - без мягкого переноса
+readonly
+preview.readOnly
+Запрет редактирования; поле можно фокусировать и
+его значение может отправляться
+Имена некоторых свойств отличаются регистром: maxLength и readOnly, а не maxlength и
+readonly. Для булевого HTML-атрибута наличие означает true: setAttribute("readonly","false")
+всё равно включает режим. Используй preview.readOnly=false или removeAttribute("readonly").
+Как показать, что ограничения настоящие
+• Создай два независимых поля. У первого измени rows и cols, у второго оставь исходные
+значения.
+• Поставь maxlength=5 и очисти значение: попробуй вручную ввести шесть символов.
+Браузер обычно не позволит ввести шестой, поэтому отдельное всплывающее сообщение не
+обязательно.
+
+
+PAGE 18
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+18
+• Включи readonly и попробуй печатать: текст не меняется. Выключи - редактирование
+доступно.
+• Учти: программное присваивание .value может установить строку длиннее maxlength.
+Ограничение пользовательского ввода и очистка любых программных данных - не одно и то
+же.
+• wrap=hard заметно влияет на данные при отправке формы с учётом cols; по одному виду
+текста отличить soft/hard не всегда возможно. Конструктор демонстрирует установку
+свойства, а не отдельную отправку созданной области.
+11. Задание 4: удаление и сохранение
+Где открыть: static/js/lab3.js, строки 3-8.
+  3  const textareas=document.getElementById('textarea-list');
+  4  let configs=[];
+  5  try { const saved=JSON.parse(localStorage.getItem('sweet-textareas')||'[]'); 
+       if(Array.isArray(saved))configs=saved.filter(c=>c&&typeof 
+       c==='object').slice(0,100); } catch { /* Повреждённые данные не мешают странице. */
+        }
+  6  function saveTextareas() {
+  7      try { localStorage.setItem('sweet-textareas',JSON.stringify(configs)); }
+  8      catch { document.getElementById('storage-status').textContent='Браузер не 
+       разрешил сохранение. Поля доступны до перезагрузки.'; }
+Где открыть: static/js/lab3.js, строки 34-42.
+ 34      preview.addEventListener('input',() => 
+       {config.value=preview.value;saveTextareas();});
+ 35      const remove=document.createElement('button'); remove.type='button'; 
+       remove.textContent='Удалить эту область'; remove.addEventListener('click',() => 
+       {configs=configs.filter(c=>c!==config);section.remove();saveTextareas();});
+ 36      section.append(controls,preview,remove); apply(); textareas.append(section);
+ 37  }
+ 38  configs.forEach(renderTextarea);
+ 39  document.getElementById('add-textarea').addEventListener('change',event => {
+ 40      if(!event.target.checked)return;
+ 41      const config={name:`note_${Date.now()}`,rows:3,cols:40,placeholder:'Введите 
+       текст',maxlength:500,wrap:'soft',readonly:false,value:''};
+ 42      configs.push(config);renderTextarea(config);saveTextareas();event.target.checked=
+       false;
+Ответ вслух. Удаление состоит из трёх действий: убрать конфигурацию из массива,
+удалить DOM-блок через remove(), затем сохранить изменённый массив. Если удалить
+только HTML, после восстановления из localStorage поле появилось бы снова.
+configs.filter(c=>c!==config) создаёт новый массив без конкретного объекта. Сравнение идёт
+по ссылке: у каждой области свой объект. section.remove удаляет весь блок с настройками и
+текстовым полем. saveTextareas записывает оставшиеся конфигурации.
+Обработчик кнопки запоминает section и config из вызова renderTextarea - это замыкание.
+Когда функция уже закончила работу, обработчик всё ещё имеет доступ к этим значениям.
+Поэтому каждая кнопка удаляет свой блок, а не все блоки сразу.
+input на preview сохраняет его value. input на настройках меняет config[key], вызывает apply и
+сохраняет. После перезагрузки JSON.parse восстанавливает массив,
+configs.forEach(renderTextarea) строит DOM заново. Сохраняются данные, а не «живые
+DOM-элементы» и не их обработчики.
+
+
+PAGE 19
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+19
+Флажок добавления после обработки сбрасывается в false. Он работает как одноразовый
+запуск создания: можно нажать повторно и получить ещё одну область. JSON в localStorage
+может быть испорчен, поэтому чтение обёрнуто в try/catch и проверку Array.isArray.
+DOM-удаление и удаление из массива - разные вещи
+element.remove();             // удалить DOM-узел
+parent.removeChild(element);  // старый явный способ
+items.splice(index, 1);       // удалить элемент массива со сдвигом
+items = items.filter(x => x.id !== id); // новый массив без записи
+delete items[index];          // удалить свойство, оставить дыру
+Последняя строка не подходит, когда нужен плотный массив и уменьшение length. Именно
+это проверяется в карточке про delete a[10].
+12. Каталог и 3D-эффект карточек
+ Ответ вслух. У контактов пагинация клиентская, а у каталога серверная - Django
+ListView. Параметр per_page разрешает только 1, 2 или 3. Сервер отдаёт выбранную
+страницу, а ссылки сохраняют фильтр, сортировку и размер страницы.
+Где открыть: shop/views.py, строки 240-249.
+240  class ProductListView(ListView):
+241      model = Product
+242      template_name = 'shop/products.html'
+243      context_object_name = 'products'
+244      paginate_by = 3
+245  
+246      def get_paginate_by(self, queryset):
+247          value = self.request.GET.get('per_page', '3')
+248          return int(value) if value in ('1', '2', '3') else 3
+249      
+Где открыть: shop/templates/shop/products.html, строки 36-44.
+ 36          <label>На странице
+ 37              <select name="per_page" aria-label="Количество товаров на странице">
+ 38                  <option value="1" {% if per_page == 1 %}selected{% endif 
+       %}>1</option>
+ 39                  <option value="2" {% if per_page == 2 %}selected{% endif 
+       %}>2</option>
+ 40                  <option value="3" {% if per_page == 3 %}selected{% endif 
+       %}>3</option>
+ 41              </select>
+ 42          </label>
+ 43          <button type="submit" class="search-btn">Найти</button>
+ 44      </form>
+Покажи per_page=2, нажми «Найти», перейди дальше: на странице остаётся два товара. В
+products.html:91-99 ссылки содержат page и per_page. Общее число страниц вычисляет
+Django Paginator. При подстановке per_page=100 сервер вернётся к 3, поэтому ограничение
+не зависит от выпадающего списка.
+Объём от положения указателя
+
+
+PAGE 20
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+20
+Где открыть: static/js/site.js, строки 14-21.
+ 14  document.querySelectorAll('.products-grid .product-card').forEach(card => {
+ 15      card.addEventListener('pointermove', event => {
+ 16          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ 17          const r = card.getBoundingClientRect();
+ 18          card.style.transform = `perspective(800px) 
+       rotateX(${-(event.clientY-r.top-r.height/2)/30}deg) 
+       rotateY(${(event.clientX-r.left-r.width/2)/25}deg) translateY(-4px)`;
+ 19      });
+ 20      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+ 21  });
+Ответ вслух. Я обрабатываю pointermove. getBoundingClientRect даёт положение и
+размер карточки в координатах окна. Из clientX/clientY вычитаю центр карточки и
+получаю смещение. Оно определяет rotateX и rotateY, а perspective добавляет глубину. На
+pointerleave transform сбрасывается.
+Пример: если указатель у правого края карточки шириной 200 px, смещение по X около +100.
+Деление на 25 даёт угол rotateY около +4 градусов. Координаты r.left/r.top и clientX/clientY
+относятся к одной системе - viewport. pageX/pageY относятся к документу; смешивать эти
+системы без учёта scroll нельзя.
+pointermove подходит для указателей шире, чем только мышь. matchMedia проверяет
+prefers-reduced-motion: если пользователь уменьшил движение, наклон не применяется. CSS
+transition в исходных стилях помогает плавному изменению. На телефоне без наведения этот
+эффект не является основным способом управления.
+Если просят «параллакс», покажи этот код и точно назови реализацию: 3D-наклон карточки
+от указателя. Параллакс обычно означает движение слоёв с разной скоростью; это другой
+возможный эффект из задания. Объём при наведении в текущем проекте есть.
+13. Возраст и проверка даты
+Где открыть: static/js/lab3.js, строки 45-55.
+ 45  const birthday=document.getElementById('birthday');
+ 46  const now=new Date(); const localISO=`${now.getFullYear()}-${String(now.getMonth()+1)
+       .padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+ 47  birthday.max=localISO;
+ 48  document.getElementById('birthday-form').addEventListener('submit',event => {
+ 49      event.preventDefault(); const result=document.getElementById('birthday-result');
+ 50      const parts=birthday.value.split('-').map(Number); const born=new Date(0); 
+       born.setFullYear(parts[0],parts[1]-1,parts[2]);born.setHours(0,0,0,0);
+ 51      if(!birthday.value || !Number.isFinite(born.getTime()) || born>new Date() || 
+       born.getFullYear()<1900) { result.textContent='Укажите дату от 1900 года до 
+       сегодняшнего дня.';return; }
+ 52      const today=new Date(); let age=today.getFullYear()-born.getFullYear();
+ 53      if(today.getMonth()<born.getMonth() || (today.getMonth()===born.getMonth() && 
+       today.getDate()<born.getDate()))age--;
+ 54      if(age<18) { result.textContent=`Возраст: ${age}. Для использования сайта 
+       необходимо разрешение родителей.`;alert('Для использования сайта необходимо 
+       разрешение родителей.'); }
+ 55      else result.textContent=`Возраст: ${age}. День недели даты рождения: 
+       ${born.toLocaleDateString('ru-RU',{weekday:'long'})}.`;
+Ответ вслух. Я ограничиваю максимальную дату сегодняшним числом и дополнительно
+проверяю её в обработчике. Возраст считаю по годам с поправкой на то, наступил ли день
+рождения в этом году. Если меньше 18 - alert о разрешении родителей; иначе показываю
+
+
+PAGE 21
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+21
+день недели даты рождения.
+Месяцы у Date нумеруются с 0, поэтому parts[1]-1. Поля input.value приходят строкой
+YYYY-MM-DD, split и map(Number) получают числа. setFullYear используется вместо простого
+деления миллисекунд: високосные годы и дни рождения делают деление на 365 неточным.
+toLocaleDateString("ru-RU",{weekday:"long"}) получает название дня недели.
+Тесты относительно дня сдачи
+• Завтрашняя дата не должна приниматься: поле ограничено max, а обработчик повторно
+сравнивает born > new Date(). Для даты 23.11.2026 завтра - 24.11.2026.
+• Ровно 18 лет назад от текущего дня - совершеннолетие. Для 23.11.2026 это 23.11.2008:
+возраст 18.
+• Если дата рождения 24.11.2008, то 23.11.2026 ещё 17 лет. Поправка за месяц/день важнее
+разницы номеров годов.
+• Если ввод вызывает встроенную ошибку валидации браузера, submit может вообще не
+дойти до обработчика. Это нормальная работа HTML-ограничения; JS-проверка остаётся
+вторым уровнем.
+new Date() создаёт объект даты и времени, а не выдаёт автоматически числовой timestamp.
+Date.now() и date.getTime() возвращают миллисекунды с начала Unix-эпохи. getDay()
+возвращает 0-6, где 0 - воскресенье. Формат console.log(new Date()) зависит от среды.
+В текущей лабораторной форма находится на /lab3/. Автоматического окна при входе на сайт
+нет. Если преподаватель проверяет именно сценарий первого захода, это нужно отличать от
+правильности самого расчёта возраста.
+14. Абоненты: задача и две модели
+наследования
+ Ответ вслух. Базовый класс хранит оператора и телефон. Наследник добавляет число
+внутрисетевых звонков и общую длительность. Я сначала нахожу максимальное число
+звонков, затем среди этих абонентов минимальную среднюю длительность и возвращаю
+всех, кто совпал по двум критериям.
+Где открыть: static/js/subscribers.js, строки 4-10.
+  4  function winners(items) {
+  5      const eligible=items.filter(item => item.calls>0);
+  6      if(!eligible.length)return [];
+  7      const max=Math.max(...eligible.map(item=>item.calls));
+  8      const most=eligible.filter(item=>item.calls===max);
+  9      const minimum=Math.min(...most.map(item=>item.average));
+ 10      return most.filter(item=>Math.abs(item.average-minimum)<1e-10);
+calls=0 исключается, потому что среднее duration/calls не определено для нашей задачи.
+Infinity в геттере служит обозначением отсутствия среднего, но такие записи отсекаются до
+поиска победителей. Если все звонки нулевые, результат пустой с объяснением. Сравнение
+средних использует допуск 1e-10, чтобы не зависеть от мелких ошибок дробной арифметики.
+
+
+PAGE 22
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+22
+Абонент
+Звонки
+Общая длительность
+Средняя
+А1, ...111-22-33
+30
+90
+3
+МТС, ...222-33-44
+40
+80
+2
+life:), ...333-44-55
+40
+120
+3
+А1, ...444-55-66
+40
+80
+2
+Побеждают МТС и последний А1: сначала максимум 40, затем минимум среднего 2. Абонент с
+20 звонками по 0.1 минуты не победил бы, потому что первый критерий важнее. Не ищи
+независимо глобальный максимум звонков и глобальный минимум среднего по разным
+группам.
+Где открыть: static/js/subscribers.js, строки 33-47.
+ 33  class Subscriber {
+ 34      constructor(operator,phone) { this.operator=operator; this.phone=phone; }
+ 35      get phone() { return this._phone; }
+ 36      set phone(value) { this._phone=String(value); }
+ 37      addFromForm(form,items) { const d=readSubscriber(form); const item=new 
+       Subscriber(d.operator,d.phone); items.push(item); return item; }
+ 38      renderAll(items,target) { drawSubscribers(items,target); }
+ 39      renderResult(items,target) { return drawWinners(items,target); }
+ 40  }
+ 41  class MonthlySubscriber extends Subscriber {
+ 42      constructor(operator,phone,calls,duration) { super(operator,phone); 
+       this.calls=calls; this.duration=duration; }
+ 43      get average() { return this.calls ? this.duration/this.calls : Infinity; }
+ 44      set statistics(value) { this.calls=value.calls; this.duration=value.duration; }
+ 45      addFromForm(form,items) { const d=readSubscriber(form); const item=new 
+       MonthlySubscriber(d.operator,d.phone,d.calls,d.duration); items.push(item); return 
+       item; }
+ 46      renderAll(items,target) { super.renderAll(items,target); }
+ 47      renderResult(items,target) { return super.renderResult(items,target); }
+new MonthlySubscriber(...) создаёт экземпляр. constructor вызывается при создании; super(...)
+инициализирует базовую часть до обращения к this. get average читается как свойство, без
+скобок. set statistics получает объект при присваивании. Методы экземпляра в обычном class
+размещены на prototype; class не отменяет прототипную модель JavaScript.
+
+
+PAGE 23
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+23
+Где открыть: static/js/subscribers.js, строки 49-63.
+ 49  function ProtoSubscriber(operator,phone) { this.operator=operator; this.phone=phone; 
+       }
+ 50  Object.defineProperty(ProtoSubscriber.prototype,'phone',{get:function(){return 
+       this._phone;},set:function(value){this._phone=String(value);}});
+ 51  ProtoSubscriber.prototype.addFromForm=function(form,items){ const 
+       d=readSubscriber(form);const item=new 
+       ProtoSubscriber(d.operator,d.phone);items.push(item);return item; };
+ 52  ProtoSubscriber.prototype.renderAll=function(items,target){drawSubscribers(items,targ
+       et);};
+ 53  ProtoSubscriber.prototype.renderResult=function(items,target){return 
+       drawWinners(items,target);};
+ 54  function ProtoMonthlySubscriber(operator,phone,calls,duration){ProtoSubscriber.call(t
+       his,operator,phone);this.calls=calls;this.duration=duration;}
+ 55  ProtoMonthlySubscriber.prototype=Object.create(ProtoSubscriber.prototype);
+ 56  ProtoMonthlySubscriber.prototype.constructor=ProtoMonthlySubscriber;
+ 57  Object.defineProperties(ProtoMonthlySubscriber.prototype,{
+ 58      average:{get:function(){return this.calls?this.duration/this.calls:Infinity;}},
+ 59      statistics:{set:function(value){this.calls=value.calls;this.duration=value.durati
+       on;}}
+ 60  });
+ 61  ProtoMonthlySubscriber.prototype.addFromForm=function(form,items){const 
+       d=readSubscriber(form);const item=new ProtoMonthlySubscriber(d.operator,d.phone,d.c
+       alls,d.duration);items.push(item);return item;};
+ 62  ProtoMonthlySubscriber.prototype.renderAll=function(items,target){ProtoSubscriber.pro
+       totype.renderAll.call(this,items,target);};
+ 63  ProtoMonthlySubscriber.prototype.renderResult=function(items,target){return 
+       ProtoSubscriber.prototype.renderResult.call(this,items,target);};
+Ответ вслух. В функциональной реализации ProtoSubscriber.call(this,...) инициализирует
+базовые поля. Object.create(ProtoSubscriber.prototype) связывает прототип потомка с
+прототипом базы. После этого восстанавливается constructor. Это разные действия: call не
+создаёт цепочку прототипов, а Object.create не вызывает конструктор базы.
+// Учебные команды для консоли на /lab3/:
+const demo = new ProtoMonthlySubscriber('А1', '80291112233', 40, 80);
+demo.average;                         // 2
+demo instanceof ProtoSubscriber;     // true
+Object.getPrototypeOf(demo) === ProtoMonthlySubscriber.prototype;
+Где создаётся объект в проекте: subscribers.js:61, в addFromForm; переключение реализации
+и преобразование массива - lab3.js:60-65. Класс выбирается из select, затем new Type(...)
+создаёт именно выбранный тип. Для добавления через форму открой lab3.js:66-71. Три
+метода для работы с массивом: addFromForm, renderAll, renderResult; вместе с геттером и
+сеттером выполняется требование к интерфейсу классов.
+
+
+PAGE 24
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+24
+15. Chart.js и разложение ln(1 - x)
+ Ответ вслух. Для графиков использую локальную библиотеку Chart.js 4.4.8. На одном
+canvas показаны сумма первых n членов ряда и точная для сравнения функция
+Math.log(1-x). Цвета различаются, есть оси, легенда, заголовок, подсказки и аннотация.
+Ниже - исходные числовые данные и погрешность.
+Где открыть: static/js/lab3.js, строки 72-81.
+ 72  // 10. ln(1-x) = -sum(x^k/k), k=1..n. Накапливаем степень, избегая факториалов.
+ 73  function logarithmSeries(x,n) {let total=0,power=x;for(let 
+       k=1;k<=n;k++){total-=power/k;power*=x;}return total;}
+ 74  let seriesChart;
+ 75  const chartForm=document.getElementById('chart-form');
+ 76  function buildChart() {
+ 77      const start=Number(chartForm.elements.start.value),end=Number(chartForm.elements.
+       end.value),step=Number(chartForm.elements.step.value),n=Number(chartForm.elements.t
+       erms.value);
+ 78      const status=document.getElementById('chart-status');
+ 79      if(!chartForm.checkValidity() || ![start,end,step,n].every(Number.isFinite) || 
+       start>=end || Math.abs(start)>=1 || Math.abs(end)>=1 || step<=0 || 
+       !Number.isInteger(n) || n<1 || n>1000 || (end-start)/step>2000) 
+       {status.textContent='Нужны −1 < начало < конец < 1, положительный шаг, n от 1 до 
+       1000 и не более 2001 точки.';return;}
+ 80      const values=[];
+ 81      for(let i=0;i<=Math.floor((end-start)/step+1e-9);i++){const x=Number((start+i*ste
+       p).toFixed(10));values.push({x,series:logarithmSeries(x,n),exact:Math.log(1-x)});}
+Для варианта 24: ln(1-x) = -Σ x^k/k, k от 1 до n, |x| < 1. В формуле исходного PDF нижняя
+граница указана как 0, но деление на k при нуле не определено; члены -x, -x²/2, -x³/3
+показывают правильное начало с 1. В коде power хранит x^k, после каждого шага
+умножается на x.
+Например, x=0.5, n=3: сумма -(0.5 + 0.25/2 + 0.125/3) = -0.6666667. Math.log(0.5) ≈
+-0.6931472. При увеличении n ряд приближается к эталону; около |x|=1 сходимость
+медленнее. Math в JS - встроенный объект, не импорт Python-модуля math.
+
+
+PAGE 25
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+25
+Где открыть: static/js/lab3.js, строки 82-88.
+ 82      const body=document.getElementById('series-rows'); body.replaceChildren();
+ 83      for(const point of values){const row=document.createElement('tr');for(const value
+        of [point.x.toFixed(4),point.series.toFixed(8),n,point.exact.toFixed(8),Math.abs(p
+       oint.series-point.exact).toExponential(3)]){const td=document.createElement('td');t
+       d.textContent=value;row.append(td);}body.append(row);}
+ 84      if(typeof Chart==='undefined'){status.textContent='Chart.js не загружен. Числовые
+        результаты доступны в таблице.';return;}
+ 85      seriesChart?.destroy();
+ 86      const annotations={id:'seriesAnnotations',afterDraw(chart){const {ctx,scales:{x,y
+       },chartArea}=chart;ctx.save();ctx.strokeStyle='#88705b';ctx.lineWidth=1;ctx.setLine
+       Dash([4,4]);for(const [a,b,c,d] of [[x.getPixelForValue(0),chartArea.top,x.getPixel
+       ForValue(0),chartArea.bottom],[chartArea.left,y.getPixelForValue(0),chartArea.right
+       ,y.getPixelForValue(0)]]){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.strok
+       e();}ctx.setLineDash([]);ctx.fillStyle='#483121';ctx.font='12px 
+       sans-serif';ctx.fillText(`n = ${n}; |x| < 
+       1`,chartArea.left+12,chartArea.top+20);ctx.restore();}};
+ 87      seriesChart=new Chart(document.getElementById('series-chart'),{type:'line',data:{
+       datasets:[{label:`Ряд, n=${n}`,data:values.map(p=>({x:p.x,y:p.series})),borderColor
+       :'#b53f69',pointRadius:2,borderWidth:3},{label:'Math.log(1 − x)',data:values.map(p=
+       >({x:p.x,y:p.exact})),borderColor:'#167e9e',borderDash:[7,4],pointRadius:0,borderWi
+       dth:2}]},plugins:[annotations],options:{responsive:true,maintainAspectRatio:false,a
+       nimation:false,scales:{x:{type:'linear',title:{display:true,text:'x'}},y:{title:{di
+       splay:true,text:'F(x)'},beginAtZero:true}},plugins:{title:{display:true,text:'ln(1 
+       − x): ряд и Math'},legend:{display:true},tooltip:{enabled:true}}}});
+ 88      status.textContent=`Построено точек: ${values.length}. Максимальная погрешность: 
+       ${Math.max(...values.map(p=>Math.abs(p.series-p.exact))).toExponential(3)}.`;
+values - массив объектов {x,series,exact}. map готовит точки {x,y} для каждого dataset.
+type:"line" задаёт линии; scales.x.type:"linear" делает X числовой осью. Цвета задаются
+borderColor, штриховая линия - borderDash. plugins содержит легенду, заголовок и мой
+объект annotations с afterDraw, который рисует подписи и нулевые линии.
+При повторном построении seriesChart.destroy() уничтожает старый экземпляр, чтобы один
+canvas не оставался связанным с двумя графиками. buildChart вызывается после submit и при
+загрузке. Изменяемые значения приводятся через Number; проверяются диапазон, шаг, n и
+число точек.
+Chart.js лежит в static/vendor/chart.umd.js и подключается в lab3.html перед lab3.js. Это
+библиотека отрисовки, не внешняя HTTP API. Числа вычисляет наш JavaScript. В таблице
+показаны x, F(x), n, Math F(x) и абсолютная погрешность |F-Math F|. Кнопка PNG создаёт
+отдельный canvas с белым фоном и ссылку download: lab3.js:91-95.
+Показ
+• Построй график с n=3, затем с n=50: сравни расхождение кривых и численную
+погрешность.
+• Покажи неверный диапазон или конец 1: ограничения не позволяют принять данные.
+• Укажи canvas в Elements, new Chart в коде и локальный файл библиотеки. Не отвечай, что
+график рисует matplotlib: он есть в старом серверном проекте для другой статистики, а
+требование ЛР3 реализовано Chart.js.
+
+
+PAGE 26
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+26
+16. API: браузерные возможности и
+внешние сервисы
+ Ответ вслух. В ЛР3 демонстрируется Web Speech API - озвучивание текста браузером.
+Дополнительно в проекте есть два внешних HTTP API: случайный факт и шутка. Контакты
+тоже загружаются через API, но это мой сервер, а не сторонний сервис. Chart.js -
+библиотека, не API удалённого сервиса.
+Где открыть: static/js/lab3.js, строки 98-107.
+ 98  const speechStatus=document.getElementById('speech-status');
+ 99  if(!('speechSynthesis' in window)){speechStatus.textContent='Этот браузер не 
+       поддерживает синтез речи.';document.getElementById('speech-start').disabled=true;do
+       cument.getElementById('speech-stop').disabled=true;}
+100  else {
+101      document.getElementById('speech-start').addEventListener('click',()=>{
+102          const text=document.getElementById('speech-text').value.trim();if(!text){spee
+       chStatus.textContent='Введите текст.';return;}
+103          speechSynthesis.cancel();const utterance=new 
+       SpeechSynthesisUtterance(text);utterance.lang='ru-RU';
+104          utterance.onstart=()=>{speechStatus.textContent='Озвучивание…';};utterance.on
+       end=()=>{speechStatus.textContent='Озвучивание 
+       завершено.';};utterance.onerror=event=>{speechStatus.textContent=`Озвучивание 
+       недоступно: ${event.error}. Проверьте наличие голоса в 
+       системе.`;};speechSynthesis.speak(utterance);
+105      });
+106      document.getElementById('speech-stop').addEventListener('click',()=>{speechSynthe
+       sis.cancel();speechStatus.textContent='Озвучивание остановлено.';});
+107      window.addEventListener('pagehide',()=>speechSynthesis.cancel());
+SpeechSynthesisUtterance хранит текст и язык. speechSynthesis.speak ставит фразу на
+озвучивание, cancel останавливает очередь. В обработчиках onstart/onend/onerror меняется
+статус. Проверка "speechSynthesis" in window позволяет корректно сообщить о
+неподдерживаемом браузере. Работа голосов зависит от системы и браузера; не обещай, что
+конкретный русский голос установлен везде.
+Где открыть: shop/api/services.py, строки 6-14.
+  6  def get_random_fact():
+  7      """Получение случайного факта из API"""
+  8      try:
+  9          response = 
+       requests.get('https://uselessfacts.jsph.pl/random.json?language=en', timeout=5)
+ 10          if response.status_code == 200:
+ 11              return response.json().get('text', 'Интересный факт о сладостях...')
+ 12      except Exception as e:
+ 13          logger.error(f"Ошибка получения факта: {e}")
+ 14      return "Шоколад полезен для сердца в умеренных количествах!"
+
+
+PAGE 27
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+27
+Где открыть: shop/api/services.py, строки 16-28.
+ 16  def get_joke():
+ 17      """Получение случайной шутки из API"""
+ 18      try:
+ 19          response = requests.get('https://v2.jokeapi.dev/joke/Any?safe-mode', 
+       timeout=5)
+ 20          if response.status_code == 200:
+ 21              data = response.json()
+ 22              if data['type'] == 'single':
+ 23                  return data['joke']
+ 24              else:
+ 25                  return f"{data['setup']} - {data['delivery']}"
+ 26      except Exception as e:
+ 27          logger.error(f"Ошибка получения шутки: {e}")
+ 28      return "Почему кондитеры такие счастливые? Потому что у них всегда есть запасной 
+       торт!"
+Сервер Python делает requests.get к внешним URL, ждёт до timeout=5 и разбирает JSON.
+get_random_fact читает text, get_joke учитывает single или setup/delivery. Эти результаты
+видны на главной в блоках факта и шутки; вызовы находятся в shop/views.py:25-26. При
+недоступной сети возвращается запасной текст, поэтому наличие фразы на странице ещё не
+доказывает успешный внешний запрос.
+Если спрашивают «у тебя всего одна API?»
+ Ответ вслух. Нет. Я могу показать браузерный синтез речи, два серверных запроса к
+сторонним HTTP API и собственный JSON endpoint контактов. Это разные уровни. Батарею
+я в этом проекте не использую.
+Полезные различия: API - договорённый интерфейс взаимодействия; Web API
+предоставляется браузером; HTTP API - запросы и ответы по сети; fetch - браузерный
+инструмент отправки запросов; Promise - объект будущего результата. Геолокацию или
+Battery API не нужно выдавать за написанный код, если их нет в файлах.
+17. Анимация при скролле и Web
+Animations
+ Ответ вслух. Я слушаю событие scroll у window. Чтобы не рассчитывать всё на каждый
+сигнал подряд, планирую обновление через requestAnimationFrame и флаг scrollQueued.
+Положение сцены переводится в progress от 0 до 1; из progress вычисляются
+перемещение, угол и масштаб каждого изображения.
+
+
+PAGE 28
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+28
+Где открыть: static/js/lab3.js, строки 109-120.
+109  // 11. Положение зависит от скролла: обратная прокрутка обращает анимацию.
+110  const scene=document.querySelector('.sweet-scroll'),sweets=[...document.querySelector
+       All('.flying-sweet')];let scrollQueued=false;
+111  function animateScroll(){
+112      scrollQueued=false;
+113      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+114      const rect=scene.getBoundingClientRect(),progress=Math.max(0,Math.min(1,-rect.top
+       /(scene.offsetHeight-480)));
+115      sweets.forEach((sweet,i)=>{const direction=i%2===0?1:-1;sweet.style.transform=`tr
+       anslate(${Math.sin(progress*Math.PI*2+i)*45}px,${(progress-.5)*(180+i*40)*direction
+       }px) rotate(${progress*(360+i*90)*direction}deg) scale(${.75+progress*.65})`;});
+116  }
+117  window.addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnim
+       ationFrame(animateScroll);}},{passive:true});window.addEventListener('resize',anima
+       teScroll);animateScroll();
+118  document.getElementById('animate-sweet').addEventListener('click',()=>{
+119      
+       document.querySelector('.pulse-sweet').animate(matchMedia('(prefers-reduced-motion:
+        reduce)').matches?[{opacity:.6},{opacity:1}]:[{transform:'translateY(0) 
+       rotate(0)'},{transform:'translateY(-65px) rotate(180deg) 
+       scale(1.4)'},{transform:'translateY(0) 
+       rotate(360deg)'}],{duration:1000,easing:'ease-in-out'});
+120  });
+getBoundingClientRect().top - расстояние от верхней границы окна до сцены; при прокрутке
+вверх сцены оно становится отрицательным. Минус перед rect.top даёт положительный
+пройденный путь. Деление на scene.offsetHeight-480 нормирует его на доступную длину
+движения; 480 - заданная в CSS высота закреплённой сцены. Math.max/Math.min
+ограничивают progress интервалом [0,1].
+translate двигает изображение, rotate вращает, scale меняет размер. Math.sin даёт плавное
+боковое отклонение. Индекс i меняет амплитуду и фазу, а direction чередует направление. На
+обратной прокрутке progress уменьшается и transform пересчитывается в обратную сторону:
+отдельная «обратная анимация» не нужна.
+requestAnimationFrame вызывает функцию перед следующим кадром; это не таймер с
+фиксированной частотой 60. Флаг не позволяет накопить несколько ожидающих расчётов.
+passive:true означает, что обработчик не будет отменять стандартное поведение события;
+само scroll обычно и так неотменяемо, поэтому флаг здесь не следует объяснять как
+чудесное ускорение всех вычислений.
+position:sticky в lab3.css удерживает sweet-stage видимой на части длинной sweet-scroll.
+Сцена высотой 1100 создаёт дистанцию для демонстрации; высота картинки и высота сцены
+- не одно и то же. Обработчик resize пересчитывает движение при смене размеров окна.
+Последний обработчик click вызывает element.animate с ключевыми кадрами: обычная
+позиция, подъём и поворот, возврат. Это Web Animations API. Предпочтение уменьшенного
+движения меняет эффект на изменение opacity. У скролл-сцены при такой настройке
+движение отключено.
+Объяснение события за 15 секунд
+ Ответ вслух. Событие - это сигнал от браузера. Обработчик - функция, которую я
+зарегистрировал через addEventListener. На scroll я не вставляю новые изображения, а
+меняю CSS transform уже существующих узлов. При pointermove аналогично меняется
+transform карточки, но координаты берутся у указателя.
+
+
+PAGE 29
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+29
+18. DOM: найти, создать, настроить,
+вставить
+ Ответ вслух. DOM - объектная модель HTML-документа. JavaScript получает ссылки на
+узлы, меняет их свойства, создаёт новые узлы и вставляет их в дерево документа.
+createElement только создаёт узел; для появления на странице нужен append, appendChild
+или другой способ вставки в существующий DOM.
+Способ
+Что возвращает / делает
+document.getElementById("staff-table")
+Один элемент по id или null; # в аргументе не нужен
+document.querySelector(".product-card")
+Первый элемент по CSS-селектору или null
+document.querySelectorAll(".product-card")
+Статический NodeList всех совпадений; можно
+перебрать forEach
+document.getElementsByClassName("card")
+Живая HTMLCollection: автоматически меняется с
+DOM
+element.closest("tr")
+Сам элемент или ближайший подходящий предок
+parent.children / element.parentElement
+Элементы-дети / родительский элемент
+document.createElement("textarea")
+Новый элемент, пока не вставленный в документ
+parent.append(child, "текст")
+Добавить один или несколько узлов/строк;
+результат undefined
+parent.appendChild(child)
+Добавить один узел; возвращает этот узел
+element.remove()
+Удалить данный узел из родителя
+parent.replaceChildren()
+Удалить всех детей; с аргументами - заменить
+набор детей
+const box = document.querySelector('#textarea-list');
+const note = document.createElement('textarea');
+note.name = 'comment';
+note.rows = 3;
+note.placeholder = 'Комментарий';
+box.append(note);   // ключевое действие для появления
+note.remove();      // удаление из документа
+Если box оказался null, box.append вызовет TypeError. Сначала проверь наличие контейнера и
+момент выполнения скрипта. defer позволяет загрузить внешний скрипт параллельно с HTML,
+но выполнить после разбора документа; DOMContentLoaded - событие завершения разбора
+DOM. defer-скрипты сохраняют порядок подключения; async для зависимых скриптов может
+его нарушить.
+textContent, innerHTML и value
+box.textContent = '<b>Привет</b>'; // покажет угловые скобки как текст
+box.innerHTML = '<b>Привет</b>';   // создаст вложенный элемент b
+note.value = 'Текст пользователя';// текущее содержимое поля
+
+
+PAGE 30
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+30
+innerHTML читает или заменяет HTML-разметку потомков. Это не обычная строковая вставка
+текста: строка разбирается как HTML. Нельзя без обработки подставлять туда
+пользовательские данные - можно создать опасную разметку и обработчики событий. Сам по
+себе вопрос не означает, что любой script из innerHTML обязательно исполнится; риск шире,
+чем тег script. В проекте пользовательские значения выводятся через textContent.
+innerHTML += может пересоздать потомков и потерять обработчики, зарегистрированные на
+старых узлах. createElement + append сохраняют явный контроль. value нужен для текущего
+значения input/textarea; textContent у textarea не является универсальной заменой value
+после редактирования.
+19. Атрибуты, события и замыкания
+Атрибут HTML и свойство DOM
+input.setAttribute('placeholder', 'Телефон');
+input.getAttribute('placeholder');
+input.removeAttribute('readonly');
+input.readOnly = false;
+checkbox.checked = true;      // текущее состояние
+checkbox.defaultChecked;     // исходное состояние из разметки
+Атрибут - запись в HTML/DOM-разметке; свойство - поле JavaScript-объекта элемента. Многие
+отражаются друг в друга, но не все полностью. Для текущего checked и value используй
+свойства. Булевый атрибут нельзя «выключить» строкой false: его нужно удалить. dataset
+хранит строковые data-* атрибуты, поэтому data-delay превращается в число через Number.
+Как регистрируется обработчик
+function handleClick(event) { console.log(event.target); }
+button.addEventListener('click', handleClick);
+button.removeEventListener('click', handleClick);
+// Ошибка идеи: handleClick() вызовет функцию прямо сейчас.
+// Передавать надо функцию, а не результат её выполнения.
+addEventListener позволяет несколько обработчиков одного события; присваивание onclick
+заменяет предыдущее значение этого свойства. Для удаления нужен тот же объект функции
+и подходящий capture. Две одинаково написанные стрелки - два разных объекта функции,
+поэтому removeEventListener с новой стрелкой старую не удалит.
+Событие
+Использование в проекте
+click
+Кнопки, строка контакта, премия, удаление
+change
+Флажки опций, режим наследования, выбор файла
+input
+Проверка введённых полей и настройка textarea
+submit
+Формы: поиск, сотрудник, дата, график, абонент
+mouseenter / mouseleave
+Пауза слайдера и продолжение после ухода мыши
+pointermove / pointerleave
+Наклон карточки и сброс transform
+scroll / resize
+Расчёт анимации сцены при прокрутке и смене размеров
+focusin / focusout / visibilitychange
+Дополнительные паузы слайдера
+
+
+PAGE 31
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+31
+event.target - исходный элемент, на котором началось событие; event.currentTarget - элемент,
+чей обработчик сейчас выполняется. Всплытие позволяет событию дойти от вложенного
+элемента к предкам. stopPropagation останавливает распространение, preventDefault
+отменяет действие по умолчанию, например отправку формы или переход ссылки. Эти
+методы не взаимозаменяемы.
+Зачем стрелка и что такое замыкание
+В обработчике () => this.go(...) стрелочная функция берёт this из конструктора, поэтому он
+остаётся экземпляром SweetSlider. Обычная function-обработчик у DOM обычно получает
+this=currentTarget, что было бы другим объектом. Замыкание означает, что функция
+сохраняет доступ к лексическому окружению места создания. Кнопка удаления textarea
+благодаря замыканию помнит свой config и section.
+20. Типы и преобразования: основа
+карточек
+В JavaScript семь примитивных типов: undefined, null, boolean, number, bigint, string, symbol.
+Отдельно object: обычные объекты, массивы, функции и даты. typeof null исторически
+возвращает "object", typeof [] тоже "object", поэтому массив проверяют Array.isArray. typeof
+NaN равно "number". Функции являются объектами, но typeof function(){} возвращает
+"function".
+Значение
+Number(...)
+String(...)
+Boolean(...)
+undefined
+NaN
+"undefined"
+false
+null
+0
+"null"
+false
+true / false
+1 / 0
+"true" / "false"
+true / false
+"" / " "
+0 / 0
+сама строка
+false / true
+"5"
+5
+"5"
+true
+"5px"
+NaN
+"5px"
+true
+[]
+0
+""
+true
+[1]
+1
+"1"
+true
+[1,2]
+NaN
+"1,2"
+true
+{}
+обычно NaN
+обычно "[object Object]"
+true
+Для обычных объектов в таблице предполагаются стандартные методы; пользовательские
+valueOf/toString могут изменить результат. Пробельная непустая строка логически истинна,
+даже если Number от неё равно 0. Пустой массив и пустой объект тоже истинны: JS не
+проверяет их длину или число полей при Boolean.
+
+
+PAGE 32
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+32
+Числовые операции и особенный плюс
+Операторы -, *, / для обычных number-карточек требуют числовых значений. У бинарного +
+две основные роли: сложение и конкатенация. После преобразования объектов к
+примитивам, если хотя бы один операнд - строка, выполняется склейка; иначе для наших
+примеров - числовое сложение. Смешивание number и bigint при арифметике даёт TypeError,
+а не обычное число.
+'5' + 1;        // '51'
+'5' - 1;        // 4
+1 + 2 + '3';    // '33'  (слева направо)
+'1' + 2 + 3;    // '123'
+Number('5') + 1;// 6
+null * 32;      // 0
+undefined + 1;  // NaN
+NaN означает неудачный числовой результат. Арифметика с NaN обычно даёт NaN. NaN !==
+NaN; проверяй Number.isNaN(value). Глобальная isNaN сначала преобразует значение и
+поэтому отвечает иначе: isNaN("abc")=true, Number.isNaN("abc")=false. Number.isFinite
+исключает Infinity и NaN без предварительного приведения строки.
+prompt и alert
+prompt возвращает строку, даже если пользователь написал 5, или null при отмене. Поэтому
+a+1 может дать "51". alert преобразует результат в текст, и по виду окна нельзя всегда
+отличить число 10 от строки "10". В ответе на карточку называй и значение, и тип.
+21. Логика, приоритет и порядок
+вычисления
+Ложные значения для Boolean: false, 0, -0, 0n, "", null, undefined, NaN. Остальные обычные
+значения истинны, в том числе "0", "false", [], {} и функции. В браузере есть исторический
+особый случай document.all; для присланных карточек он не нужен.
+ Ответ вслух. Операторы && и || возвращают один из операндов, а не обязательно
+true/false. && останавливается на первом ложном; если его нет, возвращает последний. ||
+останавливается на первом истинном; если его нет, возвращает последний.
+0 || 7;            // 7
+2 && 'готово';     // 'готово'
+null && neverRun();// null, функция не вызывается
+true || neverRun();// true, функция не вызывается
+Короткое замыкание означает, что правая часть иногда вообще не вычисляется. Поэтому
+присваивание внутри неё может не выполниться. Сначала определи группировку по
+приоритетам, затем вычисляй операнды слева направо с учётом пропуска правых частей.
+Высокий приоритет не заставляет выполнить ветку, до которой логика не дошла.
+Выше → ниже
+Примеры
+Доступ/вызов, постфикс
+obj.key, arr[i], f(), x++
+Унарные
+!x, +x, -x, typeof x, ++x
+Степень, умножение/деление
+**, *, /, %
+
+
+PAGE 33
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+33
+Выше → ниже
+Примеры
+Сложение/вычитание
++, -
+Сравнения и равенства
+<, >, <=, >=; затем ==, === и т.п.
+Логические
+&& выше ||; для ?? есть отдельные ограничения смешивания
+Условный, присваивание, запятая
+?:, =, +=; оператор запятая - в самом низу
+Это памятка для наших выражений, не полная таблица всех операторов. Скобки позволяют
+явно группировать. У присваивания ниже приоритет, чем у ||: запись 0 || ... || x=8 пытается
+присвоить значение не переменной x, а неправильной левой части. Исправление: || (x=8).
+Оператор запятая вычисляет выражения слева направо и возвращает значение последнего.
+В (1,5-1,2) последнее - 2; значение 5-1 отбрасывается. Не путай оператор запятая с
+разделителем элементов массива, аргументов функции и объявлений переменных.
+?? возвращает правую часть только для null/undefined. || также заменяет 0, false и пустую
+строку. В lab3.js используется config[key] ?? "", чтобы не потерять допустимое false/0.
+Выражение a ?? b || c без группировки запрещено; нужно явно выбрать (a ?? b) || c либо a ?? (b
+|| c).
+22. var, let, const и подъём объявлений
+Свойство
+var
+let / const
+Область видимости
+Функция, не обычный блок if/for
+Блок { ... }
+До строки объявления
+Привязка существует и
+инициализирована undefined
+Привязка существует, но в TDZ:
+обращение даёт ReferenceError
+Повторное объявление в
+одной области
+Часто допускается var тем же
+именем
+Не допускается повторно объявить ту
+же лексическую привязку
+Переприсваивание
+Можно
+let можно; const нельзя
+Объект под const
+Можно менять поля, если сам
+объект не заморожен
+const запрещает смену привязки, а не
+изменение объекта
+console.log(a); // undefined
+var a = 10;
+console.log(b); // ReferenceError
+let b = 10;
+const items = [];
+items.push(1);  // допустимо
+// items = []; // TypeError
+«Поднятие» не означает, что движок буквально переписывает файл, переставляя строки. Это
+удобное объяснение подготовки привязок до исполнения. Для var объявление подготовлено
+с undefined, а присваивание выполняется только при достижении своей строки. Для let/const
+тоже создаётся привязка, но пользоваться ею до инициализации нельзя - temporal dead zone.
+Если console.log(a+b+c) стоит до трёх var-присваиваний, все три значения undefined и
+результат NaN. Если заменить var на let, будет ReferenceError на первом чтении переменной
+
+
+PAGE 34
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+34
+до инициализации. Необъявленная переменная и объявленная со значением undefined -
+разные случаи.
+Ошибка в программе и момент остановки
+SyntaxError при разборе не даёт выполнить этот script целиком. Даже строки перед
+синтаксической ошибкой не выполняются в той же единице скрипта. Ошибка времени
+выполнения останавливает текущий путь исполнения на конкретной операции; уже
+выполненные ранее действия остаются. Сообщения ошибки могут различаться по браузерам,
+но класс ошибки и причина должны совпадать.
+typeof совсемНеОбъявленная обычно безопасно возвращает "undefined". Но typeof
+переменной let в её TDZ тоже даёт ReferenceError. В глобальном обычном script var может
+создать свойство window; top-level let/const - нет. В модулях верхний уровень имеет другую
+область. Для карточек каждый пример надо рассматривать отдельно, а не переиспользовать
+старые переменные из консоли.
+23. Объекты, примитивы и ToPrimitive
+ Ответ вслух. Объекты сравниваются по идентичности, а при арифметике могут
+преобразовываться к примитиву. Два отдельно созданных массива с одинаковыми
+числами - разные объекты. Строковый примитив не становится постоянным расширяемым
+объектом только потому, что у него можно читать методы.
+Как обычный объект становится примитивом
+Сначала при наличии используется Symbol.toPrimitive с подходящей подсказкой. Если его
+нет, для обычного объекта при числовой/default-подсказке пробуются valueOf(), затем
+toString(), пока не получится примитив. Для строковой подсказки порядок обратный. Date
+имеет особое поведение для default; не распространяй правило обычного объекта на все
+типы без исключений.
+const a = { toString() { return '1'; } };
+1 + a + 1;  // '111'
+// valueOf по умолчанию вернул объект;
+// toString вернул строку, значит + склеивает.
+const b = { toString() { return 3; } };
+1 + b + 1;  // 5
+Несмотря на имя, пользовательский toString в этой операции может вернуть число, и если
+оно примитив, преобразование принимает его. Метод stringOf сам по себе не является частью
+протокола: движок его не вызовет автоматически. В карточке с stringOf важен также
+порядок объявления переменных.
+Запись свойства в строку
+// Обычный нестрогий script:
+let s = 'Hello';
+s.extra = 5;     // запись не сохраняется
+s.extra;         // undefined
+// При 'use strict' такая запись даёт TypeError.
+
+
+PAGE 35
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+35
+Примитивные строки неизменяемы. Временная объектная обёртка позволяет читать s.length
+и s.toUpperCase(), но не превращает примитив в постоянный словарь пользовательских
+свойств. В strict mode запись запрещается ошибкой; class-методы и модули работают строго.
+В файлах проекта явно стоит "use strict". Если str вообще не объявлен, ошибка ReferenceError
+возникает уже при чтении str перед обращением к .something.
+Объект {tr:"Hello"} расширяем: str.something=5 действительно добавит свойство. Запись
+{"Hello"} - не объект с единственной строкой, а некорректный синтаксис. Правильные
+альтернативы: {tr:"Hello"} для объекта, ["Hello"] для массива, "Hello" для строки.
+24. Массивы: длина, дыры и методы
+Массив - объект со специальным length и индексными свойствами. Индексы начинаются с 0.
+length обычно на единицу больше наибольшего существующего индекса, но массив может
+содержать пустые позиции. Дыра и явно записанный undefined читаются похоже, но
+отличаются наличием свойства и поведением некоторых методов.
+const holes = new Array(3); // length=3, элементов-свойств нет
+holes[0];                 // undefined
+0 in holes;               // false
+const values = [undefined];
+0 in values;              // true
+Метод
+Изменяет исходный?
+Результат и смысл
+push(x)
+Да
+Добавляет в конец; возвращает новую length
+pop()
+Да
+Удаляет последний; возвращает его или undefined
+unshift(x)
+Да
+Добавляет в начало; возвращает новую length
+shift()
+Да
+Удаляет первый и сдвигает; возвращает его
+slice(start,end)
+Нет
+Новый массив от start включительно до end не
+включая
+splice(start,count,...items)
+Да
+Удаляет/вставляет; возвращает массив удалённых
+concat(...)
+Нет
+Новый объединённый массив; обычные
+массивы-аргументы раскрывает на один уровень
+join(separator)
+Нет
+Строка; пустые места/null/undefined дают пустые
+участки
+sort(compareFn)
+Да
+Сортирует на месте и возвращает ссылку на этот
+массив
+filter / map
+Нет, при обычном
+чистом callback
+Новый массив выбранных / преобразованных
+значений
+find / findIndex
+Нет, при чистом
+callback
+Первое совпадение или undefined / индекс или -1
+slice и concat делают поверхностные копии: вложенные объекты остаются общими по ссылке.
+delete a[10] удаляет свойство, не сдвигает элементы и не уменьшает length. Чтобы убрать
+элемент массива без дыры - splice(index,1). Метод filter пропускает дыры и создаёт плотный
+набор найденных значений; поведение разных методов по отношению к дырам различается.
+
+
+PAGE 36
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+36
+Сравнение массивов и копирование
+const a = [1,2,3];
+const b = [1,2,3];
+a === b;       // false
+const c = a;
+a === c;       // true
+const d = [...a];
+a === d;       // false, хотя значения здесь совпадают
+Объектный const не замораживает содержимое. В проекте this.rows.push добавляет запись,
+selected.add меняет множество, configs=configs.filter заменяет ссылку на массив. Поэтому
+configs объявлен let, а константный массив тоже можно было бы менять методами без
+переприсваивания самой переменной.
+25. Строки, числа, parseInt и Date
+Строковые операции
+'text'.split('');        // ['t','e','x','t']
+'a,b,c'.split(',');      // ['a','b','c']
+'  текст  '.trim();      // 'текст'
+'156'[0];               // '1' (строка)
+'hello'.includes('ell'); // true
+'abc'.slice(1,3);        // 'bc'
+split возвращает массив, trim - новую строку без краевых пробелов. Исходные строки не
+изменяются. split("") делит по кодовым единицам UTF-16; некоторые emoji займут две части.
+[...str] лучше учитывает кодовые точки, но и это не полный разбор сложных
+пользовательских символов-графем. Для присланного ASCII-текста результат однозначен.
+parseInt читает начало, Number требует целую числовую строку
+parseInt('1px',10);      // 1
+Number('1px');           // NaN
+parseInt('$1.2',10);     // NaN
+parseInt('0 минут',10);  // 0
+parseFloat('1.2px');     // 1.2
+parseInt('10',2);        // 2
+(2).toString(2);         // '10'
+parseInt пропускает начальные пробелы, учитывает знак и читает допустимые для radix
+цифры до первого неподходящего символа. Если ни одной цифры не прочитано - NaN. Он не
+ищет первое число где угодно внутри текста. Для обычного десятичного ввода полезно явно
+указывать radix=10. Второй параметр toString - основание системы счисления, а не число
+знаков после запятой.
+Строковое сравнение и время
+Когда оба сравниваемых значения - строки, </> используют лексикографическое сравнение
+последовательностей кодовых единиц UTF-16. Смотрят первое отличие, а не длину и не
+«русский алфавит по словарю». Для пользовательской сортировки русских имён подходит
+localeCompare, как в проекте.
+10e-1 = 10 × 10^-1 = 1; 20e-1 = 2. Это литералы чисел с экспонентой. ["toString"] обращается
+к методу так же, как .toString; вызов (2) задаёт двоичную систему. new Date создаёт объект;
+date.toISOString выдаёт строку UTC, getTime - число миллисекунд. В консоли браузер может
+
+
+PAGE 37
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+37
+показать удобную локальную дату, Node - ISO-подобное представление.
+26. Асинхронность: fetch, Promise и кадры
+ Ответ вслух. JavaScript выполняет обработчики последовательно на основном потоке, а
+ожидание сети организовано асинхронно. await приостанавливает свою async-функцию
+до результата Promise, позволяя интерфейсу обрабатывать другие события. После ответа
+я проверяю статус, разбираю JSON, меняю массив и перерисовываю DOM.
+async function load() {
+  const response = await fetch('/api/contacts/');
+  if (!response.ok) throw new Error('Ошибка HTTP');
+  const data = await response.json();
+  return data.contacts;
+}
+async-функция всегда возвращает Promise. try/catch перехватывает ошибку при await; finally
+выполняется и при успехе, и при исключении, поэтому подходит для скрытия прелоадера.
+JSON - формат данных, а не готовые DOM-узлы. response.json() тоже асинхронен и может
+завершиться ошибкой, если тело ответа не JSON.
+setTimeout планирует задачу не раньше задержки, а не блокирует выполнение. clearTimeout
+отменяет ожидающий таймер. requestAnimationFrame предназначен для визуального
+обновления перед кадром. Микрозадачи Promise обычно выполняются после текущего стека
+раньше следующей таймерной задачи; тяжёлый синхронный цикл может задерживать и
+обработчики, и анимацию.
+console.log('A');
+setTimeout(() => console.log('B'), 0);
+Promise.resolve().then(() => console.log('C'));
+console.log('D');
+// В обычном таком запуске: A, D, C, B
+На защите достаточно связать теорию с кодом: fetch в team.js ждёт сеть,
+requestAnimationFrame в operation даёт возможность показать индикатор,
+requestAnimationFrame в скролле объединяет визуальные обновления. Ни одно из этих
+средств само по себе не делает долгий расчёт мгновенным.
+27. Алгоритм решения незнакомой
+карточки
+• 1. Синтаксис. Правильны ли скобки, кавычки, точка в console.log, операторы || и левая
+часть присваивания? Есть ли опечатка вроде {"Hello"}? SyntaxError важнее предполагаемого
+арифметического ответа.
+• 2. Контекст. Это обычный script, strict mode, модуль, отдельная строка консоли или целый
+файл? Приписывать свойство строке в разных режимах - разные результаты.
+• 3. Привязки. Какие переменные объявлены var, let, const? Читаются ли они до
+инициализации? Не скрывается ли главная ловушка в подъёме объявлений?
+
+
+PAGE 38
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+38
+• 4. Группировка. Расставь скобки по приоритетам. Не меняй код молча: исправленный
+вариант - отдельный ответ.
+• 5. Ленивые ветки. Для &&/|| отмечай, какие части вообще исполняются. Пропущенное
+присваивание не меняет переменную.
+• 6. Типы. После каждого промежуточного шага подпиши string/number/object/undefined. Для
++ это решает, будет сложение или склейка.
+• 7. Изменения. Отдельно отслеживай x++ и методы массивов. Возвращаемое значение
+метода может отличаться от изменённого массива.
+• 8. Ответ. Назови результат, тип и короткую причину. При ошибке - её класс, момент
+возникновения и факт, что дальнейший вывод не состоялся.
+Форма уверенного ответа
+ Ответ вслух. Сначала это корректный код / здесь SyntaxError. Далее у первой операции
+такие типы. Этот оператор приводит их так-то. Здесь правая ветка не выполняется.
+Поэтому выводится такое значение такого типа; переменная после выполнения равна ...
+Не запускай все карточки подряд в одной консоли с повторными let a: повторное объявление
+само может дать SyntaxError. Для практики используй отдельные функции/блоки или новую
+изолированную среду. Проверка в Node удобна для языка, но не подменяет браузерные API:
+prompt/alert там по умолчанию отсутствуют.
+
+
+PAGE 39
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+39
+28. Карточки: булевы операции
+Все карточки ниже рассматриваются отдельно. Результаты проверены в изолированном
+JavaScript-контексте; prompt для соответствующей карточки возвращает строку "5". У alert
+показан текст окна, а тип исходного значения поясняется отдельно. Внешний вид сообщений
+об ошибках может немного отличаться по движку.
+Б1. Присваивание без скобок - ошибка
+let x;
+ console.log(0 || 1 && 2 || x=8);
+ console.log(x);
+Результат: SyntaxError: Invalid left-hand side in assignment
+Здесь нет вывода 2. Из-за низкого приоритета присваивания выражение имеет
+недопустимую левую часть для =. Это SyntaxError при разборе всего фрагмента. Ни первый,
+ни второй console.log в этом скрипте не выполняется. Ответ «2 и undefined» относится к
+другому, исправленному варианту ниже.
+Б1а. Правильные скобки: 2 и undefined
+let x;
+ console.log(0 || 1 && 2 || (x=8));
+ console.log(x);
+Результат: 2 | undefined
+let x завершил объявление без значения, значит x=undefined. Сначала 1 && 2 даёт 2: оба
+операнда истинны, возвращается последний. 0 || 2 даёт 2. Это истинное значение, поэтому
+(x=8) не выполняется. Первый вывод - число 2; второй - undefined. Приоритет && выше ||, а
+короткое замыкание сохраняет x неизменным.
+Если изменить условие: Замени начало на 0 || 0 && 2 || (x=8): правая ветка дойдёт до
+присваивания, результат будет 8 и x тоже станет 8.
+Б2. Первый истинный операнд - 1
+let x;
+console.log(1 || 2 && 5 || 0);
+console.log(x);
+Результат: 1 | undefined
+Самая левая 1 истинна, поэтому оставшаяся цепочка || не нужна. Выражение 2 && 5 в правой
+части не обязано вычисляться, несмотря на высокий приоритет &&. x нигде не
+присваивается: остаётся undefined.
+
+
+PAGE 40
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+40
+Б3. true || присваивание
+let a;
+true || (a=1);
+alert(a);
+Результат: alert: undefined
+true уже достаточно для результата ||. Присваивание a=1 не выполняется. После let a
+значение равно undefined, alert показывает текст undefined. Скобки делают присваивание
+синтаксически допустимым, но не заставляют его исполниться.
+Б4. Цепочка && останавливается на null
+console.log(2 && 1 && null && undefined);
+Результат: null
+2 и 1 истинны, null ложно. && возвращает первый ложный операнд, то есть само значение
+null, а не false. До последнего undefined выполнение не доходит.
+Повреждённые записи из пересланных сообщений
+Б5. Потерянные операторы
+console.log(0 1 && 2 3);
+Результат: SyntaxError: missing ) after argument list
+Между 0 и 1, а также между 2 и 3 отсутствуют операторы. Вычислять результат нельзя: это
+SyntaxError. Возможно, автор хотел написать другое выражение, но его надо получить или
+оговорить отдельно.
+Б6. Два отдельных | не образуют ||
+console.log(1 | | 2 && 5 | | 0);
+Результат: SyntaxError: Unexpected token '|'
+Две вертикальные черты с пробелом между ними - не логическое ИЛИ. В этой позиции
+второй | не может начинать правый операнд первого |. Получается SyntaxError. Если
+исправить именно на 1 || 2 && 5 || 0, ответ будет 1.
+
+
+PAGE 41
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+41
+29. Карточки: запятая, числа и инкремент
+О1. (1, 5-1, 2) * 2
+let a=(1,5-1,2)*2;
+console.log(a);
+Результат: 4
+Внутри скобок оператор запятая вычисляет 1, затем 5-1=4, затем 2 и возвращает именно
+последнее значение 2. Умножение даёт число 4. Запись не означает дробь 1.5 или массив.
+Если изменить условие: Вариант (1,5+1,2)*2 тоже даёт 4: промежуточное 6 отбрасывается.
+Этот вариант проверен отдельно и совпадает только из-за последнего 2.
+О1а. Вариант с плюсом
+let a=(1,5+1,2)*2;
+console.log(a);
+Результат: 4
+Второе выражение равно 6, но результат всей последовательности в скобках всё равно равен
+последнему 2. Поэтому ответ - 4. Это не случай, когда + имеет больший приоритет, чем
+внешнее умножение: внешнее умножение получает уже результат скобок.
+О2. (1, 2+1) * 2
+console.log((1,2+1)*2);
+Результат: 6
+Последнее выражение в скобках - 2+1=3. Оператор запятая возвращает 3; 3*2=6. Разница с
+предыдущей карточкой в том, какое выражение стоит последним.
+О3. null * 32
+console.log(null*32);
+Результат: 0
+При числовом приведении null превращается в 0. Поэтому вывод - число 0. Для var a=null*32;
+console.log(a) результат тот же. Если вместо null поставить undefined, будет NaN.
+О3а. console log(a) без точки
+var a=null*32;
+console log(a);
+Результат: SyntaxError: Unexpected identifier 'log'
+В присланном варианте есть опечатка: console log(a) не является вызовом свойства log
+объекта console. Это SyntaxError; присваивание в той же единице скрипта тоже не
+выполнится. Корректный вызов - console.log(a).
+
+
+PAGE 42
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+42
+О4. [] + false - null + true
+console.log([]+false-null+true);
+Результат: NaN
+Шаг 1: [] преобразуется к пустой строке, поэтому []+false даёт строку "false". Шаг 2:
+вычитание требует числа; Number("false")=NaN, Number(null)=0, значит получается NaN. Шаг
+3: NaN+true - числовая операция с true→1, итог NaN. Тип результата - number, хотя это не
+пригодное число.
+О5. true + false
+console.log(true+false);
+Результат: 1
+Строковых операндов нет. true преобразуется в 1, false в 0. Получается число 1. Это не
+логическое ИЛИ: оператор + выполняет арифметику или конкатенацию в зависимости от
+типов.
+О6. x+++1 и x++
+var x=5;
+alert(x+++1);
+alert(x++);
+console.log(x);
+Результат: alert: 6 | alert: 6 | 7
+x+++1 разбирается как x++ + 1. При x=5 постфиксный x++ возвращает старое 5 и делает
+x=6; 5+1=6 - первое окно. Второй alert(x++) возвращает старое 6 и делает x=7. Поэтому два
+alert показывают 6 и 6; добавленный console.log(x) показывает 7. В исходной карточке этого
+последнего console.log нет - он здесь только для проверки состояния.
+Если изменить условие: ++x возвращает уже новое значение. Для var x=5; alert(++x+1)
+получилось бы 7, а x после этого равен 6.
+30. Карточки: строки и системы счисления
+О7. «груша» > «яблоко»
+alert("груша">"яблоко");
+Результат: alert: false
+Ответ false. Оба значения строки, поэтому сравнение лексикографическое. Уже первый
+символ решает: кодовая единица «г» меньше «я». Это не сравнение количества букв, не
+оценка фруктов и не сортировка localeCompare.
+
+
+PAGE 43
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+43
+О8. 10e-1["toString"](2)
+alert(10e-1["toString"](2));
+Результат: alert: 1
+10e-1 - число 1. Доступ ["toString"] выбирает метод преобразования числа в строку. Аргумент
+2 - двоичное основание. Получается строка "1". alert её выводит как 1, но исходный тип
+результата - string.
+О9. 20e-1["toString"](2)
+alert(20e-1["toString"](2));
+Результат: alert: 10
+В присланном ответе «2» ошибка. 20e-1 равно десятичному числу 2. Двоичная запись
+числа 2 - "10". Поэтому alert показывает 10, и это строка. Для проверки typeof
+(20e-1["toString"](2)) равно "string".
+Если в реальном коде буквально стоят символы обратной косой черты перед скобками, как в
+экранированном сообщении, это отдельная синтаксическая проблема. Здесь разобрана
+нормальная запись метода (2), а не артефакты форматирования чата.
+Строковый индекс и split
+С1. Символы строки и разбиение
+console.log("156"[0]);
+console.log("1"[0]);
+console.log("text".split(""));
+Результат: '1' | '1' | [ 't', 'e', 'x', 't' ]
+И "156"[0], и "1"[0] возвращают строку "1", потому что индекс 0 означает первый символ.
+Никакого преобразования в число здесь нет. "text".split("") возвращает массив из четырёх
+строк: ["t","e","x","t"]. Для исходной записи let str="text"; console.log(str.split("")) результат тот
+же.
+typeof '156'[0]; // 'string'
+'156'[3];        // undefined: за пределами строки
+'a,b,c'.split(','); // ['a','b','c']
+new Date()
+console.log(new Date());
+Результат: текущий объект Date в представлении среды. Например, браузер может
+показать Mon Nov 23 2026 ... GMT+0300, а Node - ISO-подобную запись. Конкретное время
+зависит от момента запуска. Это не вызов, который возвращает именно числовой timestamp.
+const d = new Date();
+d instanceof Date; // true
+typeof d;          // 'object'
+d.getTime();       // число миллисекунд
+Date.now();        // число миллисекунд в текущий момент
+Термин timestamp относится к числовому представлению момента времени. Date внутри
+хранит временное значение, но выражение new Date() возвращает объект. Это точнее, чем
+пересланное «timestamp выводит».
+
+
+PAGE 44
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+44
+31. Карточки: новое свойство и строгий
+режим
+Свойство 1. let str = {"Hello"}
+let str={"Hello"};
+str.something=5;
+alert(str.something);
+Результат: SyntaxError: Unexpected string
+В литерале объекта требуется пара ключ:значение, допустимое сокращённое свойство с
+идентификатором, метод и т.п. Одна строка в кавычках без двоеточия здесь недопустима.
+Получается SyntaxError: Unexpected string. Присваивание something и alert не выполняются.
+Свойство 2. Настоящий объект
+let str={tr:"Hello"};
+str.something=5;
+alert(str.something);
+Результат: alert: 5
+str - объект с полем tr. Запись str.something=5 добавляет ещё одно свойство. alert показывает
+5; исходный тип значения - number. let запрещает повторное объявление, но не запрещает
+изменение объекта.
+Свойство 3. Строка в нестрогом script
+let str="Hello World";
+str.something=5;
+alert(str.something);
+Результат: alert: undefined
+str - строковый примитив. В нестрогом обычном script попытка добавить свойство тихо не
+сохраняется. Следующее чтение str.something возвращает undefined. Не говори, что строка
+получила постоянный объект со свойством.
+Свойство 3а. Та же строка в strict mode
+"use strict";
+let str="Hello World";
+str.something=5;
+alert(str.something);
+Результат: TypeError: Cannot create property 'something' on string 'Hello World'
+Запись свойства в строковый примитив вызывает TypeError. Выполнение останавливается на
+присваивании, alert не достигается. Именно поэтому результаты в обычном учебном script и в
+строгом файле проекта могут отличаться. В class и модуле строгий режим действует
+автоматически.
+
+
+PAGE 45
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+45
+Свойство 3б. str не объявлена вообще
+str.something=5;
+alert(str.something);
+Результат: ReferenceError: str is not defined
+Если перед этими двумя строками нигде нет доступной переменной str, уже получение str
+даёт ReferenceError. Это не undefined от несуществующего свойства известной строки. Если
+переменная была объявлена раньше, её тип и режим исполнения нужно учитывать отдельно.
+ Ответ вслух. Я сначала уточняю: str - объект, примитив или вообще не объявлена? Затем
+проверяю strict mode. Поэтому один ответ «undefined» не подходит ко всем трём
+ситуациям.
+32. Карточки: parseInt
+P1. parseInt("$1.2")
+console.log(parseInt("$1.2"));
+Результат: NaN
+Начальный символ $ не является знаком числа, пробелом или допустимой цифрой. Ни одна
+цифра не прочитана, поэтому NaN. Функция не пропускает произвольные символы в поисках
+числа 1.2.
+P2. parseInt("0 минут")
+console.log(parseInt("0 минут"));
+Результат: 0
+Сначала читается допустимая цифра 0. Затем пробел/текст завершает чтение. Результат -
+число 0, а не NaN: хотя бы одна цифра уже была прочитана.
+P3. parseInt("1px")
+console.log(parseInt("1px"));
+Результат: 1
+Допустимый десятичный префикс - 1. Символ p останавливает разбор. Результат 1. Если в
+карточке нет console.log/alert, выражение всё равно имеет это значение, но обычный script
+сам по себе не обязан его показывать; интерактивная консоль обычно показывает результат
+выражения.
+Как решить любую похожую карточку
+• Узнай основание radix. Если его явно нет, для обычных приведённых десятичных строк
+получится десятичный разбор; у префиксов вроде 0x есть специальное поведение.
+• Отбрось только начальные пробелы, учти необязательный + или -.
+• Иди слева направо до первого символа, который не подходит для данного основания.
+
+
+PAGE 46
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+46
+• Если цифр не было, верни NaN; если были, верни накопленное целое. Дробную часть
+parseInt не читает как дробь.
+parseInt('  -12px',10); // -12
+parseInt('px12',10);   // NaN
+parseInt('1.9',10);    // 1, не округление до 2
+parseInt('101',2);     // 5
+Number('12px');        // NaN, совсем другой разбор
+Дополнительная частая ловушка: ["1","2","3"].map(parseInt) даёт [1,NaN,NaN], потому что map
+передаёт индекс вторым аргументом, а parseInt принимает второй аргумент как radix.
+Безопасная версия: array.map(s => parseInt(s,10)).
+33. Карточки: Array, length, slice и delete
+A1. Конструктор с двумя числами и с одним
+let a=new Array(1,2);
+let b=new Array(3);
+console.log(a[0]+b[0]);
+Результат: NaN
+new Array(1,2) создаёт элементы [1,2]. new Array(3) с единственным числом создаёт массив
+длины 3 с пустыми позициями, а не [3]. Поэтому a[0]=1, b[0]=undefined, сумма равна NaN.
+Отличай new Array("3"): это массив с одним строковым элементом.
+A2. Два массива с одинаковым содержимым
+let a1=[1,2,3],a2=[1,2,3];
+alert(a1==a2);
+Результат: alert: false
+a1 и a2 - ссылки на разные объекты, поэтому a1==a2 даёт false. Строгое === здесь тоже
+дало бы false. При двух объектных операндах == не сравнивает все элементы и не приводит
+оба массива к одинаковым строкам. Если a2=a1, ссылки совпадут и сравнение станет true.
+A3. Добавление через a[a.length]
+let a=Array();
+a[a.length]=0;
+a[a.length]=1;
+alert(a.length);
+Результат: alert: 2
+Array() без аргументов создаёт пустой массив length=0. Первая запись идёт по индексу 0 и
+делает length=1. Вторая - по текущему индексу 1 и делает length=2. Ответ 2. Для var
+arr=new Array() с теми же действиями логика идентична.
+
+
+PAGE 47
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+47
+A4. slice(1,3)
+var a=[10,20,30,40,50];
+var b=a.slice(1,3);
+console.log(b);
+Результат: [ 20, 30 ]
+Индексы массива: 0→10, 1→20, 2→30, 3→40, 4→50. slice берёт от 1 включительно до 3 не
+включая, поэтому b=[20,30]. Исходный a не меняется.
+A4а. slice(1)
+var a=[10,20,30,40,50];
+var b=a.slice(1);
+console.log(b);
+Результат: [ 20, 30, 40, 50 ]
+Если конечная граница отсутствует, копируется хвост с индекса 1 до конца: [20,30,40,50].
+Это не удаление первого элемента из a, в отличие от shift: исходный a остаётся прежним.
+A5. Удаление большого индекса
+let a=[];
+a[0]=10;
+a[10]=100;
+delete a[10];
+console.log(a.length);
+Результат: 11
+После a[0]=10 длина 1. Запись a[10]=100 делает длину 11: индексы 1-9 остаются пустыми.
+delete a[10] удаляет свойство индекса 10, но length не уменьшается. Поэтому ответ 11, даже
+если последнего элемента больше нет. a.splice(10,1) при таком массиве уменьшил бы длину
+до 10.
+A6. Пустые места и join
+let a=[1,,,,5];
+alert(a.join("+"));
+Результат: alert: 1++++5
+Массив [1,,,,5] имеет длину 5: 1, три пустых позиции, 5. Между пятью позициями четыре
+разделителя. join("+") оставляет пустые участки и получает строку "1++++5". Не нужно
+добавлять по одному плюсу за каждую запятую и ещё один отдельно - просто четыре
+границы.
+
+
+PAGE 48
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+48
+34. Карточки: concat и странный splice
+A7. concat от исходного a
+var a=[1];
+var b=a.concat(2,3);
+var c=a.concat([2,3]);
+console.log(a,b,c);
+Результат: [ 1 ] [ 1, 2, 3 ] [ 1, 2, 3 ]
+a остаётся [1]. a.concat(2,3) даёт новый b=[1,2,3]. a.concat([2,3]) тоже даёт [1,2,3], раскрывая
+обычный массив-аргумент на один уровень. Значит c=[1,2,3], исходный a не меняется.
+A7а. concat уже от b
+var a=[1];
+var b=a.concat(2,3);
+var c=b.concat([2,3]);
+console.log(c);
+Результат: [ 1, 2, 3, 2, 3 ]
+Сначала b=[1,2,3], затем к нему добавляются элементы массива [2,3]. Поэтому c=[1,2,3,2,3].
+Это отличается от предыдущего варианта одной буквой: вызов сделан на b, а не на a. concat
+не удаляет дубликаты.
+A8. ["a,b,c"].splice(",",2)
+console.log(["a,b,c"].splice(",",2));
+Результат: [ 'a,b,c' ]
+Это массив из ОДНОЙ строки "a,b,c", а не массив из трёх букв. У splice первый аргумент -
+позиция, не разделитель. Строка "," превращается в NaN, а индекс начала в итоге
+нормализуется к 0. Удалить просится 2 элемента, но существует только один. Метод
+возвращает массив удалённых ["a,b,c"], а исходный временный массив становится пустым.
+'a,b,c'.split(',');       // ['a','b','c']
+['a','b','c'].splice(0,2);// ['a','b']; исходный станет ['c']
+['a,b,c'].splice(',',2);  // ['a,b,c']; исходный станет []
+Фраза из сообщений «или что-то такое» не задаёт единственный вариант. На карточке читай
+кавычки и скобки буквально: "a,b,c", ["a,b,c"] и ["a","b","c"] - три разные структуры. Здесь
+разобрана ровно присланная запись.
+Удалить начало и конец массива
+const a = [10,20,30];
+const first = a.shift(); // first=10, a=[20,30]
+const last = a.pop();    // last=30, a=[20]
+shift/pop возвращают удалённое значение, не новый массив. На пустом массиве вернут
+undefined. Если спрашивают «как добавить» - unshift в начало, push в конец. Оба возвращают
+новую length. Slice не удаляет, splice может удалять и вставлять.
+
+
+PAGE 49
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+49
+35. Карточки: приведение объектов и
+prompt
+T1. toString возвращает строку "1"
+let a={toString:function(){return "1"}};
+alert(1+a+1);
+Результат: alert: 111
+Обычный valueOf вернул бы сам объект, поэтому выбирается пользовательский toString,
+который даёт строку "1". 1+"1" → "11", затем "11"+1 → "111". alert показывает 111; результат
+выражения - строка, не число сто одиннадцать.
+T2. toString возвращает число 3
+let a={toString:function(){return 3}};
+alert(1+a+1);
+Результат: alert: 5
+Пользовательский метод возвращает примитив number=3, поэтому операция принимает это
+число. 1+3+1=5. Название toString не заставляет движок дополнительно превращать
+возвращённый number в строку для операции +. Это вывод именно нашего выражения;
+другие операции преобразования могут иметь свои шаги.
+T2а. То же с a, b, c
+let a=1;
+let b={toString(){return 3;
+}};
+let c=1;
+console.log(a+b+c);
+Результат: 5
+Все три переменные уже инициализированы: a=1, b - объект с toString→3, c=1. Поэтому
+a+b+c равно числу 5. Важно, что console.log находится ПОСЛЕ объявлений; если перенести
+его перед var-присваиваниями, сработает другая ловушка.
+T3. prompt и a+1
+let a=prompt("Введите число");
+let b=a+1;
+alert(b);
+Результат: alert: 51
+В условии пользователь ввёл 5. prompt возвращает строку "5". Бинарный + с этой строкой
+склеивает и даёт "51". Для арифметики нужны Number(a)+1 или +a+1 после проверки
+отмены/пустого ввода. При отмене a=null и a+1 дало бы 1, что тоже нужно учитывать при
+реальном вводе.
+Четыре вопроса, которые отличают похожие карточки
+• Инициализированы ли переменные до выражения?
+
+
+PAGE 50
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+50
+• Метод действительно называется toString / valueOf / Symbol.toPrimitive или это
+неиспользуемый stringOf?
+• Что возвращает метод: строку "3", число 3 или объект?
+• Какая операция выполняется: + с конкатенацией, числовое вычитание или сравнение двух
+объектов?
+36. Карточки: подъём var и stringOf
+H1. Сумма до var-присваиваний
+console.log(a+b+c);
+var a=10;
+var b=15;
+var c=20;
+Результат: NaN
+До исполнения подготовлены var-привязки a,b,c со значением undefined. При console.log
+присваивания 10,15,20 ещё не выполнены. undefined+undefined даёт NaN, затем +undefined
+сохраняет NaN. Это не 45 и не ReferenceError. После выполнения присваиваний значения
+станут числами, но уже показанный вывод не изменится.
+H2. alert раньше объекта со stringOf
+alert(a+b+c);
+var a=1;
+var b={stringOf:function(){return "1"}};
+var c=1;
+Результат: alert: NaN
+Сначала работает подъём var: все три значения ещё undefined, поэтому alert показывает NaN.
+Метод объекта вообще ещё не существует в b, потому что присваивание b выполнится
+позже. Разбирать toString для этой конкретной первой строки было бы преждевременно.
+H2а. Если alert перенести вниз
+var a=1;
+var b={stringOf:function(){return "1"}};
+var c=1;
+alert(a+b+c);
+Результат: alert: 1[object Object]1
+Теперь a=1, c=1 и b уже объект. Но stringOf - обычное пользовательское имя, не
+специальный метод преобразования. Стандартный valueOf объекта возвращает объект,
+стандартный toString даёт "[object Object]". Получается строка "1[object Object]1". Не путай с
+карточкой, где метод называется toString и возвращает "1".
+Если преподаватель меняет var на let
+console.log(a+b+c);
+let a = 10;
+let b = 15;
+let c = 20;
+// ReferenceError: чтение a до её инициализации (TDZ)
+
+
+PAGE 51
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+51
+Если объявления let находятся до выражения, но без присваиваний: let a,b,c;
+console.log(a+b+c), результат снова NaN, потому что после завершённого объявления они
+уже инициализированы undefined. Ловушка не в слове let само по себе, а в моменте чтения
+относительно инициализации.
+Краткая сверка исправлений чужих ответов
+Присланное утверждение
+Правильная оговорка
+... || x=8 → 2
+Без скобок SyntaxError; с (x=8) → 2 и x=undefined
+20e-1.toString(2) → 2
+В исходной записи с ["toString"] результат - строка "10"
+new Date() выводит timestamp
+Возвращается объект Date; числовой timestamp -
+getTime/Date.now
+Свойство строки всегда undefined
+В нестрогом script undefined, в strict TypeError, без str
+ReferenceError
+stringOf превращает объект в строку "1"
+Это не специальный метод; важны имя и порядок
+инициализации
+["a,b,c"] - три буквы
+Один элемент-строка; split и splice решают разные задачи
+
+
+PAGE 52
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+52
+37. Все 16 вопросов преподавателя:
+быстрый ответ
+Эта таблица покрывает присланный нумерованный список. Развёрнутые ответы и реальные
+фрагменты приведены в соответствующих главах. Сначала произнеси короткую
+формулировку, затем покажи указанные строки.
+№ / вопрос
+Что сказать и открыть
+1. Скроллинг
+Событие scroll, requestAnimationFrame, progress и transform.
+static/js/lab3.js:110-117. Глава 17.
+2. delay и администратор
+configure/start; POST, is_staff и CompanyInfo. slider.js:19,35-39,47-55;
+lab3_views.py:84-95. Глава 04.
+3. Тема и стили
+localStorage sweet-theme, data-theme у html; theme.js:2, site.js:8-11, lab3.css.
+Глава 05.
+4. Добавить сотрудника
+initForm → валидация → fetch POST → сервер → push → render. team.js:66-90.
+Глава 08.
+5. Сортировка строк/чисел
+localeCompare для строк, (a,b)=>a-b для чисел; team.js:39, direction :15.
+Глава 07.
+6. Премирование
+Фильтрация полного rows по Set id, фамилии через split, текст через join.
+team.js:17-20. Глава 09.
+7. innerHTML
+HTML-строка разбирается как разметка; пользовательский текст
+безопаснее через textContent. Глава 18.
+8. Удаление из массива
+shift из начала, pop с конца; методы меняют массив и возвращают
+удалённое. Главы 24,34.
+9. Удаление элемента задания
+4
+configs.filter, section.remove, saveTextareas; lab3.js:35. Глава 11.
+10. Создание/отображение
+задания 4
+createElement на :14, свойства в apply :29-32, append на :36. Глава 10.
+11. Получение
+HTML-элементов
+getElementById, querySelector, querySelectorAll; пример table/body в
+team.js:12. Глава 18.
+12. Пагинация и размер
+каталога
+Контакты - slice по 3; каталог - get_paginate_by и per_page 1-3. Главы 07,12.
+13. Параллакс/объём
+pointermove, координаты от центра, perspective и rotateX/Y. site.js:14-20.
+Глава 12.
+14. Объект прототипного
+класса
+new ProtoMonthlySubscriber(...), реально subscribers.js:61. Глава 14.
+15. Прототипное
+наследование
+Object.create в :55, call в :54, восстановление constructor :56. Глава 14.
+16. Внешние и другие API
+Web Speech: lab3.js:98-107; факт/шутка: shop/api/services.py:9,19; свой JSON
+endpoint. Глава 16.
+
+
+PAGE 53
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+53
+Ещё пять обязательных коротких ответов
+• После createElement? Вставить узел в документ через append/appendChild или другой
+способ вставки.
+• Где обновляется таблица после добавления? team.js:85 добавляет данные в rows, :87
+вызывает render; render создаёт tr/td и вставляет их в tbody.
+• Почему выбор сохранился после пагинации? Set selected живёт в экземпляре таблицы;
+новый checkbox.checked берётся из selected.has(id).
+• Что такое trim? Возвращает новую строку без пробелов по краям, исходную строку не
+меняет.
+• Что использовано для графиков? Chart.js 4.4.8 на canvas; данные ряда рассчитывает
+наш JS, эталон - Math.log.
+38. Равенство и ещё несколько полезных
+ловушек
+В присланных карточках проверяются прежде всего преобразования и идентичность
+массивов. Для новых карточек полезно отличать строгие и нестрогие сравнения. === не
+приводит разные типы друг к другу. == использует специальные правила приведения; это
+не «всегда сначала Number от всего».
+0 === false;    // false
+0 == false;     // true
+null == undefined; // true, специальное правило
+null == 0;      // false
+null >= 0;      // true: другая операция и другие преобразования
+NaN === NaN;    // false
+[] == [];       // false: два объекта
+[] == '';       // true: объект сравнивается с примитивом
+Сравнение null с 0 - частый контрпример для примитивного объяснения ==. Реляционные
+сравнения </>/<=/>= и равенство - разные алгоритмы. Для обычного кода
+предпочтительнее явно преобразовать нужный тип и использовать ===, но карточку нужно
+вычислять по тому оператору, который в ней реально написан.
+Не путать логические и побитовые операции
+1 || 2;  // 1: логическое ИЛИ, короткое замыкание
+1 | 2;   // 3: побитовое ИЛИ для этих чисел
+1 && 2;  // 2: логическое И
+1 & 2;   // 0: побитовое И
+Побитовые операции number в подобных примерах приводят значения к 32-битным целым и
+не дают обычного логического короткого замыкания. Если преподаватель заменил || на |, это
+уже другая задача; нельзя автоматически повторить ответ 1.
+
+
+PAGE 54
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+54
+Связь с кодом лабораторной
+В проекте === сравнивает режим темы, индексы, имена сортировки и id. Object.assign
+объединяет опции. Spread используется для копирования коллекций и передачи набора
+аргументов. Шаблонные строки с обратными кавычками подставляют ${...}, поэтому ими
+удобно строить transform и сообщения. Это обычные средства JS, а не особая магия Django.
+
+
+PAGE 55
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+55
+39. Самостоятельная тренировка: 30
+карточек
+Сначала реши без запуска. Для каждой запиши: вывод, тип, конечное состояние изменяемых
+переменных и причину. Ответы идут в следующей главе. Каждый фрагмент независим;
+предполагается обычный script, если явно не указан строгий режим.
+Тренировка 01
+let x; console.log(0 || (x=3)); console.log(x);
+Тренировка 02
+console.log("0" && 0 || "готово");
+Тренировка 03
+console.log([] && {});
+Тренировка 04
+console.log(0 ?? 5); console.log(0 || 5);
+Тренировка 05
+console.log((9, 4+1, 3) * 2);
+Тренировка 06
+console.log("2" + 3 * 4);
+Тренировка 07
+console.log(2 + 3 + "4");
+Тренировка 08
+console.log("2" - true + null);
+Тренировка 09
+console.log([] + []);
+Тренировка 10
+console.log([1] + 2);
+Тренировка 11
+let x=2; console.log(++x + x++); console.log(x);
+Тренировка 12
+console.log(parseInt("  -12px",10));
+
+
+PAGE 56
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+56
+Тренировка 13
+console.log(parseInt("px12",10));
+Тренировка 14
+console.log(parseInt("101",2));
+Тренировка 15
+console.log((5).toString(2));
+Тренировка 16
+let a=[10,20,30]; console.log(a.pop()); console.log(a);
+Тренировка 17
+let a=[10,20,30]; console.log(a.shift()); console.log(a);
+Тренировка 18
+let a=[1,2,3]; console.log(a.splice(1,1)); console.log(a);
+Тренировка 19
+let a=[1,2,3]; console.log(a.slice(1,2)); console.log(a);
+Тренировка 20
+let a=[1,2]; delete a[0]; console.log(a.length, 0 in a);
+Тренировка 21
+let a=[1]; let b=a; b.push(2); console.log(a===b,a);
+Тренировка 22
+console.log(a); var a=7;
+Тренировка 23
+console.log(a); let a=7;
+Тренировка 24
+const a=[]; a.push(1); console.log(a.length);
+Тренировка 25
+"use strict"; let s="abc"; s.x=1; console.log(s.x);
+Тренировка 26
+const a={valueOf(){return 2}}; console.log(1+a+"3");
+Тренировка 27
+const a={toString(){return "2"}}; console.log(1+a+3);
+
+
+PAGE 57
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+57
+Тренировка 28
+console.log(["a","b","c"].join(""));
+Тренировка 29
+console.log("  a b  ".trim().split(" "));
+Тренировка 30
+console.log(typeof null, typeof NaN, Array.isArray([]));
+
+
+PAGE 58
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+58
+40. Решения самостоятельной тренировки
+01. 3 и 3, оба number. 0 ложно, присваивание справа выполняется и возвращает 3.
+02. Строка "готово". "0" истинна, поэтому первая часть && даёт 0; он ложен, и || берёт
+правую строку.
+03. Объект {}. Массив [] истинный; && возвращает второй операнд. Это не true и не пустая
+строка.
+04. 0, затем 5. ?? сохраняет допустимый ноль, || заменяет любое ложное значение.
+05. 6. Последняя часть последовательности в скобках - 3, затем 3*2.
+06. Строка "212". Умножение даёт 12, затем "2"+12 склеивается.
+07. Строка "54". Сначала 2+3=5, затем 5+"4".
+08. Число 1. "2"-true=2-1=1; null при числовом сложении даёт 0.
+09. Пустая строка "". Оба массива преобразуются к пустым строкам и склеиваются.
+10. Строка "12". [1] превращается в "1", затем конкатенация с 2.
+11. Первый вывод 6; затем x=4. ++x делает 3 и возвращает 3; x++ возвращает 3 и делает 4;
+3+3=6.
+12. -12, number. Пробелы и знак допускаются, чтение прекращается перед p.
+13. NaN. Первым непробельным символом идёт p; ни одной цифры нет.
+14. 5. В двоичной системе 101 = 1*4+0*2+1.
+15. Строка "101" - двоичная запись десятичной пятёрки.
+16. 30, затем [10,20]. pop возвращает удалённый элемент и меняет массив.
+17. 10, затем [20,30]. shift удаляет начало и сдвигает элементы.
+18. [2], затем [1,3]. splice возвращает массив удалённых и меняет исходный.
+19. [2], затем [1,2,3]. slice копирует индексы с 1 до 2 не включая; исходный не меняется.
+20. 2 и false. delete создаёт дыру, length прежняя, свойства индекса 0 больше нет.
+21. true и [1,2]. b и a ссылаются на один объект, push виден через обе ссылки.
+22. undefined. var подготовлен, но присваивание 7 ещё не выполнено.
+23. ReferenceError до присваивания: чтение let a в TDZ.
+24. 1. const запрещает переприсвоить a, но не изменять сам массив.
+25. TypeError при s.x=1. В строгом режиме нельзя записать новое свойство строковому
+примитиву; console.log не достигнут.
+26. Строка "33". valueOf даёт число 2, сначала 1+2=3, потом 3+"3".
+27. Строка "123". Объект даёт "2", затем 1+"2"="12", и "12"+3="123".
+28. Строка "abc". Пустой разделитель объединяет элементы без дополнительных символов.
+29. Массив ["a","b"]. trim убирает только краевые пробелы; split делит по оставшемуся
+внутреннему.
+
+
+PAGE 59
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+59
+30. Строки "object", "number" и boolean true. typeof null - историческое исключение; NaN
+относится к number.
+Как оценивать себя
+25-30 правильных с объяснением: переходи к устной репетиции. 18-24: повтори конкретные
+темы ошибок. Меньше 18: сначала главы 20-25, потом заново реши карточки, закрыв ответы.
+Правильное угадывание без объяснения не засчитывай как устойчивое знание.
+41. Пробная защита: действия и вопросы
+Этап 1. Покажи на сайте без подсказки
+• На главной выключи стрелки слайдера, включи цикл и автопрокрутку. Покажи паузу при
+наведении. Объясни дополнительную паузу по фокусу.
+• Под администратором сохрани delay=2, перезагрузи и докажи, что настройка осталась.
+Верни 5.
+• Включи тёмную тему, перейди на две другие страницы и перезагрузи.
+• В таблице выбери человека на первой странице и другого на второй. Вернись, покажи
+сохранённый выбор и сформируй текст премии.
+• Сортируй по ФИО в обе стороны, найди строку кнопкой поиска, открой подробности.
+• Добавь сотрудника: сначала ошибки телефона/URL, потом правильный ввод. После F5
+найди запись снова.
+• Создай две textarea, измени атрибуты одной, сохрани текст, перезагрузи, удали только
+одну и снова перезагрузи.
+• В каталоге выбери два товара на страницу, перейди дальше и наведи мышь на карточку.
+• На /lab3/ проверь завтра и ровно 18 лет назад; покажи предупреждение
+несовершеннолетнему.
+• Покажи двух победителей задачи абонентов, добавь нового с более высоким приоритетом
+и повтори поиск в обеих реализациях.
+• Сравни графики при малом и большом n, озвучь текст, прокрути сладости вниз и вверх,
+запусти дополнительную анимацию.
+Этап 2. Найди в коде за минуту каждый ответ
+• Создание узла: createElement; появление на странице: append.
+• Атрибуты textarea: apply; удаление: filter/remove/save.
+• Выбор сотрудников: Set; восстановление checked при render.
+• Добавление после POST: this.rows.push(data.contact); this.render().
+• Пауза слайдера: mouseenter, hovered, clearTimeout, ранний return.
+• Права: request.user.is_staff на сервере; сохранение интервала: update_or_create.
+• Прототипы: Object.create и call; современный класс: extends и super.
+
+
+PAGE 60
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+60
+• Скролл: scroll → requestAnimationFrame → progress → transform.
+Этап 3. Объясни вслух, не читая
+Почему [] истинно, а Number([])=0? Почему undefined+1 даёт NaN? Почему два массива не
+равны? Почему property у строки иногда TypeError? Почему .sort() без компаратора ошибочен
+для числа 10? Почему после createElement узел ещё не виден? Почему проверка прав в JS не
+защищает сервер?
+42. Короткие ответы на английском
+Сдача на английском имеет смысл только если тебе удобно объяснять и уточнять вопросы.
+Это не гарантия меньшего числа вопросов. Ниже простые формулировки с точным смыслом;
+можно использовать их и как опору для русского ответа.
+Вопрос
+Вариант ответа
+How do you add an element?
+I create a DOM node with createElement, set its properties, and append it to an
+existing container.
+Why are checkboxes preserved?
+I store selected employee IDs in a Set. When I render another page, I restore
+checked from that Set.
+Where is the table updated?
+After a successful POST, I push the returned contact into rows and call render.
+How do you pause the slider?
+On mouseenter, I set a hover flag and clear the timeout. On mouseleave, I
+schedule it again.
+Who can save the delay?
+The server checks request.user.is_staff. Hiding the form alone is not sufficient.
+How is the theme saved?
+I store it in localStorage and apply a data-theme attribute to the html element.
+How do you animate scrolling?
+I listen for scroll, schedule an animation frame, calculate progress, and update
+CSS transforms.
+Which chart library do you use?
+I use a local copy of Chart.js. My code computes the series and compares it with
+Math.log.
+How is inheritance
+implemented?
+One version uses class and extends. The other uses constructor functions and
+Object.create.
+What does this logical
+expression return?
+The operator returns an operand. Short-circuit evaluation may skip the
+right-hand side.
+What is innerHTML?
+It reads or replaces the HTML markup inside an element. For user text, I use
+textContent.
+Why does this card throw?
+This is a syntax error / a reference error / a type error. The following statement is
+not executed.
+
+
+PAGE 61
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+61
+43. План подготовки и проверка
+готовности
+Если есть три дня
+• День 1. Проход по всем экранам и главам 01-17. Для каждой функции самостоятельно
+найди точку события и изменение DOM. Не листай код бесцельно: открывай файл по карте.
+• День 2. Теория 18-27 и присланные карточки 28-36. Отдельно перепиши цепочки
+преобразований и различия SyntaxError/ReferenceError/TypeError.
+• День 3. 30 новых карточек, затем пробная защита. Объясняй ответы без текста. Ошибки
+возвращай к конкретной главе, а не просто перечитывай всё заново.
+Если осталось 60-90 минут
+• 15 минут: запуск и демонстрация Set между страницами, delay под администратором, темы
+и создания textarea.
+• 15 минут: найди createElement/append, apply/remove, push/render,
+scroll/requestAnimationFrame и Object.create.
+• 20 минут: реши наиболее опасные карточки - x=8 без скобок, strict-строка, toString, var до
+присваивания, delete/length, splice и toString(2).
+• 15 минут: проговори остальные задания - возраст, абоненты, Chart.js, API - и открой нужные
+строки.
+• Оставшееся время: короткая пробная защита. Не трать его на заучивание номеров строк
+без понимания.
+Контрольный список перед аудиторией
+• Проект запускается из правильной папки, адреса страниц известны.
+• Есть учётная запись is_staff и возможность показать форму изменения delay.
+• В контактах не менее 10 записей; есть локальное изображение для формы добавления.
+• Проверен звук и наличие голоса для Speech API; понимаешь, что делать при ошибке
+поддержки.
+• Знаешь, что внешний факт/шутка могут быть запасным текстом при недоступной сети.
+• Умеешь отличать сохранение чекбоксов при пагинации от сохранения после F5.
+• Не называешь ввод даты на /lab3/ автоматическим запросом при входе.
+• Можешь за 20 секунд объяснить каждый из 11 пунктов и показать его функцию.
+
+
+PAGE 62
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+62
+44. Проверка покрытия и источники
+Пособие подготовлено по текущим файлам проекта и всем текстам, присланным в
+сообщении: общий рассказ о сдаче, список из 16 вопросов, группы карточек, повторные
+сообщения с отличающимися вариантами и описание трёх этапов. Повторы объединены;
+варианты с другими скобками, concat от другого массива, stringOf и строгим режимом
+разобраны отдельно.
+Исполняемые текстовые варианты карточек проверены изолированными запусками Node.js.
+Для prompt задан ввод "5", alert заменён записью отображаемого текста. Это проверка
+семантики выражений, а не утверждение, что браузерные окна prompt/alert есть в Node.
+Представление new Date() объяснено отдельно, потому что оно зависит от среды и текущего
+момента.
+Ссылка на Google Docs «STRWEB Карточки» из сообщения была проверена, но содержимое не
+удалось получить доступным способом. Поэтому пособие не приписывает этому документу
+непроверенные задания. Все карточки, которые ты вставил непосредственно в сообщение,
+покрыты. Если в закрытом документе есть дополнительные неизвестные страницы, их
+содержание здесь не заявлено как прочитанное.
+Первичные справочники для уточнения правил
+S1. ECMAScript: преобразование к примитиву и числу
+https://tc39.es/ecma262/multipage/abstract-operations.html#sec-toprimitive
+S2. MDN: приоритет операторов
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence
+S3. Chart.js: линейные графики
+https://www.chartjs.org/docs/latest/charts/line.html
+S4. Chart.js: плагины и хуки отрисовки
+https://www.chartjs.org/docs/latest/developers/plugins.html
+S5. Присланная ссылка на дополнительные карточки (не прочитана)
+https://docs.google.com/document/d/1Df98t2xJtwcHyO-CvwEj6s105gmSvropKEjRmnOI_yg/edit
+Основной источник конкретных ответов «где находится код» - реальные локальные файлы,
+указанные у каждого фрагмента. Это важнее любой общей статьи: на защите показывается
+именно твоя реализация. Пособие не меняет код проекта и не подменяет отсутствующее
+поведение выдуманными возможностями.
+
+
+PAGE 63
+ЛР3 · JavaScript · Вариант 24 · Подготовка к защите
+По коду проекта D:/453502/LR2 · 23.11.2026
+63
+45. Последняя памятка перед сдачей
+ Ответ вслух. Событие → изменение данных → обновление DOM. В любой функции найди
+эти три шага и объясни их своими словами.
+Спрашивают
+Короткий ответ
+После createElement?
+Вставить в документ: append / appendChild.
+Таблица обновилась где?
+team.js:85 push ответа сервера, :87 render.
+Выбор между страницами?
+Set id; checkbox.checked = selected.has(id).
+Удалить textarea?
+configs.filter → section.remove → saveTextareas.
+Атрибуты textarea?
+lab3.js:29-32, функция apply, DOM-свойства.
+Тема?
+localStorage sweet-theme + html data-theme + CSS.
+Пауза слайдера?
+mouseenter → hovered → clearTimeout → return.
+Права на delay?
+POST; серверный is_staff, затем CompanyInfo.
+Пагинация?
+Контакты slice по 3; каталог Django, per_page 1-3.
+Скролл и карточки?
+scroll/requestAnimationFrame; pointermove; transform.
+Наследование?
+extends/super; отдельно Object.create + call.
+Графики и API?
+Chart.js; Speech API; внешние HTTP факт/шутка.
+Карточки
+Правило
+|| и &&
+Возвращают операнд и могут пропустить правую часть.
+Бинарный +
+После ToPrimitive строка → склейка, иначе числа для наших
+примеров.
+var до присваивания
+undefined; сумма undefined → NaN.
+let/const до инициализации
+TDZ → ReferenceError.
+Неправильный синтаксис
+SyntaxError; не вычисляй исправленную версию молча.
+Два разных массива
+Не равны по ссылке, даже если содержимое совпадает.
+delete индекса
+Дыра; length не уменьшается.
+slice / splice
+Копия без изменения / изменение и массив удалённых.
+parseInt
+Читает допустимый числовой префикс, не ищет цифры везде.
+Свойство строки
+Sloppy: не сохраняется; strict: TypeError.
+toString(2)
+Строка в двоичной системе: 2 → "10".
+new Date()
+Объект; timestamp числом - getTime() или Date.now().

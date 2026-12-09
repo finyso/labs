@@ -1,0 +1,119 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}🍪 Товары | Сладкая жизнь{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/products.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- Заголовок -->
+<header class="products-header">
+    <h1>🍪 Наши сладости</h1>
+    <p>Свежая выпечка, торты, пирожные и другие десерты ручной работы</p>
+</header>
+
+<!-- Поиск и сортировка -->
+<section class="filter-bar" aria-label="Поиск и фильтрация">
+    <form method="get" role="search">
+        <input type="text" 
+               name="search" 
+               class="search-input" 
+               placeholder="🔍 Поиск товаров по названию, описанию или категории..." 
+               value="{{ search }}"
+               aria-label="Поиск товаров">
+        
+        <select name="sort" class="sort-select" aria-label="Сортировка">
+            <option value="name" {% if current_sort == 'name' %}selected{% endif %}>По названию</option>
+            <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>Цена ↑</option>
+            <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>Цена ↓</option>
+            <option value="created_at" {% if current_sort == 'created_at' %}selected{% endif %}>Новинки</option>
+        </select>
+        
+        <label>На странице
+            <select name="per_page" aria-label="Количество товаров на странице">
+                <option value="1" {% if per_page == 1 %}selected{% endif %}>1</option>
+                <option value="2" {% if per_page == 2 %}selected{% endif %}>2</option>
+                <option value="3" {% if per_page == 3 %}selected{% endif %}>3</option>
+            </select>
+        </label>
+        <button type="submit" class="search-btn">Найти</button>
+    </form>
+</section>
+
+<!-- Результаты поиска -->
+{% if search %}
+<p style="margin-bottom: 20px; color: #666;">
+    🔍 Результаты поиска по запросу «<strong>{{ search }}</strong>»:
+    найдено <strong>{{ page_obj.paginator.count|default:products|length }}</strong> товаров
+</p>
+{% endif %}
+
+<!-- Сетка товаров -->
+{% if products %}
+<section class="products-grid" aria-label="Список товаров">
+    {% for product in products %}
+    <a href="{% url 'product_detail' product.id %}" class="product-card">
+        <div class="product-image-wrapper">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+            {% else %}
+                <div class="no-image">🍰</div>
+            {% endif %}
+            {% if product.is_hit %}
+                <span class="product-badge">🔥 ХИТ</span>
+            {% endif %}
+        </div>
+        
+        <div class="product-body">
+            <span class="product-category">{{ product.category.name }}</span>
+            <h3>{{ product.name }}</h3>
+            <p class="product-description">{{ product.description|truncatewords:12 }}</p>
+            
+            <div class="product-footer">
+                <span class="product-price">
+                    {{ product.price }} <small>руб.</small>
+                </span>
+                <span class="view-btn">Подробнее →</span>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</section>
+
+<!-- Пагинация -->
+{% if is_paginated %}
+<nav class="pagination" aria-label="Навигация по страницам">
+    {% if page_obj.has_previous %}
+        <a href="?page=1{% if search %}&search={{ search|urlencode }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}&per_page={{ per_page }}">« Первая</a>
+        <a href="?page={{ page_obj.previous_page_number }}{% if search %}&search={{ search|urlencode }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}&per_page={{ per_page }}">← Назад</a>
+    {% endif %}
+    
+    <span class="current">Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if search %}&search={{ search|urlencode }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}&per_page={{ per_page }}">Вперёд →</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}{% if search %}&search={{ search|urlencode }}{% endif %}{% if current_sort %}&sort={{ current_sort }}{% endif %}&per_page={{ per_page }}">Последняя »</a>
+    {% endif %}
+</nav>
+{% endif %}
+
+{% else %}
+<div class="empty-products">
+    <div class="icon">🔍</div>
+    <h2>Товары не найдены</h2>
+    <p style="color: #666; margin-bottom: 20px;">
+        {% if search %}
+            По запросу «{{ search }}» ничего не найдено. Попробуйте изменить условия поиска.
+        {% else %}
+            Товаров пока нет. Добавьте их в админ-панели.
+        {% endif %}
+    </p>
+    <a href="{% url 'products' %}" class="btn">Показать все товары</a>
+</div>
+{% endif %}
+
+{% endblock %}
