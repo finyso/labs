@@ -1,0 +1,246 @@
+WARNING 2026-11-03 17:54:20,878 log Not Found: /employee/order/99999/
+ERROR 2026-11-03 17:54:50,830 services Ошибка получения факта: HTTPSConnectionPool(host='uselessfacts.jsph.pl', port=443): Max retries exceeded with url: /random.json?language=en (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+ERROR 2026-11-03 17:54:52,876 services Ошибка получения шутки: HTTPSConnectionPool(host='v2.jokeapi.dev', port=443): Max retries exceeded with url: /joke/Any?safe-mode (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+WARNING 2026-11-03 17:55:26,261 log Forbidden (CSRF cookie not set.): /api/contacts/
+WARNING 2026-11-03 17:55:26,263 log Forbidden: /api/contacts/
+WARNING 2026-11-03 17:55:26,270 log Bad Request: /api/contacts/
+WARNING 2026-11-03 17:55:26,490 log Forbidden: /api/slider-settings/
+WARNING 2026-11-03 17:55:26,498 log Bad Request: /api/slider-settings/
+WARNING 2026-11-03 17:55:26,500 log Bad Request: /api/slider-settings/
+WARNING 2026-11-03 17:55:26,503 log Bad Request: /api/slider-settings/
+WARNING 2026-11-03 17:55:26,505 log Bad Request: /api/slider-settings/
+INFO 2026-11-03 17:56:03,499 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:04,096 basehttp "GET /static/css/lab2.css HTTP/1.1" 200 10661
+INFO 2026-11-03 17:56:04,126 basehttp "GET /static/images/dessert-eclairs.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:56:04,134 basehttp "GET /static/images/dessert-cake.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 17:56:04,141 basehttp "GET /static/js/theme.js HTTP/1.1" 200 308
+INFO 2026-11-03 17:56:04,146 basehttp "GET /static/images/dessert-macarons.jpg HTTP/1.1" 200 28908
+INFO 2026-11-03 17:56:04,165 basehttp "GET /static/images/logo.png HTTP/1.1" 200 30318
+INFO 2026-11-03 17:56:04,168 basehttp "GET /static/js/site.js HTTP/1.1" 200 1216
+INFO 2026-11-03 17:56:04,168 basehttp "GET /static/js/subscribers.js HTTP/1.1" 200 5446
+INFO 2026-11-03 17:56:04,170 basehttp "GET /static/css/site.css HTTP/1.1" 200 6854
+INFO 2026-11-03 17:56:04,170 basehttp "GET /static/css/lab3.css HTTP/1.1" 200 4096
+INFO 2026-11-03 17:56:04,174 basehttp "GET /static/js/lab3.js HTTP/1.1" 200 13919
+INFO 2026-11-03 17:56:04,179 basehttp "GET /static/vendor/chart.umd.js HTTP/1.1" 200 206279
+INFO 2026-11-03 17:56:05,334 basehttp "GET /static/images/favicon.ico HTTP/1.1" 200 4286
+INFO 2026-11-03 17:56:05,481 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:06,441 basehttp - Broken pipe from ('127.0.0.1', 6241)
+INFO 2026-11-03 17:56:06,444 basehttp - Broken pipe from ('127.0.0.1', 25965)
+INFO 2026-11-03 17:56:06,444 basehttp - Broken pipe from ('127.0.0.1', 24470)
+INFO 2026-11-03 17:56:06,445 basehttp - Broken pipe from ('127.0.0.1', 31446)
+INFO 2026-11-03 17:56:17,268 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:17,294 basehttp "GET /static/js/theme.js HTTP/1.1" 200 308
+INFO 2026-11-03 17:56:17,304 basehttp "GET /static/css/site.css HTTP/1.1" 200 6854
+INFO 2026-11-03 17:56:17,305 basehttp "GET /static/css/lab3.css HTTP/1.1" 200 4096
+INFO 2026-11-03 17:56:17,307 basehttp "GET /static/css/lab2.css HTTP/1.1" 200 10661
+INFO 2026-11-03 17:56:17,309 basehttp "GET /static/images/dessert-macarons.jpg HTTP/1.1" 200 28908
+INFO 2026-11-03 17:56:17,309 basehttp "GET /static/images/dessert-eclairs.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:56:17,320 basehttp "GET /static/images/dessert-cake.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 17:56:17,321 basehttp "GET /static/js/subscribers.js HTTP/1.1" 200 5446
+INFO 2026-11-03 17:56:17,323 basehttp "GET /static/images/logo.png HTTP/1.1" 200 30318
+INFO 2026-11-03 17:56:17,324 basehttp "GET /static/js/site.js HTTP/1.1" 200 1216
+INFO 2026-11-03 17:56:17,325 basehttp "GET /static/js/lab3.js HTTP/1.1" 200 13919
+INFO 2026-11-03 17:56:17,328 basehttp "GET /static/vendor/chart.umd.js HTTP/1.1" 200 206279
+INFO 2026-11-03 17:56:18,791 basehttp "GET /static/images/favicon.ico HTTP/1.1" 200 4286
+INFO 2026-11-03 17:56:18,928 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:19,205 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:19,450 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:21,232 basehttp - Broken pipe from ('127.0.0.1', 37185)
+INFO 2026-11-03 17:56:38,349 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:38,378 basehttp "GET /static/js/theme.js HTTP/1.1" 200 308
+INFO 2026-11-03 17:56:38,385 basehttp "GET /static/css/site.css HTTP/1.1" 200 6854
+INFO 2026-11-03 17:56:38,385 basehttp "GET /static/css/lab2.css HTTP/1.1" 200 10661
+INFO 2026-11-03 17:56:38,385 basehttp "GET /static/css/lab3.css HTTP/1.1" 200 4096
+INFO 2026-11-03 17:56:38,387 basehttp "GET /static/images/dessert-macarons.jpg HTTP/1.1" 200 28908
+INFO 2026-11-03 17:56:38,388 basehttp "GET /static/images/dessert-eclairs.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:56:38,394 basehttp "GET /static/images/dessert-cake.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 17:56:38,395 basehttp "GET /static/js/site.js HTTP/1.1" 200 1216
+INFO 2026-11-03 17:56:38,395 basehttp "GET /static/images/logo.png HTTP/1.1" 200 30318
+INFO 2026-11-03 17:56:38,396 basehttp "GET /static/js/lab3.js HTTP/1.1" 200 13919
+INFO 2026-11-03 17:56:38,396 basehttp "GET /static/js/subscribers.js HTTP/1.1" 200 5446
+INFO 2026-11-03 17:56:38,398 basehttp "GET /static/vendor/chart.umd.js HTTP/1.1" 200 206279
+INFO 2026-11-03 17:56:39,563 basehttp "GET /static/images/favicon.ico HTTP/1.1" 200 4286
+INFO 2026-11-03 17:56:39,664 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:39,979 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:40,201 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:44,177 basehttp "GET /team/ HTTP/1.1" 200 7326
+INFO 2026-11-03 17:56:44,204 basehttp "GET /static/js/team.js HTTP/1.1" 200 8789
+INFO 2026-11-03 17:56:44,251 basehttp "GET /api/contacts/ HTTP/1.1" 200 4148
+INFO 2026-11-03 17:56:44,287 basehttp "GET /media/employees/demo-10.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:56:44,288 basehttp "GET /media/employees/demo-1.png HTTP/1.1" 200 915
+INFO 2026-11-03 17:56:44,288 basehttp "GET /media/employees/demo-7.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:56:44,453 basehttp "GET /media/employees/demo-4.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:56:44,454 basehttp "GET /media/employees/demo-5.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:56:44,454 basehttp "GET /media/employees/demo-6.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:56:44,686 basehttp "GET /media/employees/demo-8.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:56:44,687 basehttp "GET /media/employees/demo-2.png HTTP/1.1" 200 915
+INFO 2026-11-03 17:56:44,687 basehttp "GET /media/employees/demo-3.png HTTP/1.1" 200 914
+INFO 2026-11-03 17:56:45,320 basehttp "GET /products/ HTTP/1.1" 200 8727
+INFO 2026-11-03 17:56:45,340 basehttp "GET /static/css/pages/products.css HTTP/1.1" 200 6682
+INFO 2026-11-03 17:56:45,413 basehttp "GET /media/products/dessert-cake.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 17:56:45,414 basehttp "GET /media/products/dessert-eclairs_64LbrMO.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:56:45,414 basehttp "GET /media/products/dessert-eclairs_nqWgGsR.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:56:45,579 basehttp "GET /products/?page=4&sort=name HTTP/1.1" 200 8936
+INFO 2026-11-03 17:56:45,628 basehttp "GET /media/products/dessert-eclairs.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:56:45,628 basehttp "GET /media/products/dessert-eclairs_XZohJLI.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:56:45,629 basehttp "GET /media/products/dessert-macarons.jpg HTTP/1.1" 200 28908
+ERROR 2026-11-03 17:56:47,716 services Ошибка получения факта: HTTPSConnectionPool(host='uselessfacts.jsph.pl', port=443): Max retries exceeded with url: /random.json?language=en (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+ERROR 2026-11-03 17:56:49,744 services Ошибка получения шутки: HTTPSConnectionPool(host='v2.jokeapi.dev', port=443): Max retries exceeded with url: /joke/Any?safe-mode (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+INFO 2026-11-03 17:56:49,795 basehttp "GET / HTTP/1.1" 200 16588
+INFO 2026-11-03 17:56:49,823 basehttp "GET /static/css/pages/home.css HTTP/1.1" 200 9678
+INFO 2026-11-03 17:56:49,823 basehttp "GET /media/products/dessert-cake_XXNkCYI.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 17:56:49,825 basehttp "GET /media/products/dessert-macarons_TLjyxsR.jpg HTTP/1.1" 200 28908
+INFO 2026-11-03 17:56:49,829 basehttp "GET /static/js/slider.js HTTP/1.1" 200 3883
+INFO 2026-11-03 17:56:49,853 basehttp "GET /media/banners/banner1.jpg HTTP/1.1" 200 35135
+INFO 2026-11-03 17:56:50,564 basehttp "GET /media/banners/banner2.jpg HTTP/1.1" 200 27350
+INFO 2026-11-03 17:56:50,694 basehttp "GET /media/banners/banner3.jpg HTTP/1.1" 200 25563
+INFO 2026-11-03 17:56:52,166 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:56:53,031 basehttp "GET /team/ HTTP/1.1" 200 7326
+INFO 2026-11-03 17:56:53,117 basehttp "GET /api/contacts/ HTTP/1.1" 200 4148
+INFO 2026-11-03 17:56:53,348 basehttp "GET /products/ HTTP/1.1" 200 8727
+ERROR 2026-11-03 17:56:55,698 services Ошибка получения факта: HTTPSConnectionPool(host='uselessfacts.jsph.pl', port=443): Max retries exceeded with url: /random.json?language=en (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+ERROR 2026-11-03 17:56:57,742 services Ошибка получения шутки: HTTPSConnectionPool(host='v2.jokeapi.dev', port=443): Max retries exceeded with url: /joke/Any?safe-mode (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+INFO 2026-11-03 17:56:57,767 basehttp "GET / HTTP/1.1" 200 16588
+INFO 2026-11-03 17:58:56,298 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:58:56,335 basehttp "GET /static/js/theme.js HTTP/1.1" 200 308
+INFO 2026-11-03 17:58:56,338 basehttp "GET /static/css/lab2.css HTTP/1.1" 200 10661
+INFO 2026-11-03 17:58:56,339 basehttp "GET /static/css/site.css HTTP/1.1" 200 6854
+INFO 2026-11-03 17:58:56,340 basehttp "GET /static/css/lab3.css HTTP/1.1" 200 4244
+INFO 2026-11-03 17:58:56,341 basehttp "GET /static/images/dessert-macarons.jpg HTTP/1.1" 200 28908
+INFO 2026-11-03 17:58:56,341 basehttp "GET /static/images/dessert-eclairs.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:58:56,348 basehttp "GET /static/js/site.js HTTP/1.1" 200 1216
+INFO 2026-11-03 17:58:56,348 basehttp "GET /static/js/subscribers.js HTTP/1.1" 200 5446
+INFO 2026-11-03 17:58:56,349 basehttp "GET /static/js/lab3.js HTTP/1.1" 200 13919
+INFO 2026-11-03 17:58:56,349 basehttp "GET /static/images/logo.png HTTP/1.1" 200 30318
+INFO 2026-11-03 17:58:56,351 basehttp "GET /static/images/dessert-cake.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 17:58:56,353 basehttp "GET /static/vendor/chart.umd.js HTTP/1.1" 200 206279
+INFO 2026-11-03 17:58:57,461 basehttp "GET /static/images/favicon.ico HTTP/1.1" 200 4286
+INFO 2026-11-03 17:58:57,560 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:58:57,870 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:58:58,096 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:59:02,087 basehttp "GET /team/ HTTP/1.1" 200 7326
+INFO 2026-11-03 17:59:02,118 basehttp "GET /static/js/team.js HTTP/1.1" 200 8789
+INFO 2026-11-03 17:59:02,163 basehttp "GET /api/contacts/ HTTP/1.1" 200 4148
+INFO 2026-11-03 17:59:02,191 basehttp "GET /media/employees/demo-10.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:59:02,191 basehttp "GET /media/employees/demo-1.png HTTP/1.1" 200 915
+INFO 2026-11-03 17:59:02,192 basehttp "GET /media/employees/demo-7.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:59:02,343 basehttp "GET /media/employees/demo-4.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:59:02,344 basehttp "GET /media/employees/demo-6.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:59:02,345 basehttp "GET /media/employees/demo-5.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:59:02,577 basehttp "GET /media/employees/demo-3.png HTTP/1.1" 200 914
+INFO 2026-11-03 17:59:02,577 basehttp "GET /media/employees/demo-8.png HTTP/1.1" 200 917
+INFO 2026-11-03 17:59:02,578 basehttp "GET /media/employees/demo-2.png HTTP/1.1" 200 915
+INFO 2026-11-03 17:59:03,218 basehttp "GET /products/ HTTP/1.1" 200 8727
+INFO 2026-11-03 17:59:03,243 basehttp "GET /static/css/pages/products.css HTTP/1.1" 200 6682
+INFO 2026-11-03 17:59:03,318 basehttp "GET /media/products/dessert-eclairs_nqWgGsR.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:59:03,319 basehttp "GET /media/products/dessert-cake.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 17:59:03,319 basehttp "GET /media/products/dessert-eclairs_64LbrMO.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:59:03,405 basehttp "GET /products/?page=4&sort=name HTTP/1.1" 200 8936
+INFO 2026-11-03 17:59:03,452 basehttp "GET /media/products/dessert-eclairs_XZohJLI.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:59:03,453 basehttp "GET /media/products/dessert-eclairs.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 17:59:03,454 basehttp "GET /media/products/dessert-macarons.jpg HTTP/1.1" 200 28908
+ERROR 2026-11-03 17:59:05,541 services Ошибка получения факта: HTTPSConnectionPool(host='uselessfacts.jsph.pl', port=443): Max retries exceeded with url: /random.json?language=en (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+ERROR 2026-11-03 17:59:07,586 services Ошибка получения шутки: HTTPSConnectionPool(host='v2.jokeapi.dev', port=443): Max retries exceeded with url: /joke/Any?safe-mode (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+INFO 2026-11-03 17:59:07,607 basehttp "GET / HTTP/1.1" 200 16588
+INFO 2026-11-03 17:59:07,635 basehttp "GET /static/css/lab3.css HTTP/1.1" 304 0
+INFO 2026-11-03 17:59:07,638 basehttp "GET /media/products/dessert-cake_XXNkCYI.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 17:59:07,639 basehttp "GET /media/products/dessert-macarons_TLjyxsR.jpg HTTP/1.1" 200 28908
+INFO 2026-11-03 17:59:07,639 basehttp "GET /static/css/pages/home.css HTTP/1.1" 200 9678
+INFO 2026-11-03 17:59:07,643 basehttp "GET /static/js/slider.js HTTP/1.1" 200 3883
+INFO 2026-11-03 17:59:07,661 basehttp "GET /media/banners/banner1.jpg HTTP/1.1" 200 35135
+INFO 2026-11-03 17:59:08,472 basehttp "GET /media/banners/banner2.jpg HTTP/1.1" 200 27350
+INFO 2026-11-03 17:59:08,585 basehttp "GET /media/banners/banner3.jpg HTTP/1.1" 200 25563
+INFO 2026-11-03 17:59:10,083 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 17:59:10,876 basehttp "GET /team/ HTTP/1.1" 200 7326
+INFO 2026-11-03 17:59:10,941 basehttp "GET /api/contacts/ HTTP/1.1" 200 4148
+INFO 2026-11-03 17:59:11,185 basehttp "GET /products/ HTTP/1.1" 200 8727
+ERROR 2026-11-03 17:59:13,552 services Ошибка получения факта: HTTPSConnectionPool(host='uselessfacts.jsph.pl', port=443): Max retries exceeded with url: /random.json?language=en (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+ERROR 2026-11-03 17:59:15,598 services Ошибка получения шутки: HTTPSConnectionPool(host='v2.jokeapi.dev', port=443): Max retries exceeded with url: /joke/Any?safe-mode (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+INFO 2026-11-03 17:59:15,623 basehttp "GET / HTTP/1.1" 200 16588
+INFO 2026-11-03 17:59:15,978 basehttp "GET /team/ HTTP/1.1" 200 8785
+INFO 2026-11-03 17:59:16,062 basehttp "GET /api/contacts/ HTTP/1.1" 200 4148
+INFO 2026-11-03 17:59:16,559 basehttp "POST /api/contacts/ HTTP/1.1" 201 417
+INFO 2026-11-03 17:59:16,569 basehttp "GET /media/employees/logo.png HTTP/1.1" 200 30318
+INFO 2026-11-03 17:59:16,596 basehttp "GET /team/ HTTP/1.1" 200 8785
+INFO 2026-11-03 17:59:16,687 basehttp "GET /api/contacts/ HTTP/1.1" 200 4554
+INFO 2026-11-03 17:59:16,820 basehttp "GET /media/employees/logo.png HTTP/1.1" 304 0
+ERROR 2026-11-03 17:59:19,050 services Ошибка получения факта: HTTPSConnectionPool(host='uselessfacts.jsph.pl', port=443): Max retries exceeded with url: /random.json?language=en (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+ERROR 2026-11-03 17:59:21,108 services Ошибка получения шутки: HTTPSConnectionPool(host='v2.jokeapi.dev', port=443): Max retries exceeded with url: /joke/Any?safe-mode (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+INFO 2026-11-03 17:59:21,132 basehttp "GET / HTTP/1.1" 200 17287
+INFO 2026-11-03 17:59:21,160 basehttp "GET /static/css/lab3.css HTTP/1.1" 304 0
+INFO 2026-11-03 17:59:22,291 basehttp "POST /api/slider-settings/ HTTP/1.1" 200 12
+ERROR 2026-11-03 17:59:24,403 services Ошибка получения факта: HTTPSConnectionPool(host='uselessfacts.jsph.pl', port=443): Max retries exceeded with url: /random.json?language=en (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+ERROR 2026-11-03 17:59:26,432 services Ошибка получения шутки: HTTPSConnectionPool(host='v2.jokeapi.dev', port=443): Max retries exceeded with url: /joke/Any?safe-mode (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+INFO 2026-11-03 17:59:26,446 basehttp "GET / HTTP/1.1" 200 17287
+INFO 2026-11-03 17:59:29,264 basehttp "POST /api/slider-settings/ HTTP/1.1" 200 12
+WARNING 2026-11-03 18:00:15,650 log Forbidden (CSRF cookie not set.): /api/contacts/
+WARNING 2026-11-03 18:00:15,653 log Forbidden: /api/contacts/
+WARNING 2026-11-03 18:00:15,664 log Bad Request: /api/contacts/
+WARNING 2026-11-03 18:00:15,856 log Forbidden: /api/slider-settings/
+WARNING 2026-11-03 18:00:15,866 log Bad Request: /api/slider-settings/
+WARNING 2026-11-03 18:00:15,868 log Bad Request: /api/slider-settings/
+WARNING 2026-11-03 18:00:15,870 log Bad Request: /api/slider-settings/
+WARNING 2026-11-03 18:00:15,872 log Bad Request: /api/slider-settings/
+WARNING 2026-11-03 18:00:20,878 log Not Found: /employee/order/99999/
+ERROR 2026-11-03 18:00:45,953 services Ошибка получения факта: HTTPSConnectionPool(host='uselessfacts.jsph.pl', port=443): Max retries exceeded with url: /random.json?language=en (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+ERROR 2026-11-03 18:00:47,992 services Ошибка получения шутки: HTTPSConnectionPool(host='v2.jokeapi.dev', port=443): Max retries exceeded with url: /joke/Any?safe-mode (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+WARNING 2026-11-03 18:01:08,437 log Forbidden (CSRF cookie not set.): /api/contacts/
+WARNING 2026-11-03 18:01:08,440 log Forbidden: /api/contacts/
+WARNING 2026-11-03 18:01:08,451 log Bad Request: /api/contacts/
+WARNING 2026-11-03 18:01:08,649 log Forbidden: /api/slider-settings/
+WARNING 2026-11-03 18:01:08,655 log Bad Request: /api/slider-settings/
+WARNING 2026-11-03 18:01:08,658 log Bad Request: /api/slider-settings/
+WARNING 2026-11-03 18:01:08,660 log Bad Request: /api/slider-settings/
+WARNING 2026-11-03 18:01:08,663 log Bad Request: /api/slider-settings/
+INFO 2026-11-03 18:02:06,021 basehttp "GET /products/?per_page=2 HTTP/1.1" 200 8172
+INFO 2026-11-03 18:02:06,497 basehttp "GET /static/css/lab3.css HTTP/1.1" 200 4353
+INFO 2026-11-03 18:02:06,509 basehttp "GET /static/css/lab2.css HTTP/1.1" 200 10661
+INFO 2026-11-03 18:02:06,510 basehttp "GET /static/css/pages/products.css HTTP/1.1" 200 6682
+INFO 2026-11-03 18:02:06,517 basehttp "GET /static/css/site.css HTTP/1.1" 200 6854
+INFO 2026-11-03 18:02:06,519 basehttp "GET /static/js/theme.js HTTP/1.1" 200 308
+INFO 2026-11-03 18:02:06,522 basehttp "GET /static/images/logo.png HTTP/1.1" 200 30318
+INFO 2026-11-03 18:02:06,525 basehttp "GET /static/js/site.js HTTP/1.1" 200 1216
+INFO 2026-11-03 18:02:06,707 basehttp "GET /media/products/dessert-eclairs_64LbrMO.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 18:02:06,708 basehttp "GET /media/products/dessert-eclairs_nqWgGsR.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 18:02:07,441 basehttp "GET /static/images/favicon.ico HTTP/1.1" 200 4286
+INFO 2026-11-03 18:02:07,504 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 18:02:07,515 basehttp "GET /static/images/dessert-eclairs.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 18:02:07,515 basehttp "GET /static/images/dessert-macarons.jpg HTTP/1.1" 200 28908
+INFO 2026-11-03 18:02:07,523 basehttp "GET /static/js/subscribers.js HTTP/1.1" 200 5446
+INFO 2026-11-03 18:02:07,523 basehttp "GET /static/images/dessert-cake.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 18:02:07,524 basehttp "GET /static/js/lab3.js HTTP/1.1" 200 13919
+INFO 2026-11-03 18:02:07,526 basehttp "GET /static/vendor/chart.umd.js HTTP/1.1" 200 206279
+INFO 2026-11-03 18:02:58,555 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 18:02:58,660 basehttp "GET /static/js/theme.js HTTP/1.1" 200 308
+INFO 2026-11-03 18:02:58,669 basehttp "GET /static/css/lab2.css HTTP/1.1" 200 10661
+INFO 2026-11-03 18:02:58,671 basehttp "GET /static/css/lab3.css HTTP/1.1" 200 4353
+INFO 2026-11-03 18:02:58,672 basehttp "GET /static/css/site.css HTTP/1.1" 200 6854
+INFO 2026-11-03 18:02:58,677 basehttp "GET /static/images/dessert-eclairs.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 18:02:58,680 basehttp "GET /static/images/dessert-macarons.jpg HTTP/1.1" 200 28908
+INFO 2026-11-03 18:02:58,743 basehttp "GET /static/images/dessert-cake.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 18:02:58,744 basehttp "GET /static/js/site.js HTTP/1.1" 200 1216
+INFO 2026-11-03 18:02:58,745 basehttp "GET /static/images/logo.png HTTP/1.1" 200 30318
+INFO 2026-11-03 18:02:58,746 basehttp "GET /static/js/subscribers.js HTTP/1.1" 200 5446
+INFO 2026-11-03 18:02:58,748 basehttp "GET /static/vendor/chart.umd.js HTTP/1.1" 200 206279
+INFO 2026-11-03 18:02:58,756 basehttp "GET /static/js/lab3.js HTTP/1.1" 200 13919
+INFO 2026-11-03 18:02:59,693 basehttp "GET /static/images/favicon.ico HTTP/1.1" 200 4286
+ERROR 2026-11-03 18:03:04,980 services Ошибка получения факта: HTTPSConnectionPool(host='uselessfacts.jsph.pl', port=443): Max retries exceeded with url: /random.json?language=en (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+ERROR 2026-11-03 18:03:07,031 services Ошибка получения шутки: HTTPSConnectionPool(host='v2.jokeapi.dev', port=443): Max retries exceeded with url: /joke/Any?safe-mode (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+INFO 2026-11-03 18:03:07,081 basehttp "GET / HTTP/1.1" 200 16588
+INFO 2026-11-03 18:03:07,126 basehttp "GET /static/css/pages/home.css HTTP/1.1" 200 9678
+INFO 2026-11-03 18:03:07,126 basehttp "GET /media/products/dessert-macarons.jpg HTTP/1.1" 200 28908
+INFO 2026-11-03 18:03:07,127 basehttp "GET /media/products/dessert-cake.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 18:03:07,191 basehttp "GET /media/products/dessert-eclairs.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 18:03:07,192 basehttp "GET /media/products/dessert-cake_XXNkCYI.jpg HTTP/1.1" 200 25422
+INFO 2026-11-03 18:03:07,204 basehttp "GET /static/js/slider.js HTTP/1.1" 200 3883
+INFO 2026-11-03 18:03:07,205 basehttp "GET /media/products/dessert-macarons_TLjyxsR.jpg HTTP/1.1" 200 28908
+INFO 2026-11-03 18:03:07,205 basehttp "GET /media/products/dessert-eclairs_XZohJLI.jpg HTTP/1.1" 200 11495
+INFO 2026-11-03 18:03:07,216 basehttp "GET /media/banners/banner1.jpg HTTP/1.1" 200 35135
+INFO 2026-11-03 18:03:12,234 basehttp "GET /media/banners/banner2.jpg HTTP/1.1" 200 27350
+INFO 2026-11-03 18:03:26,431 basehttp "GET /media/banners/banner3.jpg HTTP/1.1" 200 25563
+ERROR 2026-11-03 18:03:44,540 services Ошибка получения факта: HTTPSConnectionPool(host='uselessfacts.jsph.pl', port=443): Max retries exceeded with url: /random.json?language=en (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+ERROR 2026-11-03 18:03:46,578 services Ошибка получения шутки: HTTPSConnectionPool(host='v2.jokeapi.dev', port=443): Max retries exceeded with url: /joke/Any?safe-mode (Caused by ProxyError('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [WinError 10061] Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение")))
+INFO 2026-11-03 18:03:46,611 basehttp "GET / HTTP/1.1" 200 16588
+INFO 2026-11-03 18:03:46,654 basehttp "GET /static/css/lab3.css HTTP/1.1" 304 0
+INFO 2026-11-03 18:03:53,294 basehttp "GET /lab3/ HTTP/1.1" 200 10350
+INFO 2026-11-03 18:03:53,447 basehttp "GET /static/vendor/chart.umd.js HTTP/1.1" 304 0

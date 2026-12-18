@@ -1,0 +1,16 @@
+{
+  "name": "autoparts-lr4",
+  "private": true,
+  "description": "ЛР4 СТРВП: АвтоМагазин (вариант 7) — React + Express + MongoDB",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "seed": "npm --prefix server run seed",
+    "dev": "concurrently -n api,web -c blue,yellow \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "test": "npm --prefix server test"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5"
+  }
+}

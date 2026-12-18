@@ -1,0 +1,91 @@
+/* Темизация через CSS-переменные. Вариант 7: технический дизайн,
+   индустриальная цветовая схема — серый, синий, оранжевый. */
+
+:root {
+  /* Палитра */
+  --steel-900: #1c2126;
+  --steel-800: #2b3137;
+  --steel-700: #3a4149;
+  --steel-500: #6b7580;
+  --steel-300: #aeb6bf;
+  --steel-200: #d3d9df;
+  --steel-100: #e7ebef;
+  --steel-50: #f3f5f7;
+  --blue-700: #174a85;
+  --blue-600: #1f5fa8;
+  --blue-500: #2f74c4;
+  --blue-100: #dbe8f7;
+  --orange-600: #d9650c;
+  --orange-500: #f27a1a;
+  --orange-100: #fde6d2;
+  --green-600: #2e8b57;
+  --green-100: #dcf1e4;
+  --red-600: #c0392b;
+  --red-100: #f8dcd8;
+  --yellow-500: #e8b118;
+  --yellow-100: #fbf0cc;
+
+  /* Семантические токены (светлая тема) */
+  --color-bg: var(--steel-100);
+  --color-surface: #ffffff;
+  --color-surface-2: var(--steel-50);
+  --color-border: var(--steel-200);
+  --color-text: var(--steel-900);
+  --color-text-muted: var(--steel-500);
+  --color-primary: var(--blue-600);
+  --color-primary-hover: var(--blue-700);
+  --color-primary-soft: var(--blue-100);
+  --color-accent: var(--orange-500);
+  --color-accent-hover: var(--orange-600);
+  --color-accent-soft: var(--orange-100);
+  --color-success: var(--green-600);
+  --color-success-soft: var(--green-100);
+  --color-danger: var(--red-600);
+  --color-danger-soft: var(--red-100);
+  --color-warning: var(--yellow-500);
+  --color-warning-soft: var(--yellow-100);
+  --color-header: var(--steel-800);
+  --color-header-text: #f0f3f6;
+  --color-stripe: rgba(58, 65, 73, 0.05);
+
+  /* Типографика */
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  /* Геометрия и эффекты */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(28, 33, 38, 0.08);
+  --shadow: 0 4px 14px rgba(28, 33, 38, 0.1);
+  --shadow-lg: 0 14px 34px rgba(28, 33, 38, 0.18);
+  --focus-ring: 0 0 0 3px rgba(242, 122, 26, 0.45);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --speed: 0.22s;
+  --container: 1240px;
+  --header-h: 64px;
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #13171b;
+  --color-surface: #1d2328;
+  --color-surface-2: #242b31;
+  --color-border: #343d46;
+  --color-text: #e6eaee;
+  --color-text-muted: #95a0ab;
+  --color-primary: #4b8fdc;
+  --color-primary-hover: #6aa5e8;
+  --color-primary-soft: #1d3350;
+  --color-accent: #ff8a2b;
+  --color-accent-hover: #ff9f52;
+  --color-accent-soft: #4a2c13;
+  --color-success-soft: #173826;
+  --color-danger-soft: #45201b;
+  --color-warning-soft: #43381a;
+  --color-header: #0d1013;
+  --color-stripe: rgba(255, 255, 255, 0.025);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.6);
+}
